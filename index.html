@@ -325,15 +325,6 @@
       flex-shrink: 0;
     }
 
-    .secret-mask {
-      letter-spacing: 0.14em;
-      background: repeating-linear-gradient(-45deg, #eae0c9, #eae0c9 5px, #dfd1b4 5px, #dfd1b4 10px);
-      color: #6B5543;
-      padding: 1px 8px;
-      border-radius: 6px;
-      user-select: none;
-    }
-
     .btn-storybook {
       transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
     }
@@ -410,12 +401,9 @@
       </button>
 
       <div class="flex items-center gap-1.5 flex-shrink-0">
-        <span class="hidden sm:inline-flex items-center gap-1 bg-sea-soft text-sea text-[11px] font-semibold px-2.5 py-1 rounded-full border border-sea/25">
+        <span class="inline-flex items-center gap-1 bg-sea-soft text-sea text-[11px] font-semibold px-2.5 py-1 rounded-full border border-sea/25">
           🇯🇵 日本時間
         </span>
-        <button onclick="switchTab('vault')" class="btn-storybook bg-ochre-soft hover:bg-ochre/20 text-[#7A4B16] border border-ochre/45 text-xs font-semibold px-2.5 py-1.5 rounded-full flex items-center gap-1 shadow-sm" title="預訂與機密資料">
-          <span>🔑</span><span>機密錦囊</span>
-        </button>
       </div>
     </div>
   </header>
@@ -537,10 +525,10 @@
       <div id="overview-container" class="space-y-4"></div>
 
       <div class="sketch-subcard bg-ochre-soft/80 p-4 text-center space-y-2.5">
-        <p class="text-xs font-semibold text-[#7A4B16]">想查確認碼、房門備註、保險電話，或重新核對行前待辦事項？</p>
+        <p class="text-xs font-semibold text-[#7A4B16]">想看旅途叮嚀、緊急聯絡電話，或重新核對行前待辦事項？</p>
         <div class="flex flex-wrap justify-center gap-2">
-          <button onclick="switchTab('vault'); scrollToTop();" class="btn-storybook bg-paper-light border border-ochre/45 text-[#7A4B16] text-xs font-semibold px-4 py-2 rounded-full">
-            🔑 開啟機密錦囊
+          <button onclick="switchTab('daily'); scrollToTop();" class="btn-storybook bg-paper-light border border-ochre/45 text-[#7A4B16] text-xs font-semibold px-4 py-2 rounded-full">
+            📖 回到每日手札
           </button>
           <button onclick="switchTab('notes'); scrollToTop();" class="btn-storybook bg-forest text-paper-light text-xs font-semibold px-4 py-2 rounded-full">
             🍃 叮嚀＆待辦清單
@@ -549,30 +537,7 @@
       </div>
     </section>
 
-    <!-- TAB 3: SENSITIVE & BOOKING VAULT -->
-    <section id="panel-vault" class="tab-panel hidden space-y-4">
-      <div class="sketch-card p-5 space-y-3">
-        <div class="washi-tape bg-ochre/55"></div>
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-1">
-          <div>
-            <h2 class="font-story text-xl font-black text-sepia flex items-center gap-2">
-              <span>🔑</span><span>機密錦囊・預訂與保險</span>
-            </h2>
-            <p class="text-xs text-sepia-soft mt-1">
-              集中收妥機票、租車、住宿、訂位代碼與保險電話（不含護照字號／身分證／eSIM 啟用碼）
-            </p>
-          </div>
-          <button id="toggle-secrets-btn" onclick="toggleSecrets()" class="btn-storybook self-start sm:self-center bg-forest text-paper-light text-xs font-semibold px-4 py-2.5 rounded-full shadow-stamp flex items-center gap-1.5 whitespace-nowrap">
-            <span id="secrets-icon">👁️</span>
-            <span id="secrets-label">顯示 PIN 碼與保單號</span>
-          </button>
-        </div>
-      </div>
-
-      <div id="vault-container" class="space-y-4"></div>
-    </section>
-
-    <!-- TAB 4: SPECIAL NOTES, EMERGENCY & CHECKLIST -->
+    <!-- TAB 3: SPECIAL NOTES, EMERGENCY & CHECKLIST -->
     <section id="panel-notes" class="tab-panel hidden space-y-5">
       <div class="sketch-card p-5">
         <div class="washi-tape bg-moss/60"></div>
@@ -630,7 +595,7 @@
 
   <!-- Sticky Bottom Navigation -->
   <nav class="fixed bottom-0 left-0 right-0 z-50 bg-paper-light/95 backdrop-blur-md border-t-2 border-sepia-line/30 shadow-[0_-4px_18px_rgba(58,44,33,0.1)] bottom-nav-pad">
-    <div class="max-w-3xl mx-auto px-2 pt-1.5 grid grid-cols-4 gap-1">
+    <div class="max-w-3xl mx-auto px-2 pt-1.5 grid grid-cols-3 gap-1">
       <button data-tab="daily" onclick="switchTab('daily')" class="nav-btn btn-storybook flex flex-col items-center justify-center py-1.5 rounded-2xl text-pine bg-forest-soft">
         <span class="text-lg leading-none mb-0.5">📖</span>
         <span class="text-[11px] font-black">每日手札</span>
@@ -638,10 +603,6 @@
       <button data-tab="overview" onclick="switchTab('overview')" class="nav-btn btn-storybook flex flex-col items-center justify-center py-1.5 rounded-2xl text-sepia-soft">
         <span class="text-lg leading-none mb-0.5">🗺️</span>
         <span class="text-[11px] font-semibold">完整行程</span>
-      </button>
-      <button data-tab="vault" onclick="switchTab('vault')" class="nav-btn btn-storybook flex flex-col items-center justify-center py-1.5 rounded-2xl text-sepia-soft">
-        <span class="text-lg leading-none mb-0.5">🔑</span>
-        <span class="text-[11px] font-semibold">機密錦囊</span>
       </button>
       <button data-tab="notes" onclick="switchTab('notes')" class="nav-btn btn-storybook flex flex-col items-center justify-center py-1.5 rounded-2xl text-sepia-soft">
         <span class="text-lg leading-none mb-0.5">🍀</span>
@@ -959,7 +920,7 @@
             jpText: '那覇空港',
             place: P.airport,
             desc: '台灣時間 15:50 起飛 → 日本時間 18:30 抵達那霸機場國際航廈（已訂免費嬰兒餐 1 份）。',
-            tags: ['5IXQWM', 'A321neo']
+            tags: ['CI132', 'A321neo']
           },
           {
             time: '18:30–19:00', icon: '🛃', title: '那霸機場入境通關＆領行李',
@@ -1140,7 +1101,7 @@
             time: '18:00–20:00', icon: '🍲', title: '【已訂位】查布阿古豬涮涮鍋 名護店',
             jpText: 'ちゃぁぶ～名護店',
             place: P.chabu,
-            desc: '預約碼 2QJ3T8UYUT｜5 位（含孩童 3 位）｜用餐限 2 小時，當天未告知取消罰 ¥4,000／人。',
+            desc: '已訂位（預約碼見離線 PDF）｜5 位（含孩童 3 位）｜用餐限 2 小時，當天未告知取消罰 ¥4,000／人。',
             legBefore: { from: P.lieta, to: P.chabu, mode: 'driving', type: 'car', label: '3.4 km｜約 7 分鐘' }
           },
           {
@@ -1275,7 +1236,7 @@
             time: '18:00–20:00', icon: '🥩', title: '【已訂位】燒肉本部牧場 國際通店',
             jpText: '焼肉もとぶ牧場 国際通り店',
             place: P.motobu,
-            desc: 'TableCheck SSYF2S｜遲到逾 10 分鐘未聯絡恐取消，24 小時內取消罰 ¥5,000／人。',
+            desc: 'TableCheck 已訂位（預約碼見離線 PDF）｜遲到逾 10 分鐘未聯絡恐取消，24 小時內取消罰 ¥5,000／人。',
             legBefore: { from: P.kainan, to: P.motobu, mode: 'walking', type: 'walk', label: '步行約 15 分鐘' }
           },
           {
@@ -1338,7 +1299,7 @@
             time: '18:00–19:30', icon: '🍢', title: '【已訂位】串角 久茂地店',
             jpText: '串角 久茂地店',
             place: P.kushikado,
-            desc: 'ぐるなび PL7956864848132ca｜禁菸席位，已備註 3 位孩童，希望座敷或掘式和室。',
+            desc: 'ぐるなび 已訂位（預約碼見離線 PDF）｜禁菸席位，已備註 3 位孩童，希望座敷或掘式和室。',
             legBefore: { from: P.kainan, to: P.kushikado, mode: 'driving', type: 'car', label: '約 10 分鐘（步行約 18 分）' }
           }
         ]
@@ -1378,7 +1339,7 @@
             time: '18:00–19:45', icon: '🥩', title: '【已訂位】一心肉料理（壽喜燒）',
             jpText: 'お肉の一心',
             place: P.issin,
-            desc: 'TableCheck rRV3HFD｜桌位費 ¥300／人（未稅）；24 小時內取消／當天變更罰 ¥3,300／人。',
+            desc: 'TableCheck 已訂位（預約碼見離線 PDF）｜桌位費 ¥300／人（未稅）；24 小時內取消／當天變更罰 ¥3,300／人。',
             legBefore: { from: P.kainan, to: P.issin, mode: 'walking', type: 'walk', label: '步行約 15 分鐘' }
           }
         ]
@@ -1490,74 +1451,14 @@
             time: '19:30–20:25', icon: '🛫', title: '華航 CI133｜那霸 → 高雄',
             jpText: '那覇空港',
             place: P.airport,
-            desc: '日本時間 19:30 起飛 → 台灣時間 20:25 返抵高雄小港機場（5IXQWM）。'
+            desc: '日本時間 19:30 起飛 → 台灣時間 20:25 返抵高雄小港機場（訂位代號見離線 PDF）。'
           }
         ]
       }
     ];
 
     // ------------------------------------------------------------------
-    // 5. Vault Data (Flight, Rental, Stays, Dining, Insurance)
-    // ------------------------------------------------------------------
-    const VAULT_SECTIONS = [
-      {
-        title: '✈️ 來回航班（中華航空）',
-        badge: '確認碼 5IXQWM',
-        rows: [
-          { label: '去程 CI132', value: '12/27（日）KHH 15:50 → OKA 18:30（航廈 I・A321neo）' },
-          { label: '去程座位', value: '65A（爸＋喬）、64A（嫙）、64B（媽）、64C（芩）' },
-          { label: '回程 CI133', value: '1/4（一）OKA 19:30 → KHH 20:25（航廈 I・A321neo）' },
-          { label: '回程座位', value: '65K（爸＋喬）、64H（嫙）、64J（媽）、64K（芩）' },
-          { label: '訂位備註', value: '已付 TWD 46,668；來回皆已訂免費嬰兒餐 1 份', copy: '5IXQWM' }
-        ]
-      },
-      {
-        title: '🚐 OTS 租車（臨空豐崎營業所）',
-        badge: '01-702272',
-        rows: [
-          { label: '期間', value: '12/27 19:00 取車 ～ 1/4 16:00 還車' },
-          { label: '方案', value: 'PREMIUM7 級・VIP 尊爵安心保險・定額 ETC 卡' },
-          { label: '接駁位置', value: '那霸機場國內線 4 號出口 10A 乘車處' },
-          { label: '兒童座椅', value: '後向 Baby seat（ISOFIX）＋ Junior seat（安全帶）' },
-          { label: '現地刷卡', value: '¥219,040（主預約人實體信用卡；現場登記雙駕駛）', copy: '01-702272' },
-          { label: '聯絡電話', value: '0120-934-237（道路救援／緊急狀況）', tel: '0120934237' }
-        ]
-      },
-      {
-        title: '🏨 4 間住宿確認碼與 PIN 碼',
-        badge: '敏感資料可遮罩',
-        rows: [
-          { label: '12/27–28 那霸西旅店', value: '6206966646｜PIN：', secret: '4132', extra: '｜¥24,684｜+81-98-862-0048', tel: '+81988620048', copy: '6206966646' },
-          { label: '12/28–30 Lieta Nakayama', value: '6947671829｜PIN：', secret: '1758', extra: '｜已付 ¥85,912｜+81-980-51-1511', tel: '+81980511511', copy: '6947671829' },
-          { label: '12/30–31 北谷門巴 Monpa', value: '6495644214｜PIN：', secret: '4367', extra: '｜¥31,091（現場另付11歲 ¥4,000）', tel: '+81989360088', copy: '6495644214' },
-          { label: '12/31–1/4 開南公寓 1107', value: '6206927140｜PIN：', secret: '3645', extra: '｜已付 ¥123,066｜房門密碼待 12/24 前後收信', tel: '+818070177105', copy: '6206927140' }
-        ]
-      },
-      {
-        title: '🍽️ 4 間已訂位餐廳＆罰則提醒',
-        badge: '現場付款',
-        rows: [
-          { label: '12/29 18:00 Chabu～', value: '2QJ3T8UYUT｜0980-43-7885｜未告知取消 ¥4,000／人', tel: '0980437885', copy: '2QJ3T8UYUT' },
-          { label: '12/31 18:00 焼肉もとぶ牧場', value: 'SSYF2S｜098-860-7511｜24h 內取消 ¥5,000／人', tel: '0988607511', copy: 'SSYF2S' },
-          { label: '1/1 18:00 串角 久茂地店', value: 'PL7956864848132ca｜050-5488-7520｜禁菸', tel: '05054887520', copy: 'PL7956864848132ca' },
-          { label: '1/2 18:00 お肉の一心', value: 'rRV3HFD｜098-866-0736｜無兒童椅・24h 內罰 ¥3,300／人', tel: '0988660736', copy: 'rRV3HFD' }
-        ]
-      },
-      {
-        title: '🛡️ 旅遊保險與上網備忘',
-        badge: '臺產旅平險',
-        rows: [
-          { label: '保單（不含喬）', value: '正式保單與英文證明已存手機離線｜號碼：', secret: '已投保（請閱PDF）' },
-          { label: '保單（喬）', value: '正式保單與英文證明已存手機離線｜號碼：', secret: '已投保（請閱PDF）' },
-          { label: '臺產 SOS 專線', value: '+886-2-6619-9205（24 小時海外急難救助）', tel: '+886266199205' },
-          { label: '爸爸 eSIM', value: 'DJB 暢日卡 PLUS（8+1 天共 9 天）｜訂單 #6485479｜12/27 登機前掃碼' },
-          { label: '媽媽上網', value: '建議搭配 KDDI 原生 9 天 eSIM 或原號漫遊（雙網備援）' }
-        ]
-      }
-    ];
-
-    // ------------------------------------------------------------------
-    // 6. Notes, Emergency & Checklist Data
+    // 5. Notes, Emergency & Checklist Data
     // ------------------------------------------------------------------
     const TRAVEL_NOTES = [
       {
@@ -1593,25 +1494,24 @@
     const CHECKLIST_ITEMS = [
       { id: 'c1', cat: '行前必辦＆確認', label: '開南公寓 1107 minpakuIN 住客登錄（截圖 QR Code）', doneNote: '先前已處理' },
       { id: 'c2', cat: '行前必辦＆確認', label: '北谷 Monpa 飯店併床＆嬰兒床確認', doneNote: '先前已處理' },
-      { id: 'c3', cat: '行前必辦＆確認', label: 'Tabelog「Chabu～ 名護店」（2QJ3T8UYUT）確認保留', doneNote: '先前已處理' },
+      { id: 'c3', cat: '行前必辦＆確認', label: 'Tabelog「Chabu～ 名護店」確認保留', doneNote: '先前已處理' },
       { id: 'c4', cat: '行前必辦＆確認', label: '幸福鬆餅瀨長島確認改現場候位', doneNote: '先前已處理' },
-      { id: 'c5', cat: '行前必辦＆確認', label: '燒肉もとぶ牧場（SSYF2S）無包廂標記確認', doneNote: '先前已處理' },
+      { id: 'c5', cat: '行前必辦＆確認', label: '燒肉もとぶ牧場無包廂標記確認', doneNote: '先前已處理' },
       { id: 'c6', cat: '下週收尾＆上網', label: '填妥 Visit Japan Web（全家 5 人）並截圖 QR Code' },
       { id: 'c7', cat: '下週收尾＆上網', label: '確認媽媽手機上網方案（KDDI 原生 eSIM 或原號漫遊）' },
       { id: 'c8', cat: '下週收尾＆上網', label: '爸爸 12/27 登機前連 Wi-Fi 掃描 DJB 暢日卡 PLUS（9 天）' },
-      { id: 'c9', cat: '下週收尾＆上網', label: '領出 Richart 日圓現鈔＋確認 OTS 刷卡額度（¥219,040）' },
+      { id: 'c9', cat: '下週收尾＆上網', label: '領出 Richart 日圓現鈔＋確認 OTS 刷卡額度' },
       { id: 'c10', cat: '證件＆離線存檔', label: '隨身袋收齊 5 本護照、夫妻駕照正本＋紙本日文譯本原件', doneNote: '先前已核對' },
-      { id: 'c11', cat: '證件＆離線存檔', label: '手機離線存好 4 份臺產保單 PDF、華航機票、OTS 回信與 minpakuIN QR' },
+      { id: 'c11', cat: '證件＆離線存檔', label: '手機離線存好「機密錦囊 PDF」、臺產保單 PDF、華航機票與 minpakuIN QR' },
       { id: 'c12', cat: '證件＆離線存檔', label: '留意 12/24 前後開南公寓 1107 房門密碼信' },
-      { id: 'c13', cat: '返台對帳', label: '出帳後核對富邦 7208 的 Toyota（99944658300）退刷 ¥166,908' }
+      { id: 'c13', cat: '返台對帳', label: '出帳後核對原 Toyota 租車退刷款項（單號與卡別詳見離線 PDF）' }
     ];
 
     // ------------------------------------------------------------------
-    // 7. App State & LocalStorage
+    // 6. App State & LocalStorage
     // ------------------------------------------------------------------
     let activeTab = 'daily';
     let currentDayIndex = 0;
-    let showSecrets = false;
     let checkState = {};
     const CHECK_STORAGE_KEY = 'mj_okinawa_checklist_v2';
 
@@ -1646,22 +1546,6 @@
       }, 2000);
     }
 
-    function copyText(text) {
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        showToast(`已複製：${text}`, '📋');
-      } catch (err) {
-        showToast('複製失敗，請手動選取', '⚠️');
-      }
-    }
-
     function scrollToTop() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1681,7 +1565,7 @@
     }
 
     // ------------------------------------------------------------------
-    // 8. Rendering Functions
+    // 7. Rendering Functions
     // ------------------------------------------------------------------
     function renderFamilyBadges() {
       const wrap = document.getElementById('family-badges');
@@ -1882,44 +1766,6 @@
       }).join('');
     }
 
-    function toggleSecrets() {
-      showSecrets = !showSecrets;
-      const lbl = document.getElementById('secrets-label');
-      const ico = document.getElementById('secrets-icon');
-      if (lbl) lbl.textContent = showSecrets ? '隱藏 PIN 碼與保單號' : '顯示 PIN 碼與保單號';
-      if (ico) ico.textContent = showSecrets ? '🙈' : '👁️';
-      renderVault();
-    }
-
-    function renderVault() {
-      const wrap = document.getElementById('vault-container');
-      if (!wrap) return;
-      wrap.innerHTML = VAULT_SECTIONS.map(sec => `
-        <div class="sketch-card p-4 sm:p-5 space-y-3">
-          <div class="flex items-center justify-between gap-2 flex-wrap border-b border-dashed border-sepia-line/35 pb-2">
-            <h3 class="font-story text-base font-black text-sepia">${escapeHtml(sec.title)}</h3>
-            <span class="text-[10.5px] font-bold bg-paper-warm text-sepia-soft px-2.5 py-0.5 rounded-full border border-sepia-line/25">${escapeHtml(sec.badge)}</span>
-          </div>
-          <div class="space-y-2">
-            ${sec.rows.map(r => `
-              <div class="bg-paper-light sketch-subcard p-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
-                <div class="min-w-0">
-                  <div class="font-black text-forest">${escapeHtml(r.label)}</div>
-                  <div class="text-sepia mt-0.5 break-words">
-                    ${escapeHtml(r.value)}${r.secret ? (showSecrets ? `<strong class="text-terracotta font-black">${escapeHtml(r.secret)}</strong>` : `<span class="secret-mask">••••</span>`) : ''}${r.extra ? escapeHtml(r.extra) : ''}
-                  </div>
-                </div>
-                <div class="flex items-center gap-1.5 flex-shrink-0">
-                  ${r.copy ? `<button onclick="copyText('${escapeHtml(r.copy)}')" class="btn-storybook bg-paper-warm border border-sepia-line/35 text-sepia font-bold px-2.5 py-1 rounded-full text-[11px]">複製</button>` : ''}
-                  ${r.tel ? `<a href="tel:${escapeHtml(r.tel)}" class="btn-storybook bg-sea-soft border border-sea/35 text-sea font-bold px-2.5 py-1 rounded-full text-[11px]">撥號</a>` : ''}
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `).join('');
-    }
-
     function renderNotesAndEmergency() {
       const notesWrap = document.getElementById('notes-container');
       const emergWrap = document.getElementById('emergency-container');
@@ -1998,8 +1844,8 @@
     }
 
     // ------------------------------------------------------------------
-    // 10. Custom Family Cover Photo Storage (IndexedDB Blob, zero hardcoded base64)
-    //     + Cel-Shaded Okinawa Anime Landscape Fallback Canvas
+    // 8. Custom Family Cover Photo Storage (IndexedDB Blob, zero hardcoded base64)
+    //    + Cel-Shaded Okinawa Anime Landscape Fallback Canvas
     // ------------------------------------------------------------------
     const HERO_PHOTO_DB_NAME = 'mj_okinawa_cover_db';
     const HERO_PHOTO_STORE = 'cover';
@@ -2346,21 +2192,18 @@
 
       // Crisp sculpted anime cumulus clouds
       function drawCelCloud(puffs) {
-        // Cool blue-gray shadowed underside
         ctx.fillStyle = '#B8CDE0';
         puffs.forEach(([cx, cy, r]) => {
           ctx.beginPath();
           ctx.arc(sx(cx), sy(cy + r * 0.16), sc(r), 0, Math.PI * 2);
           ctx.fill();
         });
-        // Warm cream midtone body
         ctx.fillStyle = '#F3F0E4';
         puffs.forEach(([cx, cy, r]) => {
           ctx.beginPath();
           ctx.arc(sx(cx + r * 0.04), sy(cy - r * 0.05), sc(r * 0.94), 0, Math.PI * 2);
           ctx.fill();
         });
-        // Crisp sunlit pure-white crown highlight
         ctx.fillStyle = '#FFFDF7';
         puffs.forEach(([cx, cy, r]) => {
           ctx.beginPath();
@@ -2449,7 +2292,7 @@
       ctx.quadraticCurveTo(sx(645), sy(258), sx(725), sy(246));
       ctx.stroke();
 
-      // Sunlit olive-green hillside (harmonizes with dad's olive Henley!)
+      // Sunlit olive-green hillside
       ctx.fillStyle = '#56784B';
       ctx.beginPath();
       ctx.moveTo(0, sy(196));
@@ -2698,7 +2541,7 @@
     }
 
     // ------------------------------------------------------------------
-    // 11. Initialization
+    // 9. Initialization
     // ------------------------------------------------------------------
     function initApp() {
       try {
@@ -2707,7 +2550,6 @@
         renderDayPills();
         renderActiveDay();
         renderOverview();
-        renderVault();
         renderNotesAndEmergency();
         renderChecklist();
         loadSavedHeroPhoto().then(hasPhoto => {
