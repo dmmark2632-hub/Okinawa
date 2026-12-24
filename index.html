@@ -4,15 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <title>MJ一家的第一沖｜沖繩9天8夜水彩旅日記</title>
-  <!-- iPhone Home Screen App Icon & Web App Settings -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="MJ一家第一沖" />
   <link rel="apple-touch-icon" sizes="180x180" href="icon.jpg" />
   <link rel="icon" type="image/jpeg" href="icon.jpg" />
-  <!-- Load Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Load Japanese Diary Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Klee+One:wght@400;600&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet" />
@@ -61,7 +58,6 @@
     :root {
       --sepia-ink: #3A2C21;
       --paper-cream: #F3EAD2;
-      --paper-card: #FBF6E8;
     }
 
     body {
@@ -403,7 +399,7 @@
         <span id="trip-countdown-badge" class="hidden sm:inline-flex items-center gap-1 bg-ochre-soft text-[#7A4B16] text-[11px] font-bold px-2.5 py-1 rounded-full border border-ochre/40">
           ✈️ 準備出發
         </span>
-        <span class="inline-flex items-center gap-1 bg-sea-soft text-sea text-[11px] font-semibold px-2.5 py-1 rounded-full border border-sea/25">
+        <span id="online-pill-badge" class="inline-flex items-center gap-1 bg-sea-soft text-sea text-[11px] font-semibold px-2.5 py-1 rounded-full border border-sea/25">
           🇯🇵 日本時間
         </span>
       </div>
@@ -412,6 +408,13 @@
 
   <!-- Main Content -->
   <main class="max-w-3xl mx-auto px-3 sm:px-5 pt-4 pb-safe-nav">
+    <div id="offline-status-banner" class="hidden mb-3">
+      <span id="offline-status-text"></span>
+    </div>
+    <div id="sw-update-bar" class="hidden mb-3 sketch-subcard bg-forest-soft border-forest/45 px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs font-bold text-pine">
+      <span>✨ 手札有新版本已快取完成</span>
+      <button type="button" onclick="applySwUpdate()" class="btn-storybook bg-forest text-paper-light px-3 py-1 rounded-full text-[11px]">立即套用</button>
+    </div>
 
     <!-- TAB 1: DAILY STORYBOOK -->
     <section id="panel-daily" class="tab-panel space-y-5">
@@ -636,9 +639,6 @@
   </nav>
 
   <script>
-    // ------------------------------------------------------------------
-    // 1. Helpers & Verified Places Dictionary
-    // ------------------------------------------------------------------
     function escapeHtml(str) {
       return String(str)
         .replace(/&/g, '&amp;')
@@ -657,7 +657,6 @@
       const origin = stops[0];
       const dest = stops[stops.length - 1];
       const waypoints = stops.slice(1, -1);
-
       const params = new URLSearchParams();
       params.set('api', '1');
       params.set('origin', origin.name);
@@ -688,60 +687,59 @@
     }
 
     const P = {
-      airport:     { name: '那覇空港', id: 'ChIJjSyLjsRp5TQRkP5WN6rOTFA' },
-      ots:         { name: 'OTS臨空豊崎営業所', id: 'ChIJA_ZXXglo5TQRQg9q45KYr9Y' },
-      nahaWest:    { name: 'NAHA-WEST INN', id: 'ChIJJdVk25lp5TQRsrsX8nhUWFo' },
-      danbo:       { name: '暖暮 那覇牧志店', id: 'ChIJq6q-z3tp5TQR7_beBOTvC4Y' },
-      danboKainan: { name: '烈火ラーメン暖暮 那覇開南店', id: 'ChIJrVKlBABp5TQRp1sBYmqsU_c' },
-      manmaru:     { name: '甘味処 万丸 那覇泉崎店', id: 'ChIJ3x1yhp5p5TQRv5QbhbpSZE8' },
-      tigerPatch:  { name: 'Tiger Patch Embroidery', id: 'ChIJf3WbsA8S5TQRc9XVFhStg9I' },
-      avenuePark:  { name: 'アベニュー共同駐車場（第1）', id: 'ChIJBZ6M-VgT5TQR89B2TZsKvIc' },
-      kouriTower:  { name: '古宇利オーシャンタワー', id: 'ChIJEx3cOjJY5DQRJM-BcuwWU-g' },
-      heartRock:   { name: 'ハートロック', id: 'ChIJf3Y9SjJY5DQRIZUnKV_U1Hg' },
-      kouriShrimp: { name: 'KOURI SHRIMP', id: 'ChIJcep34MxZ5DQR5VjNV0a8HWg' },
-      park21:      { name: '21世紀の森公園', id: 'ChIJ3d7tZGP_5DQRXBFiKLO5Pbc' },
-      akemio:      { name: 'あけみおテラス', id: 'ChIJQcL7fAD_5DQRzuP5kj8UUQo' },
-      awNago:      { name: 'A&W名護21世紀の森公園店', id: 'ChIJvd9iIwD_5DQRb7X-rOVFB6w' },
-      lieta:       { name: 'Lieta Nakayama', id: 'ChIJI0kQi1L_5DQROsFIWhdf4CE' },
-      potama:      { name: 'ポーたま 沖縄本部町店', id: 'ChIJ-boutbP75DQR3014iAZnBBM' },
-      churaumi:    { name: '沖縄美ら海水族館', id: 'ChIJPZ5hUjH65DQR_p_dD3CmCOo' },
-      bise:        { name: '備瀬のフクギ並木', id: 'ChIJ6z_osjv65DQRNpoSOgG1iqM' },
-      pineapple:   { name: 'ナゴパイナップルパーク', id: 'ChIJpRkTRFL_5DQRaoYquVrISOQ' },
-      chabu:       { name: 'ちゃぁぶ～名護店', id: 'ChIJtfGBMHJV5DQRig1pShwnBQk' },
-      kyoda:       { name: '道の駅 許田', id: 'ChIJFfz3q_H_5DQRttsFg7-7wLE' },
-      manzamo:     { name: '万座毛', id: 'ChIJ-adBh3gD5TQRGFnnzG897N8' },
-      kintuki:     { name: '金月そば 読谷本店', id: 'ChIJP9dy5AQR5TQR9GS10nKbC98' },
-      banta:       { name: 'BANTA CAFE', id: 'ChIJWwtxRZkX5TQRd_jZvuds3BQ' },
-      minatogawa:  { name: '港川ステイツサイドタウン', id: 'ChIJVZI3L3pr5TQRq_bhNxMxk_w' },
-      monpa:       { name: 'コンドミニアムホテル モンパ', id: 'ChIJfYLUqhoT5TQRlPrsjEaoFk0' },
-      americanVil: { name: '美浜アメリカンビレッジ', id: 'ChIJzZoVCAUT5TQRzIueHYt83hs' },
-      kijimuna:    { name: 'Taco Rice Cafe Kijimuna Depot Island', id: 'ChIJReXHeAUT5TQRc0wG9u2ZGvI' },
-      zoo:         { name: '沖縄こどもの国', id: 'ChIJDaYAgHMS5TQRC-7ZO_2U5Is' },
-      kisekiUra:   { name: '貝出汁らーめん 奇跡 浦添本店', id: 'ChIJtyNmL4dp5TQR_ws15JMyF5w' },
-      kisekiCha:   { name: '貝出汁らーめん 奇跡 北谷店', id: 'ChIJ7zEURVsT5TQRO5kDpaCioeQ' },
-      rycom:       { name: 'イオンモール沖縄ライカム', id: 'ChIJJ_TSFGIS5TQRa_HkdjGALss' },
-      kainan:      { name: 'ブランシエラ那覇開南プレミスト', id: 'ChIJu0CyaKFp5TQRlfotV0EJ6PE' },
-      motobu:      { name: '焼肉もとぶ牧場 国際通り店', id: 'ChIJ6_gI7Ahp5TQRRAArCAk2Z2Y' },
-      naminoueSh:  { name: '波上宮', id: 'ChIJdT8KUYVp5TQRrCRV4eFRanc' },
-      naminoueBe:  { name: '波の上ビーチ', id: 'ChIJCW_zD5Bp5TQRngNNmTHsPVg' },
-      tondoOroku:  { name: '琉球新麺 通堂 小禄本店', id: 'ChIJGaKzQLFp5TQRYmh800Fdr9o' },
-      tondoYori:   { name: '琉球新麺 通堂 寄宮十字路店', id: 'ChIJgchRvmtp5TQRqWidlmDyLdc' },
-      ounoyama:    { name: '奥武山公園', id: 'ChIJq6rqhqNp5TQRL0Kvs0alP5o' },
-      kushikado:   { name: '串角 久茂地店', id: 'ChIJl_1EHHlp5TQRj2wPDG5duBM' },
-      urasoePark:  { name: '浦添大公園', id: 'ChIJzwFiZYBs5TQRfOoeh9o5BOY' },
-      parco:       { name: 'PARCO CITY', id: 'ChIJxZQf9gpr5TQRwLWyT5Osigc' },
-      issin:       { name: 'お肉の一心', id: 'ChIJLcZbI5xp5TQRtD4FrGpXwws' },
-      shuri:       { name: '首里城公園', id: 'ChIJZ9v0bP5r5TQRi0-esrqficA' },
-      ashibinaa:   { name: '沖縄アウトレットモール あしびなー', id: 'ChIJ98yehgto5TQRJj4hYbNQH9U' },
-      senaga:      { name: 'ウミカジテラス 瀬長島', id: 'ChIJTXE7iR5o5TQRuIMt_jUINqU' },
-      gyoshi:      { name: '漁師食堂 大ばんぶる舞', id: 'ChIJyWVLfARr5TQReiziDijRcD4' },
-      yachimun:    { name: 'やちむん通り', id: 'ChIJ26Rz129p5TQRKpGosmnIhxg' },
-      makishi:     { name: '第一牧志公設市場', id: 'ChIJy1Zdsr9p5TQR2ET-2o69ZKg' },
-      koyaji:      { name: 'とんかつ小やじ那覇店', id: 'ChIJXZSYUXJp5TQRKHRayqxu2a4' },
-      dmm:         { name: 'DMMかりゆし水族館', id: 'ChIJx5aUc7Rp5TQRd7FStKxoa24' },
-      iias:        { name: 'イーアス沖縄豊崎', id: 'ChIJj-bxt39p5TQRVVi5ETcWlRM' },
-      steak88:     { name: 'ステーキハウス88 那覇空港店', id: 'ChIJ8fSLsNRp5TQRpF7HkZ8yxOs' },
-      // 新增／替換景點與彈性備案（Google Maps Place ID 已驗證）
+      airport:       { name: '那覇空港', id: 'ChIJjSyLjsRp5TQRkP5WN6rOTFA' },
+      ots:           { name: 'OTS臨空豊崎営業所', id: 'ChIJA_ZXXglo5TQRQg9q45KYr9Y' },
+      nahaWest:      { name: 'NAHA-WEST INN', id: 'ChIJJdVk25lp5TQRsrsX8nhUWFo' },
+      danbo:         { name: '暖暮 那覇牧志店', id: 'ChIJq6q-z3tp5TQR7_beBOTvC4Y' },
+      danboKainan:   { name: '烈火ラーメン暖暮 那覇開南店', id: 'ChIJrVKlBABp5TQRp1sBYmqsU_c' },
+      manmaru:       { name: '甘味処 万丸 那覇泉崎店', id: 'ChIJ3x1yhp5p5TQRv5QbhbpSZE8' },
+      tigerPatch:    { name: 'Tiger Patch Embroidery', id: 'ChIJf3WbsA8S5TQRc9XVFhStg9I' },
+      avenuePark:    { name: 'アベニュー共同駐車場（第1）', id: 'ChIJBZ6M-VgT5TQR89B2TZsKvIc' },
+      kouriTower:    { name: '古宇利オーシャンタワー', id: 'ChIJEx3cOjJY5DQRJM-BcuwWU-g' },
+      heartRock:     { name: 'ハートロック', id: 'ChIJf3Y9SjJY5DQRIZUnKV_U1Hg' },
+      kouriShrimp:   { name: 'KOURI SHRIMP', id: 'ChIJcep34MxZ5DQR5VjNV0a8HWg' },
+      park21:        { name: '21世紀の森公園', id: 'ChIJ3d7tZGP_5DQRXBFiKLO5Pbc' },
+      akemio:        { name: 'あけみおテラス', id: 'ChIJQcL7fAD_5DQRzuP5kj8UUQo' },
+      awNago:        { name: 'A&W名護21世紀の森公園店', id: 'ChIJvd9iIwD_5DQRb7X-rOVFB6w' },
+      lieta:         { name: 'Lieta Nakayama', id: 'ChIJI0kQi1L_5DQROsFIWhdf4CE' },
+      potama:        { name: 'ポーたま 沖縄本部町店', id: 'ChIJ-boutbP75DQR3014iAZnBBM' },
+      churaumi:      { name: '沖縄美ら海水族館', id: 'ChIJPZ5hUjH65DQR_p_dD3CmCOo' },
+      bise:          { name: '備瀬のフクギ並木', id: 'ChIJ6z_osjv65DQRNpoSOgG1iqM' },
+      pineapple:     { name: 'ナゴパイナップルパーク', id: 'ChIJpRkTRFL_5DQRaoYquVrISOQ' },
+      chabu:         { name: 'ちゃぁぶ～名護店', id: 'ChIJtfGBMHJV5DQRig1pShwnBQk' },
+      kyoda:         { name: '道の駅 許田', id: 'ChIJFfz3q_H_5DQRttsFg7-7wLE' },
+      manzamo:       { name: '万座毛', id: 'ChIJ-adBh3gD5TQRGFnnzG897N8' },
+      kintuki:       { name: '金月そば 読谷本店', id: 'ChIJP9dy5AQR5TQR9GS10nKbC98' },
+      banta:         { name: 'BANTA CAFE', id: 'ChIJWwtxRZkX5TQRd_jZvuds3BQ' },
+      minatogawa:    { name: '港川ステイツサイドタウン', id: 'ChIJVZI3L3pr5TQRq_bhNxMxk_w' },
+      monpa:         { name: 'コンドミニアムホテル モンパ', id: 'ChIJfYLUqhoT5TQRlPrsjEaoFk0' },
+      americanVil:   { name: '美浜アメリカンビレッジ', id: 'ChIJzZoVCAUT5TQRzIueHYt83hs' },
+      kijimuna:      { name: 'Taco Rice Cafe Kijimuna Depot Island', id: 'ChIJReXHeAUT5TQRc0wG9u2ZGvI' },
+      zoo:           { name: '沖縄こどもの国', id: 'ChIJDaYAgHMS5TQRC-7ZO_2U5Is' },
+      kisekiUra:     { name: '貝出汁らーめん 奇跡 浦添本店', id: 'ChIJtyNmL4dp5TQR_ws15JMyF5w' },
+      kisekiCha:     { name: '貝出汁らーめん 奇跡 北谷店', id: 'ChIJ7zEURVsT5TQRO5kDpaCioeQ' },
+      rycom:         { name: 'イオンモール沖縄ライカム', id: 'ChIJJ_TSFGIS5TQRa_HkdjGALss' },
+      kainan:        { name: 'ブランシエラ那覇開南プレミスト', id: 'ChIJu0CyaKFp5TQRlfotV0EJ6PE' },
+      motobu:        { name: '焼肉もとぶ牧場 国際通り店', id: 'ChIJ6_gI7Ahp5TQRRAArCAk2Z2Y' },
+      naminoueSh:    { name: '波上宮', id: 'ChIJdT8KUYVp5TQRrCRV4eFRanc' },
+      naminoueBe:    { name: '波の上ビーチ', id: 'ChIJCW_zD5Bp5TQRngNNmTHsPVg' },
+      tondoOroku:    { name: '琉球新麺 通堂 小禄本店', id: 'ChIJGaKzQLFp5TQRYmh800Fdr9o' },
+      tondoYori:     { name: '琉球新麺 通堂 寄宮十字路店', id: 'ChIJgchRvmtp5TQRqWidlmDyLdc' },
+      ounoyama:      { name: '奥武山公園', id: 'ChIJq6rqhqNp5TQRL0Kvs0alP5o' },
+      kushikado:     { name: '串角 久茂地店', id: 'ChIJl_1EHHlp5TQRj2wPDG5duBM' },
+      urasoePark:    { name: '浦添大公園', id: 'ChIJzwFiZYBs5TQRfOoeh9o5BOY' },
+      parco:         { name: 'PARCO CITY', id: 'ChIJxZQf9gpr5TQRwLWyT5Osigc' },
+      issin:         { name: 'お肉の一心', id: 'ChIJLcZbI5xp5TQRtD4FrGpXwws' },
+      shuri:         { name: '首里城公園', id: 'ChIJZ9v0bP5r5TQRi0-esrqficA' },
+      ashibinaa:     { name: '沖縄アウトレットモール あしびなー', id: 'ChIJ98yehgto5TQRJj4hYbNQH9U' },
+      senaga:        { name: 'ウミカジテラス 瀬長島', id: 'ChIJTXE7iR5o5TQRuIMt_jUINqU' },
+      gyoshi:        { name: '漁師食堂 大ばんぶる舞', id: 'ChIJyWVLfARr5TQReiziDijRcD4' },
+      yachimun:      { name: 'やちむん通り', id: 'ChIJ26Rz129p5TQRKpGosmnIhxg' },
+      makishi:       { name: '第一牧志公設市場', id: 'ChIJy1Zdsr9p5TQR2ET-2o69ZKg' },
+      koyaji:        { name: 'とんかつ小やじ那覇店', id: 'ChIJXZSYUXJp5TQRKHRayqxu2a4' },
+      dmm:           { name: 'DMMかりゆし水族館', id: 'ChIJx5aUc7Rp5TQRd7FStKxoa24' },
+      iias:          { name: 'イーアス沖縄豊崎', id: 'ChIJj-bxt39p5TQRVVi5ETcWlRM' },
+      steak88:       { name: 'ステーキハウス88 那覇空港店', id: 'ChIJ8fSLsNRp5TQRpF7HkZ8yxOs' },
       okashiGoten:   { name: '御菓子御殿 名護店', id: 'ChIJBWT12Lj45DQRv0-vqugULsU' },
       kanehide:      { name: 'タウンプラザかねひで 美ら海市場', id: 'ChIJd-eg1OT75DQRp9JEEMoXAAw' },
       aeonNago:      { name: 'イオン名護店', id: 'ChIJG1MS9PtV5DQRWRDTmYFzAko' },
@@ -769,9 +767,6 @@
       bsAirportIntl: { name: 'ブルーシール 那覇空港国際線ターミナル店', id: 'ChIJGScOQAJp5TQREsHW5dT6S9s' },
     };
 
-    // ------------------------------------------------------------------
-    // 2. Compact Hand-Inked Route Doodles & Sepia Timeline Icons
-    // ------------------------------------------------------------------
     function getLegIllustrationSvg(type) {
       if (type === 'highway') {
         return `<svg viewBox="0 0 44 26" class="leg-doodle-svg w-[42px] h-[25px]" aria-hidden="true">
@@ -867,7 +862,6 @@
         '🗼': `<svg ${s}><path d="M9 19l2-12h2l2 12M7 19h10M10 11h4" fill="#DCEEF0"/><circle cx="12" cy="6" r="1.5" fill="#D46B50"/></svg>`,
         '💙': `<svg ${s}><path d="M12 19s-7-4.5-7-9.2A4 4 0 0112 7a4 4 0 017 2.8C19 14.5 12 19 12 19z" fill="#8DC6CF"/></svg>`,
         '🍤': `<svg ${s}><path d="M16 7c-4-2-9 1-9 6a5 5 0 007 4.5c2-1 2.5-3 1-4.5s-3.5-1-3.5 1" fill="#F2B48C"/><path d="M16 7l3-2M17 8l2 1"/></svg>`,
-        '🦖': `<svg ${s}><path d="M5 18c2-1 3-3 3-6 0-5 4-8 6-6 1 1 0 3-2 4 3 1 5 4 5 8H5z" fill="#B6CE96"/></svg>`,
         '🛝': `<svg ${s}><path d="M5 19V7h3v12M8 10c4 0 6 4 11 9h-4c-3-3-5-6-7-6" fill="#E9D6AE"/></svg>`,
         '✨': `<svg ${s}><path d="M12 4l1.6 4.8L18.5 10l-4.9 1.6L12 16.5l-1.6-4.9L5.5 10l4.9-1.2L12 4z" fill="#FBE39E"/></svg>`,
         '🍔': `<svg ${s}><path d="M4 12a8 6 0 0116 0H4z" fill="#EAB86E"/><path d="M3.5 14.5h17" stroke="#5A8759" stroke-width="2"/><rect x="4.5" y="16" width="15" height="3" rx="1.2" fill="#EAB86E"/></svg>`,
@@ -893,7 +887,6 @@
         '🎂': `<svg ${s}><rect x="4" y="12" width="16" height="7" rx="2" fill="#F8D8C8"/><path d="M4 15c2 1.2 4-1.2 6 0s4-1.2 6 0 2-1.2 4 0" stroke="#C0563B"/><path d="M9 12V9M15 12V9"/><circle cx="9" cy="7" r="1" fill="#F7C948" stroke="#C0563B"/><circle cx="15" cy="7" r="1" fill="#F7C948" stroke="#C0563B"/></svg>`,
         '🎢': `<svg ${s}><path d="M3 17c4-8 6-8 9 0s5-6 9-10" stroke="#5A8E9E"/><path d="M6 17v-3M12 17v-2M18 17V9"/></svg>`,
         '🛍️': `<svg ${s}><path d="M6 8h12l1 11H5L6 8z" fill="#E9D6BE"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>`,
-        '🥧': `<svg ${s}><path d="M4 13h16l-1.8 5H5.8L4 13z" fill="#E5C089"/><path d="M4.5 13c2-3 13-3 15 0" fill="#D47E5B"/></svg>`,
         '🏰': `<svg ${s}><path d="M4 19h16M6 19v-7h12v7M4 12h16M7 12l5-5 5 5" fill="#EAC1AE" stroke="#A64834"/></svg>`,
         '🥞': `<svg ${s}><ellipse cx="12" cy="15.5" rx="7" ry="2.2" fill="#E8C280"/><ellipse cx="12" cy="12" rx="6.5" ry="2.2" fill="#F0D092"/><ellipse cx="12" cy="8.5" rx="6" ry="2.2" fill="#F5DDA6"/><rect x="10.5" y="5.5" width="3" height="2" rx="0.5" fill="#FFFDF5"/></svg>`,
         '🐟': `<svg ${s}><path d="M4 12c3-4 9-4 13 0-4 4-10 4-13 0z" fill="#8DC0CC"/><path d="M17 12l3.5-3v6L17 12z" fill="#8DC0CC"/><circle cx="7.5" cy="11.5" r="0.6" fill="#3A2C21"/></svg>`,
@@ -907,9 +900,6 @@
       return map[rawEmoji] || `<span class="text-sm leading-none">${rawEmoji}</span>`;
     }
 
-    // ------------------------------------------------------------------
-    // 3. Family Avatar Stickers (媽媽長髮)
-    // ------------------------------------------------------------------
     const FAMILY_MEMBERS = [
       {
         name: '爸爸', role: '主駕駛・領航員', bg: '#EAEFE2', border: '#4D6145',
@@ -933,9 +923,6 @@
       }
     ];
 
-    // ------------------------------------------------------------------
-    // 4. Complete 9-Day Itinerary (index-v2 最新定案版)
-    // ------------------------------------------------------------------
     const DAYS = [
       {
         day: 1, isoDate: '2026-12-27', region: 'naha', regionLabel: '那霸',
@@ -947,38 +934,12 @@
         weather: { icon: '⛅', temp: '17°–21°C', rain: '20%', tip: '晚間海風稍涼，備薄外套' },
         routeStops: [P.airport, P.ots, P.nahaWest, P.danbo],
         items: [
+          { time: '15:50–18:30', icon: '✈️', title: '華航 CI132｜高雄 → 那霸機場', jpText: '那覇空港', place: P.airport, desc: '台灣時間 15:50 起飛 → 日本時間 18:30 抵達那霸機場國際航廈（已訂免費嬰兒餐 1 份）。', tags: ['CI132', 'A321neo'] },
+          { time: '18:30–19:00', icon: '🛃', title: '那霸機場入境通關＆領行李', jpText: '那覇空港 国際線', place: P.airport, desc: '走自動通關也記得確認取得「上陸許可」貼紙或印章；完成後往國內線 4 號出口 10A 等 OTS 接駁車。', alarm: '請在 18:55 前抵達國內線 4 號出口 10A，銜接 19:00 OTS 取車接駁！' },
+          { time: '19:00–20:10', icon: '🚐', title: 'OTS 臨空豐崎營業所取車', jpText: 'OTS臨空豊崎営業所', place: P.ots, desc: '備妥夫妻護照、台灣駕照正本、紙本日文譯本原件與主預約人信用卡（現場刷 ¥219,040），確認後向 ISOFIX 座椅與 Junior 座椅。', legBefore: { from: P.airport, to: P.ots, mode: 'driving', type: 'bus', label: '接駁車約 15–20 分鐘' } },
+          { time: '20:10–20:25', icon: '🏨', title: '辦理入住：那霸西旅店', jpText: 'NAHA-WEST INN', place: P.nahaWest, desc: '行李放好休息一下（飯店車位先到先得，滿位則停周邊投幣停車場）。', legBefore: { from: P.ots, to: P.nahaWest, mode: 'driving', type: 'car', label: '8.5 km｜約 14 分鐘' } },
           {
-            time: '15:50–18:30', icon: '✈️', title: '華航 CI132｜高雄 → 那霸機場',
-            jpText: '那覇空港',
-            place: P.airport,
-            desc: '台灣時間 15:50 起飛 → 日本時間 18:30 抵達那霸機場國際航廈（已訂免費嬰兒餐 1 份）。',
-            tags: ['CI132', 'A321neo']
-          },
-          {
-            time: '18:30–19:00', icon: '🛃', title: '那霸機場入境通關＆領行李',
-            jpText: '那覇空港 国際線',
-            place: P.airport,
-            desc: '走自動通關也記得確認取得「上陸許可」貼紙或印章；完成後往國內線 4 號出口 10A 等 OTS 接駁車。',
-            alarm: '請在 18:55 前抵達國內線 4 號出口 10A，銜接 19:00 OTS 取車接駁！'
-          },
-          {
-            time: '19:00–20:10', icon: '🚐', title: 'OTS 臨空豐崎營業所取車',
-            jpText: 'OTS臨空豊崎営業所',
-            place: P.ots,
-            desc: '備妥夫妻護照、台灣駕照正本、紙本日文譯本原件與主預約人信用卡（現場刷 ¥219,040），確認後向 ISOFIX 座椅與 Junior 座椅。',
-            legBefore: { from: P.airport, to: P.ots, mode: 'driving', type: 'bus', label: '接駁車約 15–20 分鐘' }
-          },
-          {
-            time: '20:10–20:25', icon: '🏨', title: '辦理入住：那霸西旅店',
-            jpText: 'NAHA-WEST INN',
-            place: P.nahaWest,
-            desc: '行李放好休息一下（飯店車位先到先得，滿位則停周邊投幣停車場）。',
-            legBefore: { from: P.ots, to: P.nahaWest, mode: 'driving', type: 'car', label: '8.5 km｜約 14 分鐘' }
-          },
-          {
-            time: '20:50–21:45', icon: '🍜', title: '晚餐：暖暮拉麵 那霸牧志店 / 開南店',
-            jpText: '暖暮 那覇牧志店 / 烈火ラーメン暖暮',
-            place: P.danbo,
+            time: '20:50–21:45', icon: '🍜', title: '晚餐：暖暮拉麵 那霸牧志店 / 開南店', jpText: '暖暮 那覇牧志店 / 烈火ラーメン暖暮', place: P.danbo,
             desc: '視體力決定走牧志店或開南店；備案：Union 24H 超市買熟食回房（三笠食堂 松山店週日平時 21:00 打烊，20:50 後抵達恐趕不上，除非提早否則改超市）。',
             legBefore: { from: P.nahaWest, to: P.danbo, mode: 'driving', type: 'car', label: '約 8–10 分鐘' },
             extraLinks: [
@@ -998,98 +959,28 @@
         weather: { icon: '🌤️', temp: '16°–20°C', rain: '15%', tip: '北部海邊風大，洋蔥式穿法' },
         routeStops: [P.nahaWest, P.manmaru, P.tigerPatch, P.kouriTower, P.kouriShrimp, P.heartRock, P.pineapple, P.park21, P.awNago, P.lieta],
         items: [
+          { time: '07:00', icon: '🧳', title: '那霸西旅店 退房出發', jpText: 'NAHA-WEST INN', place: P.nahaWest, desc: '行李上車（最晚須於 11:00 前退房）。' },
+          { time: '07:05–08:15', icon: '🥪', title: '早餐：甘味處 萬丸 那霸泉崎店', jpText: '甘味処 万丸 那覇泉崎店', place: P.manmaru, desc: '週一至五 07:00–15:00，店旁車位僅限輕型車，8 人座需停周邊收費停車場。', legBefore: { from: P.nahaWest, to: P.manmaru, mode: 'driving', type: 'car', label: '950 m｜約 4 分鐘' } },
+          { time: '08:15–08:55', icon: '🚗', title: '北上前往沖縄市（中央公園大道）', jpText: '沖縄市 中央', place: P.tigerPatch, desc: '走國道 330 號接沖繩自動車道（過路費約 ¥500），預留 5 分鐘找停車位。', alarm: '務必於 08:15 前離開萬丸，確保 09:00 準時趕上老虎布章開門！', legBefore: { from: P.manmaru, to: P.tigerPatch, mode: 'driving', type: 'highway', label: '24.7 km｜約 40 分鐘' } },
+          { time: '09:00–09:30', icon: '🐯', title: '老虎刺繡布章專賣店 採買現貨', jpText: 'Tiger Patch Embroidery・パッチショップ タイガーエンブ', place: P.tigerPatch, desc: '週一至六 09:00–18:00（12/29–1/3 年末年始公休，今日為年前最後營業日）。請改停 09:00 營業的「アベニュー共同駐車場（第1）」。', extraLinks: [{ label: '09:00 第1停車場', url: buildPlaceUrl(P.avenuePark.name, P.avenuePark.id) }] },
+          { time: '10:40–11:55', icon: '🗼', title: '古宇利海洋塔', jpText: '古宇利オーシャンタワー', place: P.kouriTower, desc: '坐上自動高爾夫球車上塔俯瞰超藍古宇利大橋！', legBefore: { from: P.tigerPatch, to: P.kouriTower, mode: 'driving', type: 'highway', label: '65 km｜約 1 小時 6 分' } },
+          { time: '12:00–13:10', icon: '🍤', title: '午餐：古宇利蝦蝦飯（已與心形岩對調）', jpText: 'KOURI SHRIMP 古宇利シュリンプ', place: P.kouriShrimp, desc: '每日 11:00–16:00，先吃飽再帶孩子去沙灘看心形岩比較有體力！', legBefore: { from: P.kouriTower, to: P.kouriShrimp, mode: 'driving', type: 'car', label: '約 5 分鐘' } },
+          { time: '13:15–13:50', icon: '💙', title: '心形岩（蒂努海灘）', jpText: 'ハートロック', place: P.heartRock, desc: '24 小時開放，走一小段礁岩路拍照吹海風，帶 1 歲弟弟建議用揹巾或大人抱。', legBefore: { from: P.kouriShrimp, to: P.heartRock, mode: 'driving', type: 'car', label: '約 6 分鐘' } },
           {
-            time: '07:00', icon: '🧳', title: '那霸西旅店 退房出發',
-            jpText: 'NAHA-WEST INN',
-            place: P.nahaWest,
-            desc: '行李上車（最晚須於 11:00 前退房）。'
-          },
-          {
-            time: '07:05–08:15', icon: '🥪', title: '早餐：甘味處 萬丸 那霸泉崎店',
-            jpText: '甘味処 万丸 那覇泉崎店',
-            place: P.manmaru,
-            desc: '週一至五 07:00–15:00，店旁車位僅限輕型車，8 人座需停周邊收費停車場。',
-            legBefore: { from: P.nahaWest, to: P.manmaru, mode: 'driving', type: 'car', label: '950 m｜約 4 分鐘' }
-          },
-          {
-            time: '08:15–08:55', icon: '🚗', title: '北上前往沖縄市（中央公園大道）',
-            jpText: '沖縄市 中央',
-            place: P.tigerPatch,
-            desc: '走國道 330 號接沖繩自動車道（過路費約 ¥500），預留 5 分鐘找停車位。',
-            alarm: '務必於 08:15 前離開萬丸，確保 09:00 準時趕上老虎布章開門！',
-            legBefore: { from: P.manmaru, to: P.tigerPatch, mode: 'driving', type: 'highway', label: '24.7 km｜約 40 分鐘' }
-          },
-          {
-            time: '09:00–09:30', icon: '🐯', title: '老虎刺繡布章專賣店 採買現貨',
-            jpText: 'Tiger Patch Embroidery・パッチショップ タイガーエンブ',
-            place: P.tigerPatch,
-            desc: '週一至六 09:00–18:00（12/29–1/3 年末年始公休，今日為年前最後營業日）。請改停 09:00 營業的「アベニュー共同駐車場（第1）」。',
-            extraLinks: [
-              { label: '09:00 第1停車場', url: buildPlaceUrl(P.avenuePark.name, P.avenuePark.id) }
-            ]
-          },
-          {
-            time: '10:40–11:55', icon: '🗼', title: '古宇利海洋塔',
-            jpText: '古宇利オーシャンタワー',
-            place: P.kouriTower,
-            desc: '坐上自動高爾夫球車上塔俯瞰超藍古宇利大橋！',
-            legBefore: { from: P.tigerPatch, to: P.kouriTower, mode: 'driving', type: 'highway', label: '65 km｜約 1 小時 6 分' }
-          },
-          {
-            time: '12:00–13:10', icon: '🍤', title: '午餐：古宇利蝦蝦飯（已與心形岩對調）',
-            jpText: 'KOURI SHRIMP 古宇利シュリンプ',
-            place: P.kouriShrimp,
-            desc: '每日 11:00–16:00，先吃飽再帶孩子去沙灘看心形岩比較有體力！',
-            legBefore: { from: P.kouriTower, to: P.kouriShrimp, mode: 'driving', type: 'car', label: '約 5 分鐘' }
-          },
-          {
-            time: '13:15–13:50', icon: '💙', title: '心形岩（蒂努海灘）',
-            jpText: 'ハートロック',
-            place: P.heartRock,
-            desc: '24 小時開放，走一小段礁岩路拍照吹海風，帶 1 歲弟弟建議用揹巾或大人抱。',
-            legBefore: { from: P.kouriShrimp, to: P.heartRock, mode: 'driving', type: 'car', label: '約 6 分鐘' }
-          },
-          {
-            time: '14:20–15:50', icon: '🍍', title: '名護鳳梨園（從 Day 3 移入）',
-            jpText: 'ナゴパイナップルパーク',
-            place: P.pineapple,
+            time: '14:20–15:50', icon: '🍍', title: '名護鳳梨園（從 Day 3 移入）', jpText: 'ナゴパイナップルパーク', place: P.pineapple,
             desc: '平時 10:00–18:00（出發前再確認年末年始公告）；搭自動鳳梨車、動線平緩且多有遮蔽，離 Lieta Nakayama 僅約 5 分鐘，累了可先回房休息。沿途經過御菓子御殿 名護店（09:00–18:00），想上廁所或買紅芋塔可免費短停約 15–20 分鐘。',
             legBefore: { from: P.heartRock, to: P.pineapple, mode: 'driving', type: 'car', label: '約 25–30 分鐘' },
-            extraLinks: [
-              { label: '御菓子御殿 名護店(順停)', url: buildPlaceUrl(P.okashiGoten.name, P.okashiGoten.id) }
-            ]
+            extraLinks: [{ label: '御菓子御殿 名護店(順停)', url: buildPlaceUrl(P.okashiGoten.name, P.okashiGoten.id) }]
           },
           {
-            time: '16:05–17:20', icon: '🛝', title: '21 世紀之森公園 放電',
-            jpText: '21世紀の森公園',
-            place: P.park21,
+            time: '16:05–17:20', icon: '🛝', title: '21 世紀之森公園 放電', jpText: '21世紀の森公園', place: P.park21,
             desc: '週一 09:00–21:00，日落約 17:45，備防風外套與替換衣物；順路點心：Blue Seal 名護店（10:00–21:00）。',
             legBefore: { from: P.pineapple, to: P.park21, mode: 'driving', type: 'car', label: '約 10–15 分鐘' },
-            extraLinks: [
-              { label: 'Blue Seal 名護店', url: buildPlaceUrl(P.bsNago.name, P.bsNago.id) }
-            ]
+            extraLinks: [{ label: 'Blue Seal 名護店', url: buildPlaceUrl(P.bsNago.name, P.bsNago.id) }]
           },
-          {
-            time: '17:20–17:40', icon: '✨', title: '明見露台 傍晚點燈散步',
-            jpText: 'あけみおテラス',
-            place: P.akemio,
-            desc: '位於 21 世紀之森公園內，欣賞冬日傍晚的點燈氣氛（園內步行免挪車）。',
-            legBefore: { from: P.park21, to: P.akemio, mode: 'walking', type: 'walk', label: '園內步行約 3 分鐘' }
-          },
-          {
-            time: '17:40–18:55', icon: '🍔', title: '晚餐：A&W 美式漢堡 名護 21 世紀之森公園店',
-            jpText: 'A&W名護21世紀の森公園店',
-            place: P.awNago,
-            desc: '營業至 20:00（無得來速、車上點餐與手機點餐）。備案：逾 19:30 或小孩累睡改 A&W Nago Store（06:00–01:00）得來速外帶；客滿可轉同棟其他餐廳。',
-            legBefore: { from: P.akemio, to: P.awNago, mode: 'walking', type: 'walk', label: '步行約 100 m' }
-          },
-          {
-            time: '19:05', icon: '🏡', title: '入住：名護麗塔中山飯店（第 1 晚）',
-            jpText: 'Lieta Nakayama',
-            place: P.lieta,
-            desc: '84㎡ 大空間附洗烘衣機，把這兩天的衣服輕鬆洗乾淨。',
-            legBefore: { from: P.awNago, to: P.lieta, mode: 'driving', type: 'car', label: '4.4 km｜約 8 分鐘' }
-          }
+          { time: '17:20–17:40', icon: '✨', title: '明見露台 傍晚點燈散步', jpText: 'あけみおテラス', place: P.akemio, desc: '位於 21 世紀之森公園內，欣賞冬日傍晚的點燈氣氛（園內步行免挪車）。', legBefore: { from: P.park21, to: P.akemio, mode: 'walking', type: 'walk', label: '園內步行約 3 分鐘' } },
+          { time: '17:40–18:55', icon: '🍔', title: '晚餐：A&W 美式漢堡 名護 21 世紀之森公園店', jpText: 'A&W名護21世紀の森公園店', place: P.awNago, desc: '營業至 20:00（無得來速、車上點餐與手機點餐）。備案：逾 19:30 或小孩累睡改 A&W Nago Store（06:00–01:00）得來速外帶；客滿可轉同棟其他餐廳。', legBefore: { from: P.akemio, to: P.awNago, mode: 'walking', type: 'walk', label: '步行約 100 m' } },
+          { time: '19:05', icon: '🏡', title: '入住：名護麗塔中山飯店（第 1 晚）', jpText: 'Lieta Nakayama', place: P.lieta, desc: '84㎡ 大空間附洗烘衣機，把這兩天的衣服輕鬆洗乾淨。', legBefore: { from: P.awNago, to: P.lieta, mode: 'driving', type: 'car', label: '4.4 km｜約 8 分鐘' } }
         ]
       },
       {
@@ -1102,31 +993,11 @@
         weather: { icon: '⛅', temp: '16°–20°C', rain: '25%', tip: '水族館室內舒適，備摺疊傘' },
         routeStops: [P.lieta, P.potama, P.churaumi, P.bise, P.kanehide, P.pancholina, P.chabu, P.lieta],
         items: [
+          { time: '08:15–08:55', icon: '🍙', title: '早餐：豬肉蛋飯糰 本部町店', jpText: 'ポーたま 沖縄本部町店', place: P.potama, desc: '07:50 從名護麗塔中山飯店出發，每日 07:00–20:00 營業。', legBefore: { from: P.lieta, to: P.potama, mode: 'driving', type: 'car', label: '13.9 km｜約 20 分鐘' } },
+          { time: '09:00–13:00', icon: '🐋', title: '沖繩美麗海水族館＆午餐', jpText: '沖縄美ら海水族館', place: P.churaumi, desc: '黑潮之海大水槽＋海豚秀；午餐於館內藍海景觀餐廳（Ocean Blue）/ 伊諾自助餐（Inoh）依現場排隊決定。', legBefore: { from: P.potama, to: P.churaumi, mode: 'driving', type: 'car', label: '1.8 km｜約 3 分鐘' } },
+          { time: '13:15–14:30', icon: '🌿', title: '備瀨福木林道 散步', jpText: '備瀬のフクギ並木', place: P.bise, desc: '濃綠樹蔭與海風超像龍貓會出現的森林隧道！避雷提醒：Blue Seal 備瀨福木林道店（フクギ並木店）週二公休。', legBefore: { from: P.churaumi, to: P.bise, mode: 'driving', type: 'car', label: '1.6 km｜約 6 分鐘' } },
           {
-            time: '08:15–08:55', icon: '🍙', title: '早餐：豬肉蛋飯糰 本部町店',
-            jpText: 'ポーたま 沖縄本部町店',
-            place: P.potama,
-            desc: '07:50 從名護麗塔中山飯店出發，每日 07:00–20:00 營業。',
-            legBefore: { from: P.lieta, to: P.potama, mode: 'driving', type: 'car', label: '13.9 km｜約 20 分鐘' }
-          },
-          {
-            time: '09:00–13:00', icon: '🐋', title: '沖繩美麗海水族館＆午餐',
-            jpText: '沖縄美ら海水族館',
-            place: P.churaumi,
-            desc: '黑潮之海大水槽＋海豚秀；午餐於館內藍海景觀餐廳（Ocean Blue）/ 伊諾自助餐（Inoh）依現場排隊決定。',
-            legBefore: { from: P.potama, to: P.churaumi, mode: 'driving', type: 'car', label: '1.8 km｜約 3 分鐘' }
-          },
-          {
-            time: '13:15–14:30', icon: '🌿', title: '備瀨福木林道 散步',
-            jpText: '備瀬のフクギ並木',
-            place: P.bise,
-            desc: '濃綠樹蔭與海風超像龍貓會出現的森林隧道！避雷提醒：Blue Seal 備瀨福木林道店（フクギ並木店）週二公休。',
-            legBefore: { from: P.churaumi, to: P.bise, mode: 'driving', type: 'car', label: '1.6 km｜約 6 分鐘' }
-          },
-          {
-            time: '14:45–15:30', icon: '🛒', title: '採買補給：金秀超市 美麗海市場',
-            jpText: 'タウンプラザかねひで 美ら海市場',
-            place: P.kanehide,
+            time: '14:45–15:30', icon: '🛒', title: '採買補給：金秀超市 美麗海市場', jpText: 'タウンプラザかねひで 美ら海市場', place: P.kanehide,
             desc: '每日 07:00–23:00，取代永旺名護店，大車好停、生鮮水果划算。備案：若需補買衣物／藥妝才改去永旺名護店（08:00–23:00）；若 12/28 因雨錯過鳳梨園或 21 世紀之森公園，可用 14:45–17:00 補跑（scape general store 週二公休）。',
             legBefore: { from: P.bise, to: P.kanehide, mode: 'driving', type: 'car', label: '回名護必經・順路採買' },
             extraLinks: [
@@ -1135,36 +1006,14 @@
             ]
           },
           {
-            time: '15:30–16:00', icon: '🥐', title: '順停：PANCHORI-NA 麵包店',
-            jpText: 'パンチョリーナ 名護',
-            place: P.pancholina,
+            time: '15:30–16:00', icon: '🥐', title: '順停：PANCHORI-NA 麵包店', jpText: 'パンチョリーナ 名護', place: P.pancholina,
             desc: '週一至五 07:00–19:00（週六日公休，避開週一風險）；買來可當 Day 4 退房前早餐或車上點心（下午熱門品項易完售，12/30 前確認年末休店）。順路點心：Blue Seal 名護店（10:00–21:00）。',
             legBefore: { from: P.kanehide, to: P.pancholina, mode: 'driving', type: 'car', label: '往名護市區順路' },
-            extraLinks: [
-              { label: 'Blue Seal 名護店', url: buildPlaceUrl(P.bsNago.name, P.bsNago.id) }
-            ]
+            extraLinks: [{ label: 'Blue Seal 名護店', url: buildPlaceUrl(P.bsNago.name, P.bsNago.id) }]
           },
-          {
-            time: '16:00–17:45', icon: '🛋️', title: '回名護麗塔中山飯店休息整理',
-            jpText: 'Lieta Nakayama',
-            place: P.lieta,
-            desc: '提早回房充電整理、洗衣服，讓孩子休息準備吃大餐。',
-            alarm: '最晚 17:45 務必離開飯店出發，避免錯過 18:00 訂位！',
-            legBefore: { from: P.pancholina, to: P.lieta, mode: 'driving', type: 'car', label: '返回飯店休息' }
-          },
-          {
-            time: '18:00–20:00', icon: '🍲', title: '【已訂位】查布阿古豬涮涮鍋 名護店',
-            jpText: 'ちゃぁぶ～名護店',
-            place: P.chabu,
-            desc: '已訂位（預約碼見離線 PDF）｜5 位（含孩童 3 位）｜用餐限 2 小時，當天未告知取消罰 ¥4,000／人。',
-            legBefore: { from: P.lieta, to: P.chabu, mode: 'driving', type: 'car', label: '3.4 km｜約 7 分鐘' }
-          },
-          {
-            time: '20:10', icon: '🏡', title: '返回名護麗塔中山飯店（第 2 晚）',
-            jpText: 'Lieta Nakayama',
-            place: P.lieta,
-            legBefore: { from: P.chabu, to: P.lieta, mode: 'driving', type: 'car', label: '3.4 km｜約 7 分鐘' }
-          }
+          { time: '16:00–17:45', icon: '🛋️', title: '回名護麗塔中山飯店休息整理', jpText: 'Lieta Nakayama', place: P.lieta, desc: '提早回房充電整理、洗衣服，讓孩子休息準備吃大餐。', alarm: '最晚 17:45 務必離開飯店出發，避免錯過 18:00 訂位！', legBefore: { from: P.pancholina, to: P.lieta, mode: 'driving', type: 'car', label: '返回飯店休息' } },
+          { time: '18:00–20:00', icon: '🍲', title: '【已訂位】查布阿古豬涮涮鍋 名護店', jpText: 'ちゃぁぶ～名護店', place: P.chabu, desc: '已訂位（預約碼見離線 PDF）｜5 位（含孩童 3 位）｜用餐限 2 小時，當天未告知取消罰 ¥4,000／人。', legBefore: { from: P.lieta, to: P.chabu, mode: 'driving', type: 'car', label: '3.4 km｜約 7 分鐘' } },
+          { time: '20:10', icon: '🏡', title: '返回名護麗塔中山飯店（第 2 晚）', jpText: 'Lieta Nakayama', place: P.lieta, legBefore: { from: P.chabu, to: P.lieta, mode: 'driving', type: 'car', label: '3.4 km｜約 7 分鐘' } }
         ]
       },
       {
@@ -1177,67 +1026,15 @@
         weather: { icon: '☀️', temp: '17°–21°C', rain: '10%', tip: '萬座毛風強，幫孩子加防風衣' },
         routeStops: [P.lieta, P.kyoda, P.manzamo, P.kintuki, P.banta, P.minatogawa, P.monpa, P.kijimuna],
         items: [
+          { time: '09:15', icon: '🧳', title: '名護麗塔中山飯店 退房出發', jpText: 'Lieta Nakayama', place: P.lieta, desc: '最晚須於 10:00 前完成退房。' },
+          { time: '09:30–10:15', icon: '🍩', title: '許田休息站', jpText: '道の駅 許田', place: P.kyoda, desc: '買三矢本舖開口笑沙翁、海蘊天婦羅等點心當早餐與車上補給。', legBefore: { from: P.lieta, to: P.kyoda, mode: 'driving', type: 'car', label: '約 12 分鐘' } },
+          { time: '10:45–11:30', icon: '🐘', title: '萬座毛 觀景', jpText: '万座毛', place: P.manzamo, desc: '走海景步道看大象岩，風大記得幫孩子加外套。雨天備案：嘉手納賞機展望台（道の駅かでな，08:30–22:00）。', legBefore: { from: P.kyoda, to: P.manzamo, mode: 'driving', type: 'car', label: '約 28 分鐘' }, extraLinks: [{ label: '嘉手納展望台(雨備)', url: buildPlaceUrl(P.kadenaDeck.name, P.kadenaDeck.id) }] },
+          { time: '11:45–12:45', icon: '🍜', title: '午餐：金月蕎麥麵 讀谷本店', jpText: '金月そば 読谷本店', place: P.kintuki, desc: '沖繩麵人氣名店，早點到較好停車。備案：海濱美式餐廳（Seaside 嘉手納，週三至五 10:30–21:00，空間寬敞好停）。', legBefore: { from: P.manzamo, to: P.kintuki, mode: 'driving', type: 'car', label: '約 15 分鐘' }, extraLinks: [{ label: 'Seaside 嘉手納(備案)', url: buildPlaceUrl(P.seaside.name, P.seaside.id) }] },
+          { time: '13:00–14:15', icon: '☕', title: '星野海景咖啡館 看海休息', jpText: 'BANTA CAFE', place: P.banta, desc: '超療癒斷崖海景咖啡廳，坐下來發呆吹海風。', legBefore: { from: P.kintuki, to: P.banta, mode: 'driving', type: 'car', label: '約 12 分鐘' } },
+          { time: '14:55–16:15', icon: '🧁', title: '港川外人住宅 散步甜點', jpText: '港川ステイツサイドタウン', place: P.minatogawa, desc: '色彩繽紛的小屋街道，逛 Houki Boshi 可麗露與 oHacorte 水果塔。雨天備案：嘉手納賞機展望台（道の駅かでな）。', legBefore: { from: P.banta, to: P.minatogawa, mode: 'driving', type: 'car', label: '約 35 分鐘' }, extraLinks: [{ label: '嘉手納展望台(雨備)', url: buildPlaceUrl(P.kadenaDeck.name, P.kadenaDeck.id) }] },
+          { time: '16:35–17:00', icon: '🏨', title: '入住：北谷門巴公寓酒店', jpText: 'コンドミニアムホテル モンパ', place: P.monpa, desc: '櫃台另付 11 歲孩童 ¥4,000（＋住宿稅）；已確認併床與加嬰兒床。車位先到先得。', legBefore: { from: P.minatogawa, to: P.monpa, mode: 'driving', type: 'car', label: '約 20 分鐘' } },
           {
-            time: '09:15', icon: '🧳', title: '名護麗塔中山飯店 退房出發',
-            jpText: 'Lieta Nakayama',
-            place: P.lieta,
-            desc: '最晚須於 10:00 前完成退房。'
-          },
-          {
-            time: '09:30–10:15', icon: '🍩', title: '許田休息站',
-            jpText: '道の駅 許田',
-            place: P.kyoda,
-            desc: '買三矢本舖開口笑沙翁、海蘊天婦羅等點心當早餐與車上補給。',
-            legBefore: { from: P.lieta, to: P.kyoda, mode: 'driving', type: 'car', label: '約 12 分鐘' }
-          },
-          {
-            time: '10:45–11:30', icon: '🐘', title: '萬座毛 觀景',
-            jpText: '万座毛',
-            place: P.manzamo,
-            desc: '走海景步道看大象岩，風大記得幫孩子加外套。雨天備案：嘉手納賞機展望台（道の駅かでな，08:30–22:00）。',
-            legBefore: { from: P.kyoda, to: P.manzamo, mode: 'driving', type: 'car', label: '約 28 分鐘' },
-            extraLinks: [
-              { label: '嘉手納展望台(雨備)', url: buildPlaceUrl(P.kadenaDeck.name, P.kadenaDeck.id) }
-            ]
-          },
-          {
-            time: '11:45–12:45', icon: '🍜', title: '午餐：金月蕎麥麵 讀谷本店',
-            jpText: '金月そば 読谷本店',
-            place: P.kintuki,
-            desc: '沖繩麵人氣名店，早點到較好停車。備案：海濱美式餐廳（Seaside 嘉手納，週三至五 10:30–21:00，空間寬敞好停）。',
-            legBefore: { from: P.manzamo, to: P.kintuki, mode: 'driving', type: 'car', label: '約 15 分鐘' },
-            extraLinks: [
-              { label: 'Seaside 嘉手納(備案)', url: buildPlaceUrl(P.seaside.name, P.seaside.id) }
-            ]
-          },
-          {
-            time: '13:00–14:15', icon: '☕', title: '星野海景咖啡館 看海休息',
-            jpText: 'BANTA CAFE',
-            place: P.banta,
-            desc: '超療癒斷崖海景咖啡廳，坐下來發呆吹海風。',
-            legBefore: { from: P.kintuki, to: P.banta, mode: 'driving', type: 'car', label: '約 12 分鐘' }
-          },
-          {
-            time: '14:55–16:15', icon: '🧁', title: '港川外人住宅 散步甜點',
-            jpText: '港川ステイツサイドタウン',
-            place: P.minatogawa,
-            desc: '色彩繽紛的小屋街道，逛 Houki Boshi 可麗露與 oHacorte 水果塔。雨天備案：嘉手納賞機展望台（道の駅かでな）。',
-            legBefore: { from: P.banta, to: P.minatogawa, mode: 'driving', type: 'car', label: '約 35 分鐘' },
-            extraLinks: [
-              { label: '嘉手納展望台(雨備)', url: buildPlaceUrl(P.kadenaDeck.name, P.kadenaDeck.id) }
-            ]
-          },
-          {
-            time: '16:35–17:00', icon: '🏨', title: '入住：北谷門巴公寓酒店',
-            jpText: 'コンドミニアムホテル モンパ',
-            place: P.monpa,
-            desc: '櫃台另付 11 歲孩童 ¥4,000（＋住宿稅）；已確認併床與加嬰兒床。車位先到先得。',
-            legBefore: { from: P.minatogawa, to: P.monpa, mode: 'driving', type: 'car', label: '約 20 分鐘' }
-          },
-          {
-            time: '17:00–18:00', icon: '🎡', title: '美濱美國村 逛街看夕陽',
-            jpText: '美浜アメリカンビレッジ',
-            place: P.americanVil,
+            time: '17:00–18:00', icon: '🎡', title: '美濱美國村 逛街看夕陽', jpText: '美浜アメリカンビレッジ', place: P.americanVil,
             desc: '從飯店步行就能逛街看冬季燈飾。順路備案：SOHO 美式選物（11:00–20:00）；順路點心：Blue Seal 美國村／Depot Island／Seaside 店（皆 11:00–21:00）。',
             legBefore: { from: P.monpa, to: P.americanVil, mode: 'walking', type: 'walk', label: '步行約 3 分鐘' },
             extraLinks: [
@@ -1248,9 +1045,7 @@
             ]
           },
           {
-            time: '18:00–19:00', icon: '🌮', title: '晚餐：塔可飯咖啡 基吉姆納',
-            jpText: 'Taco Rice Cafe Kijimuna・きじむなぁ',
-            place: P.kijimuna,
+            time: '18:00–19:00', icon: '🌮', title: '晚餐：塔可飯咖啡 基吉姆納', jpText: 'Taco Rice Cafe Kijimuna・きじむなぁ', place: P.kijimuna,
             desc: '人氣歐姆蛋塔可飯！備案：HAMA 壽司 北谷伊平店（10:00–24:00）；註：迴轉壽司市場 美濱店平時週三公休（今日避開）。',
             legBefore: { from: P.americanVil, to: P.kijimuna, mode: 'walking', type: 'walk', label: '園區內步行' },
             extraLinks: [
@@ -1270,70 +1065,13 @@
         weather: { icon: '🌥️', temp: '16°–20°C', rain: '30%', tip: '跨年夜降溫明顯，帶毛帽圍巾' },
         routeStops: [P.monpa, P.zoo, P.rycom, P.kainan, P.motobu, P.naminoueSh],
         items: [
-          {
-            time: '09:15', icon: '🧳', title: '北谷門巴公寓酒店 退房出發',
-            jpText: 'コンドミニアムホテル モンパ',
-            place: P.monpa,
-            desc: '最晚須於 10:00 前完成退房（早餐：CAMEL SANDWICH 北谷 2 號店／備案：美國村 豬肉蛋飯糰）。'
-          },
-          {
-            time: '09:30–11:45', icon: '🦁', title: '沖繩兒童王國',
-            jpText: '沖縄こどもの国',
-            place: P.zoo,
-            desc: '動物園＋兒童博物館，帶三寶放電超合適（跨年期間留意開放時段）。',
-            legBefore: { from: P.monpa, to: P.zoo, mode: 'driving', type: 'car', label: '7 km｜約 15 分鐘' }
-          },
-          {
-            time: '12:00–13:00', icon: '🍜', title: '午餐：貝出汁拉麵 奇蹟 / 來客夢美食街',
-            jpText: '貝出汁らーめん 奇跡',
-            place: P.kisekiCha,
-            desc: '浦添本店或北谷店（跨年營業至 15:00），也可選來客夢美食街或備案 HAMA 壽司 北谷伊平店（10:00–24:00）。',
-            extraLinks: [
-              { label: '浦添本店', url: buildPlaceUrl(P.kisekiUra.name, P.kisekiUra.id) },
-              { label: '北谷店', url: buildPlaceUrl(P.kisekiCha.name, P.kisekiCha.id) },
-              { label: 'HAMA 壽司(備案)', url: buildPlaceUrl(P.hamasushi.name, P.hamasushi.id) }
-            ]
-          },
-          {
-            time: '13:00–15:00', icon: '🛒', title: '永旺夢樂城沖繩來客夢',
-            jpText: 'イオンモール沖縄ライカム',
-            place: P.rycom,
-            desc: '記得採買今晚宵夜與元旦早餐備品。順路備案：乃賀美生吐司 プラザハウス販売店（11:00–19:00，視天候與 12/31 營業決定）；順路點心：Blue Seal 沖繩來客夢店（12/31 營業 10:00–21:00）。',
-            legBefore: { from: P.zoo, to: P.rycom, mode: 'driving', type: 'car', label: '1.8 km｜約 4 分鐘' },
-            extraLinks: [
-              { label: '乃賀美生吐司(備案)', url: buildPlaceUrl(P.nogamiPlaza.name, P.nogamiPlaza.id) },
-              { label: 'Blue Seal 來客夢', url: buildPlaceUrl(P.bsRycom.name, P.bsRycom.id) }
-            ]
-          },
-          {
-            time: '15:45–17:40', icon: '🏡', title: '入住：開南公寓 1107（無人自助）',
-            jpText: 'ブランシエラ那覇開南プレミスト',
-            place: P.kainan,
-            desc: '改用 Tebra connect App 開關門鎖（帳號密碼見離線 PDF／確認信，12/31 12:00 起開放登入）；無附設車位、21:00 後禁喧嘩、禁明火。順路備案：愛托瓦爾 那霸可麗餅（13:00–21:00）；順路點心：Blue Seal 國際通店（12/31 營業 10:00–22:00）。',
-            alarm: '最晚 17:40 務必離開公寓前往國際通（步行約 15 分鐘），切勿超過 18:10 以免訂位被取消！',
-            legBefore: { from: P.rycom, to: P.kainan, mode: 'driving', type: 'highway', label: '約 35–40 分鐘' },
-            extraLinks: [
-              { label: 'Etoile 可麗餅(備案)', url: buildPlaceUrl(P.etoile.name, P.etoile.id) },
-              { label: 'Blue Seal 國際通', url: buildPlaceUrl(P.bsKokusai.name, P.bsKokusai.id) }
-            ]
-          },
-          {
-            time: '18:00–20:00', icon: '🥩', title: '【已訂位】燒肉本部牧場 國際通店',
-            jpText: '焼肉もとぶ牧場 国際通り店',
-            place: P.motobu,
-            desc: 'TableCheck 已訂位（預約碼見離線 PDF）｜遲到逾 10 分鐘未聯絡恐取消，24 小時內取消罰 ¥5,000／人。夜間補給：若來客夢未買齊元旦早餐與慶生水果，優先 20:05 晚餐後去 MaxValu 牧志 24H 超市（車程約 5 分鐘）。',
-            legBefore: { from: P.kainan, to: P.motobu, mode: 'walking', type: 'walk', label: '步行約 15 分鐘' },
-            extraLinks: [
-              { label: 'MaxValu 牧志 24H', url: buildPlaceUrl(P.maxvalu.name, P.maxvalu.id) }
-            ]
-          },
-          {
-            time: '22:30–00:30', icon: '⛩️', title: '波上宮 跨年參拜（彈性）',
-            jpText: '波上宮',
-            place: P.naminoueSh,
-            desc: '視小孩體力與人潮決定，記得穿暖防海風。',
-            legBefore: { from: P.kainan, to: P.naminoueSh, mode: 'driving', type: 'car', label: '約 10 分鐘' }
-          }
+          { time: '09:15', icon: '🧳', title: '北谷門巴公寓酒店 退房出發', jpText: 'コンドミニアムホテル モンパ', place: P.monpa, desc: '最晚須於 10:00 前完成退房（早餐：CAMEL SANDWICH 北谷 2 號店／備案：美國村 豬肉蛋飯糰）。' },
+          { time: '09:30–11:45', icon: '🦁', title: '沖繩兒童王國', jpText: '沖縄こどもの国', place: P.zoo, desc: '動物園＋兒童博物館，帶三寶放電超合適（跨年期間留意開放時段）。', legBefore: { from: P.monpa, to: P.zoo, mode: 'driving', type: 'car', label: '7 km｜約 15 分鐘' } },
+          { time: '12:00–13:00', icon: '🍜', title: '午餐：貝出汁拉麵 奇蹟 / 來客夢美食街', jpText: '貝出汁らーめん 奇跡', place: P.kisekiCha, desc: '浦添本店或北谷店（跨年營業至 15:00），也可選來客夢美食街或備案 HAMA 壽司 北谷伊平店（10:00–24:00）。', extraLinks: [{ label: '浦添本店', url: buildPlaceUrl(P.kisekiUra.name, P.kisekiUra.id) }, { label: '北谷店', url: buildPlaceUrl(P.kisekiCha.name, P.kisekiCha.id) }, { label: 'HAMA 壽司(備案)', url: buildPlaceUrl(P.hamasushi.name, P.hamasushi.id) }] },
+          { time: '13:00–15:00', icon: '🛒', title: '永旺夢樂城沖繩來客夢', jpText: 'イオンモール沖縄ライカム', place: P.rycom, desc: '記得採買今晚宵夜與元旦早餐備品。順路備案：乃賀美生吐司 プラザハウス販売店（11:00–19:00，視天候與 12/31 營業決定）；順路點心：Blue Seal 沖繩來客夢店（12/31 營業 10:00–21:00）。', legBefore: { from: P.zoo, to: P.rycom, mode: 'driving', type: 'car', label: '1.8 km｜約 4 分鐘' }, extraLinks: [{ label: '乃賀美生吐司(備案)', url: buildPlaceUrl(P.nogamiPlaza.name, P.nogamiPlaza.id) }, { label: 'Blue Seal 來客夢', url: buildPlaceUrl(P.bsRycom.name, P.bsRycom.id) }] },
+          { time: '15:45–17:40', icon: '🏡', title: '入住：開南公寓 1107（無人自助）', jpText: 'ブランシエラ那覇開南プレミスト', place: P.kainan, desc: '改用 Tebra connect App 開關門鎖（帳號密碼見離線 PDF／確認信，12/31 12:00 起開放登入）；無附設車位、21:00 後禁喧嘩、禁明火。順路備案：愛托瓦爾 那霸可麗餅（13:00–21:00）；順路點心：Blue Seal 國際通店（12/31 營業 10:00–22:00）。', alarm: '最晚 17:40 務必離開公寓前往國際通（步行約 15 分鐘），切勿超過 18:10 以免訂位被取消！', legBefore: { from: P.rycom, to: P.kainan, mode: 'driving', type: 'highway', label: '約 35–40 分鐘' }, extraLinks: [{ label: 'Etoile 可麗餅(備案)', url: buildPlaceUrl(P.etoile.name, P.etoile.id) }, { label: 'Blue Seal 國際通', url: buildPlaceUrl(P.bsKokusai.name, P.bsKokusai.id) }] },
+          { time: '18:00–20:00', icon: '🥩', title: '【已訂位】燒肉本部牧場 國際通店', jpText: '焼肉もとぶ牧場 国際通り店', place: P.motobu, desc: 'TableCheck 已訂位（預約碼見離線 PDF）｜遲到逾 10 分鐘未聯絡恐取消，24 小時內取消罰 ¥5,000／人。夜間補給：若來客夢未買齊元旦早餐與慶生水果，優先 20:05 晚餐後去 MaxValu 牧志 24H 超市（車程約 5 分鐘）。', legBefore: { from: P.kainan, to: P.motobu, mode: 'walking', type: 'walk', label: '步行約 15 分鐘' }, extraLinks: [{ label: 'MaxValu 牧志 24H', url: buildPlaceUrl(P.maxvalu.name, P.maxvalu.id) }] },
+          { time: '22:30–00:30', icon: '⛩️', title: '波上宮 跨年參拜（彈性）', jpText: '波上宮', place: P.naminoueSh, desc: '視小孩體力與人潮決定，記得穿暖防海風。', legBefore: { from: P.kainan, to: P.naminoueSh, mode: 'driving', type: 'car', label: '約 10 分鐘' } }
         ]
       },
       {
@@ -1347,66 +1085,13 @@
         weather: { icon: '🌤️', temp: '15°–20°C', rain: '15%', tip: '元旦早晚偏涼，白天陽光舒服' },
         routeStops: [P.kainan, P.naminoueBe, P.tondoOroku, P.ounoyama, P.kainan, P.kushikado],
         items: [
-          {
-            time: '08:30–10:00', icon: '🥐', title: '早餐：開南公寓房內自理',
-            jpText: 'ブランシエラ那覇開南プレミスト',
-            place: P.kainan,
-            desc: '元旦很多店家公休，昨天先買好麵包牛奶超安心。'
-          },
-          {
-            time: '10:30–12:00', icon: '🏖️', title: '波之上海灘',
-            jpText: '波の上ビーチ',
-            place: P.naminoueBe,
-            desc: '元旦上午到市區沙灘走走吹海風、踩踩沙子。',
-            legBefore: { from: P.kainan, to: P.naminoueBe, mode: 'driving', type: 'car', label: '約 10 分鐘' }
-          },
-          {
-            time: '12:15–13:15', icon: '🍜', title: '午餐：通堂拉麵 小祿本店 / 寄宮十字路店',
-            jpText: '琉球新麺 通堂',
-            place: P.tondoOroku,
-            desc: '出發前順手確認元旦營業狀態。備案：三笠食堂 松山店（平時週五 09:00–16:00，出發前確認元旦營業）。',
-            legBefore: { from: P.naminoueBe, to: P.tondoOroku, mode: 'driving', type: 'car', label: '約 10 分鐘' },
-            extraLinks: [
-              { label: '寄宮店', url: buildPlaceUrl(P.tondoYori.name, P.tondoYori.id) },
-              { label: '三笠食堂(備案)', url: buildPlaceUrl(P.mikasa.name, P.mikasa.id) }
-            ]
-          },
-          {
-            time: '14:00–16:30', icon: '🛝', title: '奧武山公園 或 San-A Naha Main Place',
-            jpText: '奥武山公園',
-            place: P.ounoyama,
-            desc: '依天氣決定戶外公園放電或改逛室內商場；順路點心：Blue Seal 國際通店（10:00–23:00）。',
-            legBefore: { from: P.tondoOroku, to: P.ounoyama, mode: 'driving', type: 'car', label: '約 8 分鐘' },
-            extraLinks: [
-              { label: 'Blue Seal 國際通', url: buildPlaceUrl(P.bsKokusai.name, P.bsKokusai.id) }
-            ]
-          },
-          {
-            time: '16:30–17:35', icon: '🛋️', title: '回開南公寓休息整裝',
-            jpText: 'ブランシエラ那覇開南プレミスト',
-            place: P.kainan,
-            desc: '洗把臉休息一下，準備出門吃串燒慶生大餐。',
-            alarm: '請於 17:35 前離開公寓前往串角久茂地店（停車與步行約 15–20 分鐘），準時 18:00 入座！',
-            legBefore: { from: P.ounoyama, to: P.kainan, mode: 'driving', type: 'car', label: '約 10 分鐘' }
-          },
-          {
-            time: '18:00–19:30', icon: '🍢', title: '【已訂位】串角 久茂地店 慶生晚餐',
-            jpText: '串角 久茂地店',
-            place: P.kushikado,
-            desc: 'ぐるなび 已訂位（預約碼見離線 PDF）｜禁菸席位，已備註 3 位孩童，希望座敷或掘式和室。',
-            legBefore: { from: P.kainan, to: P.kushikado, mode: 'driving', type: 'car', label: '約 10 分鐘（步行約 18 分）' }
-          },
-          {
-            time: '20:00', icon: '🎂', title: '返回開南公寓切蛋糕慶生（嫙 12 歲）',
-            jpText: 'ブランシエラ那覇開南プレミスト',
-            place: P.kainan,
-            desc: '慶生補給：20:00 返公寓前可順去 MaxValu 牧志 24H 超市補飲料、水果或甜點拼盤。室內嚴禁明火蠟燭，改用「12」數字 LED 電子蠟燭唱生日快樂歌！',
-            tags: ['12歲生日', 'LED電子蠟燭'],
-            legBefore: { from: P.kushikado, to: P.kainan, mode: 'driving', type: 'car', label: '返回公寓約 10 分鐘' },
-            extraLinks: [
-              { label: 'MaxValu 牧志 24H', url: buildPlaceUrl(P.maxvalu.name, P.maxvalu.id) }
-            ]
-          }
+          { time: '08:30–10:00', icon: '🥐', title: '早餐：開南公寓房內自理', jpText: 'ブランシエラ那覇開南プレミスト', place: P.kainan, desc: '元旦很多店家公休，昨天先買好麵包牛奶超安心。' },
+          { time: '10:30–12:00', icon: '🏖️', title: '波之上海灘', jpText: '波の上ビーチ', place: P.naminoueBe, desc: '元旦上午到市區沙灘走走吹海風、踩踩沙子。', legBefore: { from: P.kainan, to: P.naminoueBe, mode: 'driving', type: 'car', label: '約 10 分鐘' } },
+          { time: '12:15–13:15', icon: '🍜', title: '午餐：通堂拉麵 小祿本店 / 寄宮十字路店', jpText: '琉球新麺 通堂', place: P.tondoOroku, desc: '出發前順手確認元旦營業狀態。備案：三笠食堂 松山店（平時週五 09:00–16:00，出發前確認元旦營業）。', legBefore: { from: P.naminoueBe, to: P.tondoOroku, mode: 'driving', type: 'car', label: '約 10 分鐘' }, extraLinks: [{ label: '寄宮店', url: buildPlaceUrl(P.tondoYori.name, P.tondoYori.id) }, { label: '三笠食堂(備案)', url: buildPlaceUrl(P.mikasa.name, P.mikasa.id) }] },
+          { time: '14:00–16:30', icon: '🛝', title: '奧武山公園 或 San-A Naha Main Place', jpText: '奥武山公園', place: P.ounoyama, desc: '依天氣決定戶外公園放電或改逛室內商場；順路點心：Blue Seal 國際通店（10:00–23:00）。', legBefore: { from: P.tondoOroku, to: P.ounoyama, mode: 'driving', type: 'car', label: '約 8 分鐘' }, extraLinks: [{ label: 'Blue Seal 國際通', url: buildPlaceUrl(P.bsKokusai.name, P.bsKokusai.id) }] },
+          { time: '16:30–17:35', icon: '🛋️', title: '回開南公寓休息整裝', jpText: 'ブランシエラ那覇開南プレミスト', place: P.kainan, desc: '洗把臉休息一下，準備出門吃串燒慶生大餐。', alarm: '請於 17:35 前離開公寓前往串角久茂地店（停車與步行約 15–20 分鐘），準時 18:00 入座！', legBefore: { from: P.ounoyama, to: P.kainan, mode: 'driving', type: 'car', label: '約 10 分鐘' } },
+          { time: '18:00–19:30', icon: '🍢', title: '【已訂位】串角 久茂地店 慶生晚餐', jpText: '串角 久茂地店', place: P.kushikado, desc: 'ぐるなび 已訂位（預約碼見離線 PDF）｜禁菸席位，已備註 3 位孩童，希望座敷或掘式和室。', legBefore: { from: P.kainan, to: P.kushikado, mode: 'driving', type: 'car', label: '約 10 分鐘（步行約 18 分）' } },
+          { time: '20:00', icon: '🎂', title: '返回開南公寓切蛋糕慶生（嫙 12 歲）', jpText: 'ブランシエラ那覇開南プレミスト', place: P.kainan, desc: '慶生補給：20:00 返公寓前可順去 MaxValu 牧志 24H 超市補飲料、水果或甜點拼盤。室內嚴禁明火蠟燭，改用「12」數字 LED 電子蠟燭唱生日快樂歌！', tags: ['12歲生日', 'LED電子蠟燭'], legBefore: { from: P.kushikado, to: P.kainan, mode: 'driving', type: 'car', label: '返回公寓約 10 分鐘' }, extraLinks: [{ label: 'MaxValu 牧志 24H', url: buildPlaceUrl(P.maxvalu.name, P.maxvalu.id) }] }
         ]
       },
       {
@@ -1419,47 +1104,10 @@
         weather: { icon: '⛅', temp: '16°–21°C', rain: '20%', tip: '戶外溜滑梯適合輕便長袖' },
         routeStops: [P.kainan, P.urasoePark, P.parco, P.kainan, P.issin],
         items: [
-          {
-            time: '09:30–11:15', icon: '🎢', title: '浦添大公園 放電',
-            jpText: '浦添大公園',
-            place: P.urasoePark,
-            desc: '09:00 從開南公寓出發（早餐略過、超商或房內自理）。外帶備案：JEF 苦瓜漢堡 昇龍店（步行約 2–3 分鐘；去年同期參考 09:00–18:00，若買需延後約 10–15 分鐘出發，12/30 後再確認公告）。',
-            legBefore: { from: P.kainan, to: P.urasoePark, mode: 'driving', type: 'car', label: '6.9 km｜約 13 分鐘' },
-            extraLinks: [
-              { label: 'JEF 昇龍店(外帶備案)', url: buildPlaceUrl(P.jefSunrise.name, P.jefSunrise.id) }
-            ]
-          },
-          {
-            time: '11:45–16:30', icon: '🛍️', title: '浦添西海岸 PARCO 購物中心',
-            jpText: 'サンエー浦添西海岸 PARCO CITY',
-            place: P.parco,
-            desc: '午餐、逛街、看海景一次滿足；順路點心：Blue Seal 浦添 PARCO CITY 店（10:00–22:00）。',
-            legBefore: { from: P.urasoePark, to: P.parco, mode: 'driving', type: 'car', label: '約 15 分鐘' },
-            extraLinks: [
-              { label: 'Blue Seal PARCO', url: buildPlaceUrl(P.bsParco.name, P.bsParco.id) }
-            ]
-          },
-          {
-            time: '16:30–17:35', icon: '🛋️', title: '返回開南公寓休息',
-            jpText: 'ブランシエラ那覇開南プレミスト',
-            place: P.kainan,
-            desc: '彈性補給：16:30–17:35 或 19:45 晚餐後視需求至 MaxValu 牧志 24H 超市補鮮奶與隔天早餐（PARCO CITY 已買齊可略）。',
-            alarm: '請於 17:35 前離開公寓（無兒童椅、已備註摺疊推車 1 台），固定 18:00–19:45 遲到不延後！',
-            legBefore: { from: P.parco, to: P.kainan, mode: 'driving', type: 'car', label: '約 20 分鐘' },
-            extraLinks: [
-              { label: 'MaxValu 牧志 24H', url: buildPlaceUrl(P.maxvalu.name, P.maxvalu.id) }
-            ]
-          },
-          {
-            time: '18:00–19:45', icon: '🥩', title: '【已訂位】一心肉料理（壽喜燒）',
-            jpText: 'お肉の一心',
-            place: P.issin,
-            desc: 'TableCheck 已訂位（預約碼見離線 PDF）｜桌位費 ¥300／人（未稅）；24 小時內取消／當天變更罰 ¥3,300／人。順路點心：Blue Seal 國際通店（10:00–23:00）。',
-            legBefore: { from: P.kainan, to: P.issin, mode: 'walking', type: 'walk', label: '步行約 15 分鐘' },
-            extraLinks: [
-              { label: 'Blue Seal 國際通', url: buildPlaceUrl(P.bsKokusai.name, P.bsKokusai.id) }
-            ]
-          }
+          { time: '09:30–11:15', icon: '🎢', title: '浦添大公園 放電', jpText: '浦添大公園', place: P.urasoePark, desc: '09:00 從開南公寓出發（早餐略過、超商或房內自理）。外帶備案：JEF 苦瓜漢堡 昇龍店（步行約 2–3 分鐘；去年同期參考 09:00–18:00，若買需延後約 10–15 分鐘出發，12/30 後再確認公告）。', legBefore: { from: P.kainan, to: P.urasoePark, mode: 'driving', type: 'car', label: '6.9 km｜約 13 分鐘' }, extraLinks: [{ label: 'JEF 昇龍店(外帶備案)', url: buildPlaceUrl(P.jefSunrise.name, P.jefSunrise.id) }] },
+          { time: '11:45–16:30', icon: '🛍️', title: '浦添西海岸 PARCO 購物中心', jpText: 'サンエー浦添西海岸 PARCO CITY', place: P.parco, desc: '午餐、逛街、看海景一次滿足；順路點心：Blue Seal 浦添 PARCO CITY 店（10:00–22:00）。', legBefore: { from: P.urasoePark, to: P.parco, mode: 'driving', type: 'car', label: '約 15 分鐘' }, extraLinks: [{ label: 'Blue Seal PARCO', url: buildPlaceUrl(P.bsParco.name, P.bsParco.id) }] },
+          { time: '16:30–17:35', icon: '🛋️', title: '返回開南公寓休息', jpText: 'ブランシエラ那覇開南プレミスト', place: P.kainan, desc: '彈性補給：16:30–17:35 或 19:45 晚餐後視需求至 MaxValu 牧志 24H 超市補鮮奶與隔天早餐（PARCO CITY 已買齊可略）。', alarm: '請於 17:35 前離開公寓（無兒童椅、已備註摺疊推車 1 台），固定 18:00–19:45 遲到不延後！', legBefore: { from: P.parco, to: P.kainan, mode: 'driving', type: 'car', label: '約 20 分鐘' }, extraLinks: [{ label: 'MaxValu 牧志 24H', url: buildPlaceUrl(P.maxvalu.name, P.maxvalu.id) }] },
+          { time: '18:00–19:45', icon: '🥩', title: '【已訂位】一心肉料理（壽喜燒）', jpText: 'お肉の一心', place: P.issin, desc: 'TableCheck 已訂位（預約碼見離線 PDF）｜桌位費 ¥300／人（未稅）；24 小時內取消／當天變更罰 ¥3,300／人。順路點心：Blue Seal 國際通店（10:00–23:00）。', legBefore: { from: P.kainan, to: P.issin, mode: 'walking', type: 'walk', label: '步行約 15 分鐘' }, extraLinks: [{ label: 'Blue Seal 國際通', url: buildPlaceUrl(P.bsKokusai.name, P.bsKokusai.id) }] }
         ]
       },
       {
@@ -1472,50 +1120,11 @@
         weather: { icon: '☀️', temp: '17°–21°C', rain: '10%', tip: '瀨長島海風較大，傍晚看夕陽備外套' },
         routeStops: [P.kainan, P.shuri, P.ashibinaa, P.senaga, P.gyoshi],
         items: [
-          {
-            time: '09:15 前', icon: '🥐', title: '早餐：開南公寓房內自理（已移除吉米餅屋）',
-            jpText: 'ブランシエラ那覇開南プレミスト',
-            place: P.kainan,
-            desc: '預設吃前一晚 MaxValu 買好的麵包／牛奶／優格。外帶備案：09:00 派一位大人步行至 JEF 苦瓜漢堡 昇龍店外帶（去年同期參考 09:00 開門，12/30 後再確認公告；若未開或需久候直接放棄）。',
-            extraLinks: [
-              { label: 'JEF 昇龍店(外帶備案)', url: buildPlaceUrl(P.jefSunrise.name, P.jefSunrise.id) }
-            ]
-          },
-          {
-            time: '09:45–11:30', icon: '🏰', title: '首里城公園 散步',
-            jpText: '首里城公園',
-            place: P.shuri,
-            desc: '漫步琉球王國古城牆與復原正殿周邊（留意新春之宴現場動線與節目時刻）。',
-            legBefore: { from: P.kainan, to: P.shuri, mode: 'driving', type: 'car', label: '約 15–20 分鐘' }
-          },
-          {
-            time: '12:00–15:15', icon: '🛍️', title: '沖繩豐崎暢貨中心 午餐與購物',
-            jpText: '沖縄アウトレットモール あしびなー',
-            place: P.ashibinaa,
-            desc: '午餐備案：雞與蛋 鳥玉 豐崎（10:00–21:00）。避雷提醒：Blue Seal 豐崎店及名護店 1/1–1/3 公休。',
-            legBefore: { from: P.shuri, to: P.ashibinaa, mode: 'driving', type: 'car', label: '約 25 分鐘' },
-            extraLinks: [
-              { label: '鳥玉 豐崎(備案)', url: buildPlaceUrl(P.toritama.name, P.toritama.id) }
-            ]
-          },
-          {
-            time: '15:45–17:45', icon: '🥞', title: '瀨長島海風露台・幸福鬆餅',
-            jpText: 'ウミカジテラス 瀬長島',
-            place: P.senaga,
-            desc: '幸福鬆餅已改現場候位，視人潮決定是否排隊；邊看飛機降落邊欣賞夕陽。',
-            legBefore: { from: P.ashibinaa, to: P.senaga, mode: 'driving', type: 'car', label: '約 10 分鐘' }
-          },
-          {
-            time: '18:15–20:00', icon: '🐟', title: '晚餐：泊港 漁師食堂 大盤振舞',
-            jpText: '漁師食堂 大ばんぶる舞',
-            place: P.gyoshi,
-            desc: '營業至 21:00；彈性補給：20:00 晚餐後可至 MaxValu 牧志 24H 超市補隔天退房前早餐與最後採買零食；順路點心：Blue Seal 國際通店（10:00–23:00）。',
-            legBefore: { from: P.senaga, to: P.gyoshi, mode: 'driving', type: 'car', label: '11.5 km｜約 19 分鐘' },
-            extraLinks: [
-              { label: 'MaxValu 牧志 24H', url: buildPlaceUrl(P.maxvalu.name, P.maxvalu.id) },
-              { label: 'Blue Seal 國際通', url: buildPlaceUrl(P.bsKokusai.name, P.bsKokusai.id) }
-            ]
-          }
+          { time: '09:15 前', icon: '🥐', title: '早餐：開南公寓房內自理（已移除吉米餅屋）', jpText: 'ブランシエラ那覇開南プレミスト', place: P.kainan, desc: '預設吃前一晚 MaxValu 買好的麵包／牛奶／優格。外帶備案：09:00 派一位大人步行至 JEF 苦瓜漢堡 昇龍店外帶（去年同期參考 09:00 開門，12/30 後再確認公告；若未開或需久候直接放棄）。', extraLinks: [{ label: 'JEF 昇龍店(外帶備案)', url: buildPlaceUrl(P.jefSunrise.name, P.jefSunrise.id) }] },
+          { time: '09:45–11:30', icon: '🏰', title: '首里城公園 散步', jpText: '首里城公園', place: P.shuri, desc: '漫步琉球王國古城牆與復原正殿周邊（留意新春之宴現場動線與節目時刻）。', legBefore: { from: P.kainan, to: P.shuri, mode: 'driving', type: 'car', label: '約 15–20 分鐘' } },
+          { time: '12:00–15:15', icon: '🛍️', title: '沖繩豐崎暢貨中心 午餐與購物', jpText: '沖縄アウトレットモール あしびなー', place: P.ashibinaa, desc: '午餐備案：雞與蛋 鳥玉 豐崎（10:00–21:00）。避雷提醒：Blue Seal 豐崎店及名護店 1/1–1/3 公休。', legBefore: { from: P.shuri, to: P.ashibinaa, mode: 'driving', type: 'car', label: '約 25 分鐘' }, extraLinks: [{ label: '鳥玉 豐崎(備案)', url: buildPlaceUrl(P.toritama.name, P.toritama.id) }] },
+          { time: '15:45–17:45', icon: '🥞', title: '瀨長島海風露台・幸福鬆餅', jpText: 'ウミカジテラス 瀬長島', place: P.senaga, desc: '幸福鬆餅已改現場候位，視人潮決定是否排隊；邊看飛機降落邊欣賞夕陽。', legBefore: { from: P.ashibinaa, to: P.senaga, mode: 'driving', type: 'car', label: '約 10 分鐘' } },
+          { time: '18:15–20:00', icon: '🐟', title: '晚餐：泊港 漁師食堂 大盤振舞', jpText: '漁師食堂 大ばんぶる舞', place: P.gyoshi, desc: '營業至 21:00；彈性補給：20:00 晚餐後可至 MaxValu 牧志 24H 超市補隔天退房前早餐與最後採買零食；順路點心：Blue Seal 國際通店（10:00–23:00）。', legBefore: { from: P.senaga, to: P.gyoshi, mode: 'driving', type: 'car', label: '11.5 km｜約 19 分鐘' }, extraLinks: [{ label: 'MaxValu 牧志 24H', url: buildPlaceUrl(P.maxvalu.name, P.maxvalu.id) }, { label: 'Blue Seal 國際通', url: buildPlaceUrl(P.bsKokusai.name, P.bsKokusai.id) }] }
         ]
       },
       {
@@ -1528,195 +1137,40 @@
         weather: { icon: '⛅', temp: '16°–20°C', rain: '20%', tip: '回程方便穿脫，建議分層穿搭' },
         routeStops: [P.kainan, P.yachimun, P.makishi, P.dmm, P.ots, P.airport],
         items: [
-          {
-            time: '10:00', icon: '🔑', title: '開南公寓 1107 準時退房',
-            jpText: 'ブランシエラ那覇開南プレミスト',
-            place: P.kainan,
-            desc: '清掃人員將準時進場，請務必確認隨身護照與充電器都收進包包（延遲 30 分罰 ¥5,000）。'
-          },
-          {
-            time: '10:15–10:55', icon: '🏺', title: '壺屋通 散步採買陶瓷',
-            jpText: 'やちむん通り',
-            place: P.yachimun,
-            desc: '離公寓超近，慢逛沖繩傳統陶器小店。',
-            legBefore: { from: P.kainan, to: P.yachimun, mode: 'walking', type: 'walk', label: '步行約 6 分鐘' }
-          },
-          {
-            time: '11:00–12:15', icon: '🦞', title: '午餐：第一牧志公設市場 2F / 炸豬排小やじ',
-            jpText: '第一牧志公設市場 / とんかつ小やじ',
-            place: P.makishi,
-            desc: '逛街小吃選項：福助玉子燒（07:00–20:00，賣完易提早收攤）、琉球牛奶麻糬（11:00–18:30，1 歲寶寶避開麻糬類）；順路備案：愛托瓦爾 那霸可麗餅（13:00–21:00）；順路點心：Blue Seal 國際通店（10:00–23:00）。若 12/28 老虎布章缺貨，今日為開工首日（09:00–18:00），可挪用中午約 1.25 小時往返沖縄市補買。',
-            legBefore: { from: P.yachimun, to: P.makishi, mode: 'walking', type: 'walk', label: '步行約 6 分鐘' },
-            extraLinks: [
-              { label: '炸豬排小やじ', url: buildPlaceUrl(P.koyaji.name, P.koyaji.id) },
-              { label: '福助玉子燒', url: buildPlaceUrl(P.fukusuke.name, P.fukusuke.id) },
-              { label: '琉球牛奶麻糬', url: buildPlaceUrl(P.milkMochi.name, P.milkMochi.id) },
-              { label: 'Etoile 可麗餅', url: buildPlaceUrl(P.etoile.name, P.etoile.id) },
-              { label: 'Blue Seal 國際通', url: buildPlaceUrl(P.bsKokusai.name, P.bsKokusai.id) }
-            ]
-          },
-          {
-            time: '13:00–15:30', icon: '🐠', title: 'DMM 水族館＆豐崎永旺購物中心 最後採買',
-            jpText: 'DMMかりゆし水族館 / イーアス沖縄豊崎',
-            place: P.dmm,
-            desc: '離 OTS 還車點超近，最後把藥妝與零食補齊。餐飲備案：雞與蛋 鳥玉 豐崎（10:00–21:00）。',
-            legBefore: { from: P.makishi, to: P.dmm, mode: 'driving', type: 'car', label: '約 25 分鐘' },
-            extraLinks: [
-              { label: 'iias 豐崎', url: buildPlaceUrl(P.iias.name, P.iias.id) },
-              { label: '鳥玉 豐崎(備案)', url: buildPlaceUrl(P.toritama.name, P.toritama.id) }
-            ]
-          },
-          {
-            time: '15:30–16:00', icon: '⛽', title: '加滿油＆OTS 臨空豐崎營業所還車',
-            jpText: 'OTS臨空豊崎営業所',
-            place: P.ots,
-            desc: '預約歸還時間 16:00，保留加油收據交給人員檢查，隨即搭接駁車赴那霸機場。',
-            alarm: '請最晚於 15:30 離開 iias 豐崎先去加滿油，準時 16:00 抵達 OTS 還車！',
-            legBefore: { from: P.dmm, to: P.ots, mode: 'driving', type: 'fuel', label: '約 5 分鐘（含加油預留）' }
-          },
-          {
-            time: '17:00–18:00', icon: '🥩', title: '那霸機場 3F 晚餐：牛排屋 88',
-            jpText: 'ステーキハウス88 那覇空港店',
-            place: P.steak88,
-            desc: '報到託運後悠閒吃個沖繩經典牛排收尾。順路點心：Blue Seal 那霸機場國際線航廈店（08:30–21:00，出境安檢後）。',
-            legBefore: { from: P.ots, to: P.airport, mode: 'driving', type: 'bus', label: '接駁車約 15–20 分鐘' },
-            extraLinks: [
-              { label: 'Blue Seal 國際線', url: buildPlaceUrl(P.bsAirportIntl.name, P.bsAirportIntl.id) }
-            ]
-          },
-          {
-            time: '19:30–20:25', icon: '🛫', title: '華航 CI133｜那霸 → 高雄',
-            jpText: '那覇空港',
-            place: P.airport,
-            desc: '日本時間 19:30 起飛 → 台灣時間 20:25 返抵高雄小港機場（訂位代號見離線 PDF）。'
-          }
+          { time: '10:00', icon: '🔑', title: '開南公寓 1107 準時退房', jpText: 'ブランシエラ那覇開南プレミスト', place: P.kainan, desc: '清掃人員將準時進場，請務必確認隨身護照與充電器都收進包包（延遲 30 分罰 ¥5,000）。' },
+          { time: '10:15–10:55', icon: '🏺', title: '壺屋通 散步採買陶瓷', jpText: 'やちむん通り', place: P.yachimun, desc: '離公寓超近，慢逛沖繩傳統陶器小店。', legBefore: { from: P.kainan, to: P.yachimun, mode: 'walking', type: 'walk', label: '步行約 6 分鐘' } },
+          { time: '11:00–12:15', icon: '🦞', title: '午餐：第一牧志公設市場 2F / 炸豬排小やじ', jpText: '第一牧志公設市場 / とんかつ小やじ', place: P.makishi, desc: '逛街小吃選項：福助玉子燒（07:00–20:00，賣完易提早收攤）、琉球牛奶麻糬（11:00–18:30，1 歲寶寶避開麻糬類）；順路備案：愛托瓦爾 那霸可麗餅（13:00–21:00）；順路點心：Blue Seal 國際通店（10:00–23:00）。若 12/28 老虎布章缺貨，今日為開工首日（09:00–18:00），可挪用中午約 1.25 小時往返沖縄市補買。', legBefore: { from: P.yachimun, to: P.makishi, mode: 'walking', type: 'walk', label: '步行約 6 分鐘' }, extraLinks: [{ label: '炸豬排小やじ', url: buildPlaceUrl(P.koyaji.name, P.koyaji.id) }, { label: '福助玉子燒', url: buildPlaceUrl(P.fukusuke.name, P.fukusuke.id) }, { label: '琉球牛奶麻糬', url: buildPlaceUrl(P.milkMochi.name, P.milkMochi.id) }, { label: 'Etoile 可麗餅', url: buildPlaceUrl(P.etoile.name, P.etoile.id) }, { label: 'Blue Seal 國際通', url: buildPlaceUrl(P.bsKokusai.name, P.bsKokusai.id) }] },
+          { time: '13:00–15:30', icon: '🐠', title: 'DMM 水族館＆豐崎永旺購物中心 最後採買', jpText: 'DMMかりゆし水族館 / イーアス沖縄豊崎', place: P.dmm, desc: '離 OTS 還車點超近，最後把藥妝與零食補齊。餐飲備案：雞與蛋 鳥玉 豐崎（10:00–21:00）。', legBefore: { from: P.makishi, to: P.dmm, mode: 'driving', type: 'car', label: '約 25 分鐘' }, extraLinks: [{ label: 'iias 豐崎', url: buildPlaceUrl(P.iias.name, P.iias.id) }, { label: '鳥玉 豐崎(備案)', url: buildPlaceUrl(P.toritama.name, P.toritama.id) }] },
+          { time: '15:30–16:00', icon: '⛽', title: '加滿油＆OTS 臨空豐崎營業所還車', jpText: 'OTS臨空豊崎営業所', place: P.ots, desc: '預約歸還時間 16:00，保留加油收據交給人員檢查，隨即搭接駁車赴那霸機場。', alarm: '請最晚於 15:30 離開 iias 豐崎先去加滿油，準時 16:00 抵達 OTS 還車！', legBefore: { from: P.dmm, to: P.ots, mode: 'driving', type: 'fuel', label: '約 5 分鐘（含加油預留）' } },
+          { time: '17:00–18:00', icon: '🥩', title: '那霸機場 3F 晚餐：牛排屋 88', jpText: 'ステーキハウス88 那覇空港店', place: P.steak88, desc: '報到託運後悠閒吃個沖繩經典牛排收尾。順路點心：Blue Seal 那霸機場國際線航廈店（08:30–21:00，出境安檢後）。', legBefore: { from: P.ots, to: P.airport, mode: 'driving', type: 'bus', label: '接駁車約 15–20 分鐘' }, extraLinks: [{ label: 'Blue Seal 國際線', url: buildPlaceUrl(P.bsAirportIntl.name, P.bsAirportIntl.id) }] },
+          { time: '19:30–20:25', icon: '🛫', title: '華航 CI133｜那霸 → 高雄', jpText: '那覇空港', place: P.airport, desc: '日本時間 19:30 起飛 → 台灣時間 20:25 返抵高雄小港機場（訂位代號見離線 PDF）。' }
         ]
       }
     ];
 
-    // ------------------------------------------------------------------
-    // 5. Japanese Point-and-Speak Cards (Tailored for MJ Family)
-    // ------------------------------------------------------------------
     const JP_CARDS = [
-      {
-        cat: '🍽️ 餐廳親子',
-        zh: '我們是 2 大 3 小共 5 位',
-        ja: '大人2名、子ども3名の計5名です。',
-        kana: 'おとな 2めい、こども 3めいの けい 5めいです。',
-        note: '適用於現場候位（暖暮、通堂、蝦蝦飯、幸福鬆餅等）'
-      },
-      {
-        cat: '🍽️ 餐廳親子',
-        zh: '我們有訂位（姓黃 HUANG）',
-        ja: '予約しています。名前は HUANG（ファン）です。',
-        kana: 'よやくしています。なまえは ファン です。',
-        note: '適用於 Chabu～、もとぶ牧場、串角、お肉の一心'
-      },
-      {
-        cat: '🍽️ 餐廳親子',
-        zh: '請問可以借兒童椅與兒童餐具嗎？',
-        ja: '子ども用の椅子と食器をお借りできますか？',
-        kana: 'こどもようの いすと しょっきを おかりできますか？'
-      },
-      {
-        cat: '🍽️ 餐廳親子',
-        zh: '請問折疊推車可以放在店內嗎？',
-        ja: '折りたたんだベビーカーを店内に置いてもいいですか？',
-        kana: 'おりたたんだ ベビーカーを てんないに おいても いいですか？',
-        note: 'Day 7「お肉の一心」無兒童椅，已備註帶折疊推車 1 台'
-      },
-      {
-        cat: '🍽️ 餐廳親子',
-        zh: '小孩要吃的，請不要辣／不要生食',
-        ja: '子どもが食べるので、辛くしないでください。生ものは控えています。',
-        kana: 'こどもが たべるので、からくしないでください。なまものは ひかえています。'
-      },
-      {
-        cat: '🚗 租車加油',
-        zh: '請加滿 Regular（一般汽油），並給我收據',
-        ja: 'レギュラー満タンでお願いします。レシート（領収書）をください。',
-        kana: 'レギュラー まんたんで おねがいします。レシートを ください。',
-        note: 'Day 9 OTS 還車前加滿油必用！務必拿收據交給 OTS 人員'
-      },
-      {
-        cat: '🚗 租車加油',
-        zh: 'OTS 取車：我們有預約後向嬰兒椅與增高墊',
-        ja: '後ろ向きのベビーシート（ISOFIX）とジュニアシートをお願いしています。',
-        kana: 'うしろむきの ベビーシートと ジュニアシートを おねがいしています。'
-      },
-      {
-        cat: '🚗 租車加油',
-        zh: '請問附近有投幣停車場嗎？',
-        ja: '近くにコインパーキング（駐車場）はありますか？',
-        kana: 'ちかくに コインパーキングは ありますか？',
-        note: '那霸西旅店、北谷 Monpa 滿位或開南公寓周邊找車位超好用'
-      },
-      {
-        cat: '🛍️ 購物退稅',
-        zh: '老虎布章：請問有魔鬼氈或無背膠款嗎？',
-        ja: 'ベルクロ（マジックテープ）付き、または裏に糊のないタイプはありますか？',
-        kana: 'ベルクロ つき、または うらに のりのない タイプは ありますか？',
-        note: 'Day 2 Tiger Patch Embroidery 採買臂章專用！'
-      },
-      {
-        cat: '🛍️ 購物退稅',
-        zh: '請問可以辦理免稅（Tax-Free）嗎？',
-        ja: '免税（Tax-Free）の手続きはできますか？',
-        kana: 'めんぜいの てつづきは できますか？',
-        note: '記得隨身攜帶護照正本（勿用翻拍照片）'
-      },
-      {
-        cat: '👶 育兒友善',
-        zh: '請問哺乳室或尿布台在哪裡？',
-        ja: '授乳室やおむつ替え台はどこにありますか？',
-        kana: 'じゅにゅうしつや おむつがえだいは どこに ありますか？'
-      },
-      {
-        cat: '👶 育兒友善',
-        zh: '今天是我們大女兒的 12 歲生日！',
-        ja: '今日は長女の12歳の誕生日です！',
-        kana: 'きょうは ちょうじょの 12さいの たんじょうびです！',
-        note: '1/1 元旦慶生跟店員分享喜悅 🎂'
-      },
-      {
-        cat: '🆘 緊急求助',
-        zh: '小孩發燒／不舒服，請問附近有小兒科嗎？',
-        ja: '子どもが熱を出しました。近くの小児科か病院を教えてください。',
-        kana: 'こどもが ねつを だしました。ちかくの しょうにかか びょういんを おしえてください。',
-        note: '就醫記得保留診斷書與收據正本，回台申請臺產保險理賠'
-      },
-      {
-        cat: '🍽️ 餐廳親子',
-        zh: '謝謝招待！非常好吃！',
-        ja: 'ごちそうさまでした！とても美味しかったです。',
-        kana: 'ごちそうさまでした！とても おいしかったです。'
-      }
+      { cat: '🍽️ 餐廳親子', zh: '我們是 2 大 3 小共 5 位', ja: '大人2名、子ども3名の計5名です。', kana: 'おとな 2めい、こども 3めいの けい 5めいです。', note: '適用於現場候位（暖暮、通堂、蝦蝦飯、幸福鬆餅等）' },
+      { cat: '🍽️ 餐廳親子', zh: '我們有訂位（姓黃 HUANG）', ja: '予約しています。名前は HUANG（ファン）です。', kana: 'よやくしています。なまえは ファン です。', note: '適用於 Chabu～、もとぶ牧場、串角、お肉の一心' },
+      { cat: '🍽️ 餐廳親子', zh: '請問可以借兒童椅與兒童餐具嗎？', ja: '子ども用の椅子と食器をお借りできますか？', kana: 'こどもようの いすと しょっきを おかりできますか？' },
+      { cat: '🍽️ 餐廳親子', zh: '請問折疊推車可以放在店內嗎？', ja: '折りたたんだベビーカーを店内に置いてもいいですか？', kana: 'おりたたんだ ベビーカーを てんないに おいても いいですか？', note: 'Day 7「お肉の一心」無兒童椅，已備註帶折疊推車 1 台' },
+      { cat: '🍽️ 餐廳親子', zh: '小孩要吃的，請不要辣／不要生食', ja: '子どもが食べるので、辛くしないでください。生ものは控えています。', kana: 'こどもが たべるので、からくしないでください。なまものは ひかえています。' },
+      { cat: '🚗 租車加油', zh: '請加滿 Regular（一般汽油），並給我收據', ja: 'レギュラー満タンでお願いします。レシート（領収書）をください。', kana: 'レギュラー まんたんで おねがいします。レシートを ください。', note: 'Day 9 OTS 還車前加滿油必用！務必拿收據交給 OTS 人員' },
+      { cat: '🚗 租車加油', zh: 'OTS 取車：我們有預約後向嬰兒椅與增高墊', ja: '後ろ向きのベビーシート（ISOFIX）とジュニアシートをお願いしています。', kana: 'うしろむきの ベビーシートと ジュニアシートを おねがいしています。' },
+      { cat: '🚗 租車加油', zh: '請問附近有投幣停車場嗎？', ja: '近くにコインパーキング（駐車場）はありますか？', kana: 'ちかくに コインパーキングは ありますか？', note: '那霸西旅店、北谷 Monpa 滿位或開南公寓周邊找車位超好用' },
+      { cat: '🛍️ 購物退稅', zh: '老虎布章：請問有魔鬼氈或無背膠款嗎？', ja: 'ベルクロ（マジックテープ）付き、または裏に糊のないタイプはありますか？', kana: 'ベルクロ つき、または うらに のりのない タイプは ありますか？', note: 'Day 2 Tiger Patch Embroidery 採買臂章專用！' },
+      { cat: '🛍️ 購物退稅', zh: '請問可以辦理免稅（Tax-Free）嗎？', ja: '免税（Tax-Free）の手続きはできますか？', kana: 'めんぜいの てつづきは できますか？', note: '記得隨身攜帶護照正本（勿用翻拍照片）' },
+      { cat: '👶 育兒友善', zh: '請問哺乳室或尿布台在哪裡？', ja: '授乳室やおむつ替え台はどこにありますか？', kana: 'じゅにゅうしつや おむつがえだいは どこに ありますか？' },
+      { cat: '👶 育兒友善', zh: '今天是我們大女兒的 12 歲生日！', ja: '今日は長女の12歳の誕生日です！', kana: 'きょうは ちょうじょの 12さいの たんじょうびです！', note: '1/1 元旦慶生跟店員分享喜悅 🎂' },
+      { cat: '🆘 緊急求助', zh: '小孩發燒／不舒服，請問附近有小兒科嗎？', ja: '子どもが熱を出しました。近くの小児科か病院を教えてください。', kana: 'こどもが ねつを だしました。ちかくの しょうにかか びょういんを おしえてください。', note: '就醫記得保留診斷書與收據正本，回台申請臺產保險理賠' },
+      { cat: '🍽️ 餐廳親子', zh: '謝謝招待！非常好吃！', ja: 'ごちそうさまでした！とても美味しかったです。', kana: 'ごちそうさまでした！とても おいしかったです。' }
     ];
 
-    // ------------------------------------------------------------------
-    // 6. Notes, Emergency & Checklist Data
-    // ------------------------------------------------------------------
     const TRAVEL_NOTES = [
-      {
-        icon: '🚗', title: '自駕與證件鐵律',
-        color: 'bg-sea-soft/65 border-sea/30',
-        body: 'OTS 櫃台必備「5 本護照正本＋夫妻台灣駕照正本＋紙本日文譯本原件＋主預約人實體信用卡」。出境走自動通關務必補蓋「上陸許可」印章，且確認後向 Baby seat 安裝穩固。'
-      },
-      {
-        icon: '🏠', title: '開南公寓 1107 特別規定',
-        color: 'bg-ochre-soft/65 border-ochre/35',
-        body: '改用 Tebra connect App 開關門鎖（帳號密碼見離線 PDF／確認信，12/31 12:00 起開放登入）；無附設停車位（須停周邊投幣車位）、室內嚴禁明火（1/1 慶生改用 LED「12」數字蠟燭）、住宅區 21:00 後注意音量；1/4 早上 10:00 清掃人員準時進場，請務必準時退房。'
-      },
-      {
-        icon: '🎍', title: '元旦與年末年始營業提醒',
-        color: 'bg-terracotta-soft/60 border-terracotta/30',
-        body: '12/30 後再確認年末年初營業公告：JEF 昇龍店（1/2–1/3）、名護鳳梨園（12/28）、PANCHORI-NA（12/29）、乃賀美生吐司 プラザハウス販売店（12/31），以及通堂拉麵、牧志公設市場與小やじ。公休避雷：Blue Seal 備瀨店週二公休、豐崎店＆名護店 1/1–1/3 公休；迴轉壽司市場美濱店週三公休；三笠食堂松山店週三四公休且週日 21:00 打烊。'
-      },
-      {
-        icon: '🐯', title: '12/28 老虎布章採買提醒',
-        color: 'bg-forest-soft/75 border-forest/30',
-        body: '店家 12/29–1/3 年末年始公休，12/28 週一 09:00 是年前最後營業日。記得確認要買魔鬼氈版或無背膠版，並自備日圓現鈔與零錢付停車費（改停 09:00 營業的「アベニュー共同駐車場 第1」）。'
-      }
+      { icon: '🚗', title: '自駕與證件鐵律', color: 'bg-sea-soft/65 border-sea/30', body: 'OTS 櫃台必備「5 本護照正本＋夫妻台灣駕照正本＋紙本日文譯本原件＋主預約人實體信用卡」。出境走自動通關務必補蓋「上陸許可」印章，且確認後向 Baby seat 安裝穩固。' },
+      { icon: '🏠', title: '開南公寓 1107 特別規定', color: 'bg-ochre-soft/65 border-ochre/35', body: '改用 Tebra connect App 開關門鎖（帳號密碼見離線 PDF／確認信，12/31 12:00 起開放登入）；無附設停車位（須停周邊投幣車位）、室內嚴禁明火（1/1 慶生改用 LED「12」數字蠟燭）、住宅區 21:00 後注意音量；1/4 早上 10:00 清掃人員準時進場，請務必準時退房。' },
+      { icon: '🎍', title: '元旦與年末年始營業提醒', color: 'bg-terracotta-soft/60 border-terracotta/30', body: '12/30 後再確認年末年初營業公告：JEF 昇龍店（1/2–1/3）、名護鳳梨園（12/28）、PANCHORI-NA（12/29）、乃賀美生吐司 プラザハウス販売店（12/31），以及通堂拉麵、牧志公設市場與小やじ。公休避雷：Blue Seal 備瀨店週二公休、豐崎店＆名護店 1/1–1/3 公休；迴轉壽司市場美濱店週三公休；三笠食堂松山店週三四公休且週日 21:00 打烊。' },
+      { icon: '🐯', title: '12/28 老虎布章採買提醒', color: 'bg-forest-soft/75 border-forest/30', body: '店家 12/29–1/3 年末年始公休，12/28 週一 09:00 是年前最後營業日。記得確認要買魔鬼氈版或無背膠版，並自備日圓現鈔與零錢付停車費（改停 09:00 營業的「アベニュー共同駐車場 第1」）。' },
+      { icon: '📴', title: '離線快取與多人同步說明', color: 'bg-sea-soft/65 border-sea/30', body: '已啟用 Service Worker 離線快取（網頁本體、icon.jpg 與樣式字體會快取於裝置，無網路時仍可開手札與大字卡；即時天氣顯示上次快取或冬季參考值）。GitHub Pages 更新後重開或點「立即套用」即可同步；封面照與待辦打勾則存於各自手機本機。' }
     ];
 
     const EMERGENCY_CONTACTS = [
@@ -1737,17 +1191,14 @@
       { id: 'c7', cat: '下週收尾＆上網', label: '確認媽媽手機上網方案（KDDI 原生 eSIM 或原號漫遊）' },
       { id: 'c8', cat: '下週收尾＆上網', label: '爸爸 12/27 登機前連 Wi-Fi 掃描 DJB 暢日卡 PLUS（9 天）' },
       { id: 'c9', cat: '下週收尾＆上網', label: '領出 Richart 日圓現鈔＋確認 OTS 刷卡額度' },
-      { id: 'c15', cat: '下週收尾＆上網', label: '12/30 後再確認年末公告：JEF 昇龍店、名護鳳梨園、PANCHORI-NA、乃賀美生吐司' },
       { id: 'c10', cat: '證件＆離線存檔', label: '隨身袋收齊 5 本護照、夫妻駕照正本＋紙本日文譯本原件', doneNote: '先前已核對' },
       { id: 'c11', cat: '證件＆離線存檔', label: '手機離線存好「機密錦囊 PDF」、臺產保單 PDF、華航機票與 minpakuIN QR' },
       { id: 'c12', cat: '證件＆離線存檔', label: '準備「12」數字 LED 電子蠟燭（1/1 嫙 12 歲慶生用）' },
       { id: 'c13', cat: '證件＆離線存檔', label: '離線存好開南公寓 Tebra connect 使用指南 PDF 與帳密（12/31 12:00 後登入測試）', doneNote: '12/24 已收信' },
+      { id: 'c15', cat: '下週收尾＆上網', label: '12/30 後再確認年末公告：JEF 昇龍店、名護鳳梨園、PANCHORI-NA、乃賀美生吐司' },
       { id: 'c14', cat: '返台對帳', label: '出帳後核對原 Toyota 租車退刷款項（單號與卡別詳見離線 PDF）' }
     ];
 
-    // ------------------------------------------------------------------
-    // 7. Live Weather Engine (Open-Meteo Naha & Nago + Current Temp + Cache)
-    // ------------------------------------------------------------------
     const WEATHER_CACHE_KEY = 'mj_okinawa_live_weather_v2';
     let liveWeatherCache = { updatedAt: null, currentNaha: null, currentNago: null, naha: {}, nago: {} };
     let weatherLoading = false;
@@ -1757,17 +1208,13 @@
         const raw = localStorage.getItem(WEATHER_CACHE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && parsed.naha && parsed.nago) {
-            liveWeatherCache = parsed;
-          }
+          if (parsed && parsed.naha && parsed.nago) liveWeatherCache = parsed;
         }
       } catch (err) {}
     }
 
     function saveWeatherCache() {
-      try {
-        localStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify(liveWeatherCache));
-      } catch (err) {}
+      try { localStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify(liveWeatherCache)); } catch (err) {}
     }
 
     function wmoToInfo(code) {
@@ -1796,12 +1243,9 @@
         const wind = d.wind_speed_10m_max ? Math.round(d.wind_speed_10m_max[i]) : null;
         if (tMin !== null && tMax !== null) {
           out[dateStr] = {
-            icon: info.icon,
-            label: info.label,
-            temp: `${tMin}°–${tMax}°C`,
+            icon: info.icon, label: info.label, temp: `${tMin}°–${tMax}°C`,
             rain: pop !== null && pop !== undefined ? `${Math.round(pop)}%` : '—',
-            rainNum: pop !== null && pop !== undefined ? Math.round(pop) : 0,
-            wind: wind
+            rainNum: pop !== null && pop !== undefined ? Math.round(pop) : 0, wind
           };
         }
       }
@@ -1812,18 +1256,13 @@
       if (!data || !data.current || data.current.temperature_2m === undefined) return null;
       const code = data.current.weather_code !== undefined ? data.current.weather_code : data.current.weathercode;
       const info = wmoToInfo(code);
-      return {
-        icon: info.icon,
-        label: info.label,
-        temp: `${Math.round(data.current.temperature_2m)}°C`
-      };
+      return { icon: info.icon, label: info.label, temp: `${Math.round(data.current.temperature_2m)}°C` };
     }
 
     async function fetchLiveWeather(manual = false) {
       if (weatherLoading) return;
       weatherLoading = true;
       renderActiveDay();
-
       const base = 'https://api.open-meteo.com/v1/forecast?current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Asia%2FTokyo&forecast_days=16';
       try {
         const [resNaha, resNago] = await Promise.all([
@@ -1832,7 +1271,6 @@
         ]);
         if (!resNaha.ok || !resNago.ok) throw new Error('Weather fetch failed');
         const [jsonNaha, jsonNago] = await Promise.all([resNaha.json(), resNago.json()]);
-
         const now = new Date();
         const hh = String(now.getHours()).padStart(2, '0');
         const mm = String(now.getMinutes()).padStart(2, '0');
@@ -1846,9 +1284,7 @@
         saveWeatherCache();
         if (manual) showToast('已更新那霸＆名護最新即時天氣！', '🌤️');
       } catch (err) {
-        if (manual) {
-          showToast('預覽視窗可能擋外部連線，上傳 GitHub 後即可自動更新！', '☁️');
-        }
+        if (manual) showToast('預覽視窗可能擋外部連線，上傳 GitHub 後即可自動更新！', '☁️');
       } finally {
         weatherLoading = false;
         renderActiveDay();
@@ -1863,32 +1299,11 @@
         let extraNote = '';
         if (live.rainNum >= 50) extraNote = '｜降雨率高，記得帶摺疊傘與推車雨罩';
         else if (live.wind && live.wind >= 28) extraNote = `｜最大陣風約 ${live.wind} km/h，注意防風`;
-        return {
-          isLive: true,
-          icon: live.icon,
-          label: live.label,
-          temp: live.temp,
-          rain: live.rain,
-          tip: d.weather.tip + extraNote,
-          updatedAt: liveWeatherCache.updatedAt,
-          current: curr
-        };
+        return { isLive: true, icon: live.icon, label: live.label, temp: live.temp, rain: live.rain, tip: d.weather.tip + extraNote, updatedAt: liveWeatherCache.updatedAt, current: curr };
       }
-      return {
-        isLive: false,
-        icon: d.weather.icon,
-        label: '冬季參考',
-        temp: d.weather.temp,
-        rain: d.weather.rain,
-        tip: d.weather.tip,
-        updatedAt: liveWeatherCache.updatedAt,
-        current: curr
-      };
+      return { isLive: false, icon: d.weather.icon, label: '冬季參考', temp: d.weather.temp, rain: d.weather.rain, tip: d.weather.tip, updatedAt: liveWeatherCache.updatedAt, current: curr };
     }
 
-    // ------------------------------------------------------------------
-    // 8. App State, Countdown & LocalStorage
-    // ------------------------------------------------------------------
     let activeTab = 'daily';
     let currentDayIndex = 0;
     let activeJpCat = '全部';
@@ -1897,18 +1312,10 @@
     const CHECK_STORAGE_KEY = 'mj_okinawa_checklist_v2';
 
     function loadCheckState() {
-      try {
-        const raw = localStorage.getItem(CHECK_STORAGE_KEY);
-        if (raw) checkState = JSON.parse(raw) || {};
-      } catch (err) {
-        checkState = {};
-      }
+      try { const raw = localStorage.getItem(CHECK_STORAGE_KEY); if (raw) checkState = JSON.parse(raw) || {}; } catch (err) { checkState = {}; }
     }
-
     function saveCheckState() {
-      try {
-        localStorage.setItem(CHECK_STORAGE_KEY, JSON.stringify(checkState));
-      } catch (err) {}
+      try { localStorage.setItem(CHECK_STORAGE_KEY, JSON.stringify(checkState)); } catch (err) {}
     }
 
     function updateCountdownAndDefaultDay() {
@@ -1916,26 +1323,16 @@
       const now = new Date();
       const todayKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
       const matchIdx = DAYS.findIndex(d => d.isoDate === todayKey);
-
       if (matchIdx !== -1) {
         currentDayIndex = matchIdx;
-        if (badge) {
-          badge.textContent = `🌴 旅途 Day ${matchIdx + 1} 進行中`;
-          badge.classList.remove('hidden');
-        }
+        if (badge) { badge.textContent = `🌴 旅途 Day ${matchIdx + 1} 進行中`; badge.classList.remove('hidden'); }
         return;
       }
-
       const start = new Date('2026-12-27T00:00:00+08:00');
       const diffDays = Math.ceil((start.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
       if (badge) {
-        if (diffDays > 0) {
-          badge.textContent = `✈️ 倒數 ${diffDays} 天出發`;
-          badge.classList.remove('hidden');
-        } else {
-          badge.textContent = '🌺 沖繩美好回憶';
-          badge.classList.remove('hidden');
-        }
+        badge.textContent = diffDays > 0 ? `✈️ 倒數 ${diffDays} 天出發` : '🌺 沖繩美好回憶';
+        badge.classList.remove('hidden');
       }
     }
 
@@ -1944,27 +1341,19 @@
       const txt = document.getElementById('toast-text');
       const ico = document.getElementById('toast-icon');
       if (!el || !txt || !ico) return;
-      txt.textContent = text;
-      ico.textContent = icon;
-      el.classList.remove('opacity-0');
-      el.classList.add('opacity-100');
+      txt.textContent = text; ico.textContent = icon;
+      el.classList.remove('opacity-0'); el.classList.add('opacity-100');
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        el.classList.remove('opacity-100');
-        el.classList.add('opacity-0');
-      }, 2600);
+      window.__toastTimer = setTimeout(() => { el.classList.remove('opacity-100'); el.classList.add('opacity-0'); }, 2600);
     }
 
-    function scrollToTop() {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
 
     function switchTab(tab) {
       activeTab = tab;
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
       const target = document.getElementById(`panel-${tab}`);
       if (target) target.classList.remove('hidden');
-
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const isCurrent = btn.getAttribute('data-tab') === tab;
         btn.classList.toggle('bg-forest-soft', isCurrent);
@@ -1973,9 +1362,6 @@
       });
     }
 
-    // ------------------------------------------------------------------
-    // 9. Rendering Functions
-    // ------------------------------------------------------------------
     function renderFamilyBadges() {
       const wrap = document.getElementById('family-badges');
       if (!wrap) return;
@@ -1996,11 +1382,7 @@
       wrap.innerHTML = DAYS.map((d, idx) => {
         const active = idx === currentDayIndex;
         return `
-          <button onclick="selectDay(${idx})" class="btn-storybook flex-shrink-0 px-3 py-2 rounded-xl border text-left transition-all ${
-            active
-              ? 'bg-forest text-paper-light border-pine shadow-stamp'
-              : 'bg-paper text-sepia border-sepia-line/30 hover:bg-paper-warm'
-          }">
+          <button onclick="selectDay(${idx})" class="btn-storybook flex-shrink-0 px-3 py-2 rounded-xl border text-left transition-all ${active ? 'bg-forest text-paper-light border-pine shadow-stamp' : 'bg-paper text-sepia border-sepia-line/30 hover:bg-paper-warm'}">
             <div class="text-[10px] font-bold opacity-85">Day ${d.day} · ${d.date}（${d.weekday}）</div>
             <div class="text-xs font-black whitespace-nowrap">${escapeHtml(d.shortTitle)}</div>
           </button>
@@ -2025,13 +1407,9 @@
       const url = buildPointToPointUrl(leg.from, leg.to, leg.mode || 'driving');
       return `
         <div class="flex items-center justify-center my-1.5">
-          <a href="${url}" target="_blank" rel="noopener noreferrer"
-             class="leg-connector inline-flex items-center gap-2 bg-paper-light hover:bg-sea-soft border border-dashed border-sea/45 rounded-full pl-1.5 pr-3 py-1 shadow-leg">
+          <a href="${url}" target="_blank" rel="noopener noreferrer" class="leg-connector inline-flex items-center gap-2 bg-paper-light hover:bg-sea-soft border border-dashed border-sea/45 rounded-full pl-1.5 pr-3 py-1 shadow-leg">
             ${getLegIllustrationSvg(leg.type)}
-            <span class="text-[11px] font-bold text-sea flex items-center gap-1">
-              <span>${escapeHtml(leg.label)}</span>
-              <span class="text-[10px] opacity-80">↗</span>
-            </span>
+            <span class="text-[11px] font-bold text-sea flex items-center gap-1"><span>${escapeHtml(leg.label)}</span><span class="text-[10px] opacity-80">↗</span></span>
           </a>
         </div>
       `;
@@ -2042,7 +1420,6 @@
       const prevBtn = document.getElementById('prev-day-btn');
       const nextBtn = document.getElementById('next-day-btn');
       if (!wrap) return;
-
       const d = DAYS[currentDayIndex];
       const fullRouteUrl = buildMapsRouteUrl(d.routeStops, 'driving');
       const w = getDayWeather(d);
@@ -2052,112 +1429,39 @@
         const placeObj = item.place || (item.legBefore && item.legBefore.to) || null;
         const iconInner = getStoryIcon(item.icon);
         const iconNodeHtml = placeObj
-          ? `<a href="${buildPlaceUrl(placeObj.name, placeObj.id)}" target="_blank" rel="noopener noreferrer"
-                title="在 Google Maps 開啟「${escapeHtml(item.title)}」"
-                class="stamp-node btn-storybook w-9 h-9 rounded-full border border-sea/50 hover:border-sea hover:bg-sea-soft flex items-center justify-center flex-shrink-0 mt-0.5 shadow-sm relative">
-               ${iconInner}
-               <span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-sea text-paper-light rounded-full flex items-center justify-center text-[8px] font-black border border-paper-light">↗</span>
-             </a>`
-          : `<div class="stamp-node w-9 h-9 rounded-full border border-sepia/35 flex items-center justify-center flex-shrink-0 mt-0.5 shadow-sm">
-               ${iconInner}
-             </div>`;
-
-        const alarmHtml = item.alarm ? `
-          <div class="mt-2 bg-terracotta-soft border border-terracotta/40 rounded-xl px-3 py-2 text-[11.5px] font-bold text-terracotta flex items-start gap-1.5 shadow-sm">
-            <span class="flex-shrink-0">⏰</span>
-            <span>${escapeHtml(item.alarm)}</span>
-          </div>
-        ` : '';
-        const tagsHtml = item.tags ? `
-          <div class="flex flex-wrap gap-1 mt-1.5">
-            ${item.tags.map(t => `<span class="text-[10px] font-bold bg-paper-warm text-sepia-soft px-2 py-0.5 rounded-md border border-sepia-line/25">${escapeHtml(t)}</span>`).join('')}
-          </div>
-        ` : '';
-        const extraLinksHtml = item.extraLinks ? `
-          <div class="flex flex-wrap gap-1.5 mt-2">
-            ${item.extraLinks.map(l => `
-              <a href="${l.url}" target="_blank" rel="noopener noreferrer"
-                 class="btn-storybook inline-flex items-center gap-1 text-[11px] font-bold bg-sea-soft text-sea border border-sea/35 px-2.5 py-1 rounded-full">
-                <span>📍</span><span>${escapeHtml(l.label)}</span><span>↗</span>
-              </a>
-            `).join('')}
-          </div>
-        ` : '';
-
-        return `
-          ${legHtml}
-          <div class="sketch-subcard bg-paper-light/95 p-3.5 shadow-sm">
-            <div class="flex items-start gap-3">
-              ${iconNodeHtml}
-              <div class="min-w-0 flex-1">
-                <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                  <span class="text-xs font-black text-terracotta tracking-wide">${escapeHtml(item.time)}</span>
-                  <h4 class="text-sm font-black text-sepia leading-snug">
-                    ${escapeHtml(item.title)}${item.jpText ? jp(item.jpText) : ''}
-                  </h4>
-                </div>
-                ${item.desc ? `<p class="text-xs text-sepia-soft mt-1 leading-relaxed">${escapeHtml(item.desc)}</p>` : ''}
-                ${tagsHtml}
-                ${extraLinksHtml}
-                ${alarmHtml}
-              </div>
-            </div>
-          </div>
-        `;
+          ? `<a href="${buildPlaceUrl(placeObj.name, placeObj.id)}" target="_blank" rel="noopener noreferrer" title="在 Google Maps 開啟「${escapeHtml(item.title)}」" class="stamp-node btn-storybook w-9 h-9 rounded-full border border-sea/50 hover:border-sea hover:bg-sea-soft flex items-center justify-center flex-shrink-0 mt-0.5 shadow-sm relative">${iconInner}<span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-sea text-paper-light rounded-full flex items-center justify-center text-[8px] font-black border border-paper-light">↗</span></a>`
+          : `<div class="stamp-node w-9 h-9 rounded-full border border-sepia/35 flex items-center justify-center flex-shrink-0 mt-0.5 shadow-sm">${iconInner}</div>`;
+        const alarmHtml = item.alarm ? `<div class="mt-2 bg-terracotta-soft border border-terracotta/40 rounded-xl px-3 py-2 text-[11.5px] font-bold text-terracotta flex items-start gap-1.5 shadow-sm"><span class="flex-shrink-0">⏰</span><span>${escapeHtml(item.alarm)}</span></div>` : '';
+        const tagsHtml = item.tags ? `<div class="flex flex-wrap gap-1 mt-1.5">${item.tags.map(t => `<span class="text-[10px] font-bold bg-paper-warm text-sepia-soft px-2 py-0.5 rounded-md border border-sepia-line/25">${escapeHtml(t)}</span>`).join('')}</div>` : '';
+        const extraLinksHtml = item.extraLinks ? `<div class="flex flex-wrap gap-1.5 mt-2">${item.extraLinks.map(l => `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="btn-storybook inline-flex items-center gap-1 text-[11px] font-bold bg-sea-soft text-sea border border-sea/35 px-2.5 py-1 rounded-full"><span>📍</span><span>${escapeHtml(l.label)}</span><span>↗</span></a>`).join('')}</div>` : '';
+        return `${legHtml}<div class="sketch-subcard bg-paper-light/95 p-3.5 shadow-sm"><div class="flex items-start gap-3">${iconNodeHtml}<div class="min-w-0 flex-1"><div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5"><span class="text-xs font-black text-terracotta tracking-wide">${escapeHtml(item.time)}</span><h4 class="text-sm font-black text-sepia leading-snug">${escapeHtml(item.title)}${item.jpText ? jp(item.jpText) : ''}</h4></div>${item.desc ? `<p class="text-xs text-sepia-soft mt-1 leading-relaxed">${escapeHtml(item.desc)}</p>` : ''}${tagsHtml}${extraLinksHtml}${alarmHtml}</div></div></div>`;
       }).join('');
 
       const liveBadgeHtml = w.isLive
         ? `<span class="inline-flex items-center gap-1 bg-forest text-paper-light text-[10px] font-bold px-2 py-0.5 rounded-full">● 即時預報</span>`
         : `<span class="inline-flex items-center gap-1 bg-paper-warm text-sepia-soft text-[10px] font-bold px-2 py-0.5 rounded-full border border-sepia-line/30">參考值</span>`;
-
-      const currentTempHtml = w.current
-        ? `<span class="text-[10.5px] font-bold text-forest bg-paper-light/90 px-2 py-0.5 rounded-full border border-forest/25">現在 ${w.current.icon} ${escapeHtml(w.current.temp)}</span>`
-        : '';
+      const currentTempHtml = w.current ? `<span class="text-[10.5px] font-bold text-forest bg-paper-light/90 px-2 py-0.5 rounded-full border border-forest/25">現在 ${w.current.icon} ${escapeHtml(w.current.temp)}</span>` : '';
 
       wrap.innerHTML = `
         <div class="sketch-card p-4 sm:p-5 space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 border-b border-dashed border-sepia-line/35 pb-3">
             <div>
-              <div class="inline-flex items-center gap-1.5 text-[11px] font-black px-2.5 py-0.5 rounded-full text-paper-light mb-1" style="background:${d.themeColor};">
-                <span>Day ${d.day}</span><span>·</span><span>${d.date}（${d.weekday}）</span>
-              </div>
+              <div class="inline-flex items-center gap-1.5 text-[11px] font-black px-2.5 py-0.5 rounded-full text-paper-light mb-1" style="background:${d.themeColor};"><span>Day ${d.day}</span><span>·</span><span>${d.date}（${d.weekday}）</span></div>
               <h2 class="font-story text-lg sm:text-xl font-black text-sepia leading-snug">${escapeHtml(d.title)}</h2>
               <p class="text-xs text-sepia-soft mt-0.5">${escapeHtml(d.subtitle)}</p>
             </div>
-            <a href="${fullRouteUrl}" target="_blank" rel="noopener noreferrer"
-               class="btn-storybook self-start sm:self-center inline-flex items-center gap-1.5 bg-sea text-paper-light text-xs font-bold px-3.5 py-2.5 rounded-full shadow-sm whitespace-nowrap">
-              <span>🗺️</span><span>開啟 Day ${d.day} 完整路線</span><span>↗</span>
-            </a>
+            <a href="${fullRouteUrl}" target="_blank" rel="noopener noreferrer" class="btn-storybook self-start sm:self-center inline-flex items-center gap-1.5 bg-sea text-paper-light text-xs font-bold px-3.5 py-2.5 rounded-full shadow-sm whitespace-nowrap"><span>🗺️</span><span>開啟 Day ${d.day} 完整路線</span><span>↗</span></a>
           </div>
-
-          ${d.birthdayBanner ? `
-          <div class="birthday-ribbon rounded-2xl px-3.5 py-2.5 text-xs font-bold text-terracotta leading-relaxed shadow-sm">
-            ${escapeHtml(d.birthdayBanner)}
-          </div>
-          ` : ''}
-
-          <div class="flex items-center gap-2 text-xs font-semibold text-forest bg-forest-soft/80 px-3 py-1.5 rounded-xl border border-forest/25">
-            <span>🏡</span><span>當晚住宿：${escapeHtml(d.stay)}</span>
-          </div>
-
+          ${d.birthdayBanner ? `<div class="birthday-ribbon rounded-2xl px-3.5 py-2.5 text-xs font-bold text-terracotta leading-relaxed shadow-sm">${escapeHtml(d.birthdayBanner)}</div>` : ''}
+          <div class="flex items-center gap-2 text-xs font-semibold text-forest bg-forest-soft/80 px-3 py-1.5 rounded-xl border border-forest/25"><span>🏡</span><span>當晚住宿：${escapeHtml(d.stay)}</span></div>
           <div class="bg-sea-soft/80 px-3 py-2.5 rounded-xl border border-sea/25 space-y-1.5">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-sea">
-              <div class="flex flex-wrap items-center gap-1.5">
-                ${liveBadgeHtml}
-                <span>${w.icon} ${escapeHtml(d.regionLabel)} ${escapeHtml(w.label)}：<strong>${escapeHtml(w.temp)}</strong>（降雨 ${escapeHtml(w.rain)}）</span>
-                ${currentTempHtml}
-              </div>
-              <button type="button" onclick="fetchLiveWeather(true)" class="btn-storybook inline-flex items-center gap-1 bg-paper-light hover:bg-paper text-sea border border-sea/35 text-[10.5px] font-bold px-2.5 py-1 rounded-full">
-                <span class="${weatherLoading ? 'spin-soft' : ''}">🔄</span>
-                <span>${weatherLoading ? '更新中...' : (w.updatedAt ? `更新於 ${escapeHtml(w.updatedAt)}` : '立即更新')}</span>
-              </button>
+              <div class="flex flex-wrap items-center gap-1.5">${liveBadgeHtml}<span>${w.icon} ${escapeHtml(d.regionLabel)} ${escapeHtml(w.label)}：<strong>${escapeHtml(w.temp)}</strong>（降雨 ${escapeHtml(w.rain)}）</span>${currentTempHtml}</div>
+              <button type="button" onclick="fetchLiveWeather(true)" class="btn-storybook inline-flex items-center gap-1 bg-paper-light hover:bg-paper text-sea border border-sea/35 text-[10.5px] font-bold px-2.5 py-1 rounded-full"><span class="${weatherLoading ? 'spin-soft' : ''}">🔄</span><span>${weatherLoading ? '更新中...' : (w.updatedAt ? `更新於 ${escapeHtml(w.updatedAt)}` : '立即更新')}</span></button>
             </div>
             <div class="text-[11px] text-sepia-soft font-semibold">🧥 ${escapeHtml(w.tip)}</div>
           </div>
-
-          <div class="space-y-1 pt-1">
-            ${itemsHtml}
-          </div>
+          <div class="space-y-1 pt-1">${itemsHtml}</div>
         </div>
       `;
 
@@ -2170,81 +1474,23 @@
       if (!wrap) return;
       wrap.innerHTML = DAYS.map((d, idx) => {
         const url = buildMapsRouteUrl(d.routeStops, 'driving');
-        const rows = d.items.map(it => `
-          <div class="flex items-baseline gap-2.5 py-1.5 border-b border-dashed border-sepia-line/20 last:border-b-0 text-xs">
-            <span class="font-black text-terracotta w-[82px] flex-shrink-0">${escapeHtml(it.time)}</span>
-            <span class="text-sepia font-semibold min-w-0 flex-1">
-              ${escapeHtml(it.title)}${it.jpText ? jp(it.jpText) : ''}
-              ${it.alarm ? `<span class="block text-[10.5px] font-bold text-terracotta mt-0.5">⏰ ${escapeHtml(it.alarm)}</span>` : ''}
-            </span>
-          </div>
-        `).join('');
-
-        return `
-          <div class="sketch-card p-4 space-y-2">
-            <div class="flex items-center justify-between gap-2 flex-wrap border-b border-sepia-line/25 pb-2">
-              <button onclick="selectDay(${idx}); switchTab('daily'); scrollToTop();" class="text-left">
-                <div class="text-xs font-black text-forest">Day ${d.day}｜${d.date}（${d.weekday}）</div>
-                <div class="font-story text-base font-black text-sepia">${escapeHtml(d.title)}</div>
-              </button>
-              <a href="${url}" target="_blank" rel="noopener noreferrer"
-                 class="btn-storybook bg-sea-soft text-sea border border-sea/35 text-[11px] font-bold px-3 py-1.5 rounded-full whitespace-nowrap">
-                🗺️ 總路線 ↗
-              </a>
-            </div>
-            <div>${rows}</div>
-          </div>
-        `;
+        const rows = d.items.map(it => `<div class="flex items-baseline gap-2.5 py-1.5 border-b border-dashed border-sepia-line/20 last:border-b-0 text-xs"><span class="font-black text-terracotta w-[82px] flex-shrink-0">${escapeHtml(it.time)}</span><span class="text-sepia font-semibold min-w-0 flex-1">${escapeHtml(it.title)}${it.jpText ? jp(it.jpText) : ''}${it.alarm ? `<span class="block text-[10.5px] font-bold text-terracotta mt-0.5">⏰ ${escapeHtml(it.alarm)}</span>` : ''}</span></div>`).join('');
+        return `<div class="sketch-card p-4 space-y-2"><div class="flex items-center justify-between gap-2 flex-wrap border-b border-sepia-line/25 pb-2"><button onclick="selectDay(${idx}); switchTab('daily'); scrollToTop();" class="text-left"><div class="text-xs font-black text-forest">Day ${d.day}｜${d.date}（${d.weekday}）</div><div class="font-story text-base font-black text-sepia">${escapeHtml(d.title)}</div></button><a href="${url}" target="_blank" rel="noopener noreferrer" class="btn-storybook bg-sea-soft text-sea border border-sea/35 text-[11px] font-bold px-3 py-1.5 rounded-full whitespace-nowrap">🗺️ 總路線 ↗</a></div><div>${rows}</div></div>`;
       }).join('');
     }
 
-    // ------------------------------------------------------------------
-    // 10. Japanese Point-and-Speak Cards & Modal Logic
-    // ------------------------------------------------------------------
-    function selectJpCat(cat) {
-      activeJpCat = cat;
-      renderJpSection();
-    }
+    function selectJpCat(cat) { activeJpCat = cat; renderJpSection(); }
 
     function renderJpSection() {
       const pillsWrap = document.getElementById('jp-cat-pills');
       const cardsWrap = document.getElementById('jp-cards-container');
       if (!pillsWrap || !cardsWrap) return;
-
       const cats = ['全部', ...Array.from(new Set(JP_CARDS.map(c => c.cat)))];
-      pillsWrap.innerHTML = cats.map(c => {
-        const isCurrent = c === activeJpCat;
-        return `
-          <button type="button" onclick="selectJpCat('${escapeHtml(c)}')"
-            class="btn-storybook flex-shrink-0 text-xs font-bold px-3 py-1.5 rounded-full border ${
-              isCurrent
-                ? 'bg-forest text-paper-light border-pine shadow-sm'
-                : 'bg-paper text-sepia border-sepia-line/30 hover:bg-paper-warm'
-            }">
-            ${escapeHtml(c)}
-          </button>
-        `;
-      }).join('');
-
+      pillsWrap.innerHTML = cats.map(c => `<button type="button" onclick="selectJpCat('${escapeHtml(c)}')" class="btn-storybook flex-shrink-0 text-xs font-bold px-3 py-1.5 rounded-full border ${c === activeJpCat ? 'bg-forest text-paper-light border-pine shadow-sm' : 'bg-paper text-sepia border-sepia-line/30 hover:bg-paper-warm'}">${escapeHtml(c)}</button>`).join('');
       const list = activeJpCat === '全部' ? JP_CARDS : JP_CARDS.filter(c => c.cat === activeJpCat);
       cardsWrap.innerHTML = list.map(card => {
         const globalIdx = JP_CARDS.indexOf(card);
-        return `
-          <button type="button" onclick="openJpModal(${globalIdx})"
-            class="btn-storybook sketch-card p-4 text-left space-y-2 hover:bg-paper-warm/50 flex flex-col justify-between">
-            <div class="space-y-1.5 w-full">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[10.5px] font-bold bg-forest-soft text-forest px-2 py-0.5 rounded-full border border-forest/25">${escapeHtml(card.cat)}</span>
-                <span class="text-[10.5px] font-bold text-sea">點我放大 ↗</span>
-              </div>
-              <div class="text-sm font-black text-sepia">${escapeHtml(card.zh)}</div>
-              <div class="text-xs font-semibold text-forest bg-paper px-2.5 py-2 rounded-xl border border-dashed border-sepia-line/30 leading-relaxed">
-                ${escapeHtml(card.ja)}
-              </div>
-            </div>
-            ${card.note ? `<div class="text-[10.5px] font-semibold text-terracotta pt-0.5">💡 ${escapeHtml(card.note)}</div>` : ''}
-          </button>
-        `;
+        return `<button type="button" onclick="openJpModal(${globalIdx})" class="btn-storybook sketch-card p-4 text-left space-y-2 hover:bg-paper-warm/50 flex flex-col justify-between"><div class="space-y-1.5 w-full"><div class="flex items-center justify-between gap-2"><span class="text-[10.5px] font-bold bg-forest-soft text-forest px-2 py-0.5 rounded-full border border-forest/25">${escapeHtml(card.cat)}</span><span class="text-[10.5px] font-bold text-sea">點我放大 ↗</span></div><div class="text-sm font-black text-sepia">${escapeHtml(card.zh)}</div><div class="text-xs font-semibold text-forest bg-paper px-2.5 py-2 rounded-xl border border-dashed border-sepia-line/30 leading-relaxed">${escapeHtml(card.ja)}</div></div>${card.note ? `<div class="text-[10.5px] font-semibold text-terracotta pt-0.5">💡 ${escapeHtml(card.note)}</div>` : ''}</button>`;
       }).join('');
     }
 
@@ -2253,178 +1499,81 @@
       const modal = document.getElementById('jp-modal');
       if (!card || !modal) return;
       activeJpModalCard = card;
-
       document.getElementById('jp-modal-cat').textContent = card.cat;
       document.getElementById('jp-modal-zh').textContent = card.zh;
       document.getElementById('jp-modal-ja').textContent = card.ja;
       document.getElementById('jp-modal-kana').textContent = card.kana || '';
       const noteEl = document.getElementById('jp-modal-note');
-      if (card.note) {
-        noteEl.textContent = `💡 ${card.note}`;
-        noteEl.classList.remove('hidden');
-      } else {
-        noteEl.classList.add('hidden');
-      }
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      if (card.note) { noteEl.textContent = `💡 ${card.note}`; noteEl.classList.remove('hidden'); } else { noteEl.classList.add('hidden'); }
+      modal.classList.remove('hidden'); modal.classList.add('flex');
     }
 
     function closeJpModal(event) {
       if (event && event.target !== event.currentTarget) return;
       const modal = document.getElementById('jp-modal');
-      if (modal) {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
-      if (window.speechSynthesis) {
-        try { window.speechSynthesis.cancel(); } catch (err) {}
-      }
+      if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+      if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (err) {} }
     }
 
     function speakCurrentJpCard() {
       if (!activeJpModalCard) return;
-      if (!('speechSynthesis' in window)) {
-        showToast('此瀏覽器不支援語音朗讀，請直接出示大字卡', '🗣️');
-        return;
-      }
+      if (!('speechSynthesis' in window)) { showToast('此瀏覽器不支援語音朗讀，請直接出示大字卡', '🗣️'); return; }
       try {
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(activeJpModalCard.ja);
-        utter.lang = 'ja-JP';
-        utter.rate = 0.92;
+        utter.lang = 'ja-JP'; utter.rate = 0.92;
         window.speechSynthesis.speak(utter);
-      } catch (err) {
-        showToast('語音播放失敗，可直接出示大字卡給店員看', '🗣️');
-      }
+      } catch (err) { showToast('語音播放失敗，可直接出示大字卡給店員看', '🗣️'); }
     }
 
-    window.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeJpModal();
-    });
+    window.addEventListener('keydown', e => { if (e.key === 'Escape') closeJpModal(); });
 
-    // ------------------------------------------------------------------
-    // 11. Notes, Emergency & Checklist Rendering
-    // ------------------------------------------------------------------
     function renderNotesAndEmergency() {
       const notesWrap = document.getElementById('notes-container');
       const emergWrap = document.getElementById('emergency-container');
-      if (notesWrap) {
-        notesWrap.innerHTML = TRAVEL_NOTES.map(n => `
-          <div class="sketch-subcard p-3.5 ${n.color}">
-            <h4 class="font-story text-sm font-black text-sepia flex items-center gap-1.5">
-              <span>${n.icon}</span><span>${escapeHtml(n.title)}</span>
-            </h4>
-            <p class="text-xs text-sepia-soft mt-1 leading-relaxed">${escapeHtml(n.body)}</p>
-          </div>
-        `).join('');
-      }
-      if (emergWrap) {
-        emergWrap.innerHTML = EMERGENCY_CONTACTS.map(e => `
-          <div class="bg-paper-light sketch-subcard p-3 flex items-center justify-between gap-2 text-xs">
-            <div class="min-w-0">
-              <div class="font-black text-sepia">${escapeHtml(e.label)}</div>
-              <div class="text-[11px] text-sepia-soft mt-0.5">${escapeHtml(e.desc)}</div>
-            </div>
-            <a href="tel:${escapeHtml(e.num.replace(/[^0-9+]/g, ''))}" class="btn-storybook flex-shrink-0 bg-terracotta text-paper-light font-black px-3 py-1.5 rounded-full shadow-sm whitespace-nowrap">
-              ${escapeHtml(e.num)}
-            </a>
-          </div>
-        `).join('');
-      }
+      if (notesWrap) notesWrap.innerHTML = TRAVEL_NOTES.map(n => `<div class="sketch-subcard p-3.5 ${n.color}"><h4 class="font-story text-sm font-black text-sepia flex items-center gap-1.5"><span>${n.icon}</span><span>${escapeHtml(n.title)}</span></h4><p class="text-xs text-sepia-soft mt-1 leading-relaxed">${escapeHtml(n.body)}</p></div>`).join('');
+      if (emergWrap) emergWrap.innerHTML = EMERGENCY_CONTACTS.map(e => `<div class="bg-paper-light sketch-subcard p-3 flex items-center justify-between gap-2 text-xs"><div class="min-w-0"><div class="font-black text-sepia">${escapeHtml(e.label)}</div><div class="text-[11px] text-sepia-soft mt-0.5">${escapeHtml(e.desc)}</div></div><a href="tel:${escapeHtml(e.num.replace(/[^0-9+]/g, ''))}" class="btn-storybook flex-shrink-0 bg-terracotta text-paper-light font-black px-3 py-1.5 rounded-full shadow-sm whitespace-nowrap">${escapeHtml(e.num)}</a></div>`).join('');
     }
 
-    function toggleCheckItem(id) {
-      checkState[id] = !checkState[id];
-      saveCheckState();
-      renderChecklist();
-    }
-
-    function resetChecklist() {
-      checkState = {};
-      saveCheckState();
-      renderChecklist();
-      showToast('已清空打勾紀錄，可重新巡檢', '🔄');
-    }
+    function toggleCheckItem(id) { checkState[id] = !checkState[id]; saveCheckState(); renderChecklist(); }
+    function resetChecklist() { checkState = {}; saveCheckState(); renderChecklist(); showToast('已清空打勾紀錄，可重新巡檢', '🔄'); }
 
     function renderChecklist() {
       const wrap = document.getElementById('checklist-container');
       const txt = document.getElementById('checklist-progress-text');
       const bar = document.getElementById('checklist-progress-bar');
       if (!wrap) return;
-
       const total = CHECKLIST_ITEMS.length;
       const done = CHECKLIST_ITEMS.filter(i => checkState[i.id]).length;
       if (txt) txt.textContent = `${done} / ${total}`;
       if (bar) bar.style.width = `${total ? Math.round((done / total) * 100) : 0}%`;
-
       const groups = {};
-      CHECKLIST_ITEMS.forEach(item => {
-        if (!groups[item.cat]) groups[item.cat] = [];
-        groups[item.cat].push(item);
-      });
-
-      wrap.innerHTML = Object.entries(groups).map(([cat, items]) => `
-        <div class="space-y-2">
-          <div class="text-xs font-black text-forest border-b border-dashed border-forest/30 pb-1">${escapeHtml(cat)}</div>
-          ${items.map(it => {
-            const checked = !!checkState[it.id];
-            return `
-              <label class="flex items-start gap-2.5 bg-paper-light sketch-subcard p-2.5 cursor-pointer select-none">
-                <input type="checkbox" class="story-check mt-0.5" ${checked ? 'checked' : ''} onchange="toggleCheckItem('${it.id}')" />
-                <div class="min-w-0 flex-1 text-xs">
-                  <span class="${checked ? 'line-through text-sepia-soft opacity-75' : 'text-sepia font-semibold'}">${escapeHtml(it.label)}</span>
-                  ${it.doneNote ? `<span class="ml-1.5 text-[10px] font-bold bg-forest-soft text-forest px-1.5 py-0.5 rounded">${escapeHtml(it.doneNote)}</span>` : ''}
-                </div>
-              </label>
-            `;
-          }).join('')}
-        </div>
-      `).join('');
+      CHECKLIST_ITEMS.forEach(item => { if (!groups[item.cat]) groups[item.cat] = []; groups[item.cat].push(item); });
+      wrap.innerHTML = Object.entries(groups).map(([cat, items]) => `<div class="space-y-2"><div class="text-xs font-black text-forest border-b border-dashed border-forest/30 pb-1">${escapeHtml(cat)}</div>${items.map(it => {
+        const checked = !!checkState[it.id];
+        return `<label class="flex items-start gap-2.5 bg-paper-light sketch-subcard p-2.5 cursor-pointer select-none"><input type="checkbox" class="story-check mt-0.5" ${checked ? 'checked' : ''} onchange="toggleCheckItem('${it.id}')" /><div class="min-w-0 flex-1 text-xs"><span class="${checked ? 'line-through text-sepia-soft opacity-75' : 'text-sepia font-semibold'}">${escapeHtml(it.label)}</span>${it.doneNote ? `<span class="ml-1.5 text-[10px] font-bold bg-forest-soft text-forest px-1.5 py-0.5 rounded">${escapeHtml(it.doneNote)}</span>` : ''}</div></label>`;
+      }).join('')}</div>`).join('');
     }
 
-    // ------------------------------------------------------------------
-    // 12. Custom Family Cover Photo Storage (IndexedDB) + Cel-Shaded Canvas
-    // ------------------------------------------------------------------
     const HERO_PHOTO_DB_NAME = 'mj_okinawa_cover_db';
     const HERO_PHOTO_STORE = 'cover';
     const HERO_PHOTO_KEY = 'family_hero';
     const HERO_META_KEY = 'mj_okinawa_cover_meta_v1';
-
     let hasCustomHeroPhoto = false;
     let heroPhotoObjectUrl = null;
     let heroPhotoMeta = { fit: 'natural', posY: 28 };
 
     function loadHeroMeta() {
-      try {
-        const raw = localStorage.getItem(HERO_META_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === 'object') {
-            heroPhotoMeta.fit = parsed.fit === 'cover' ? 'cover' : 'natural';
-            heroPhotoMeta.posY = Math.max(0, Math.min(100, Number(parsed.posY) || 28));
-          }
-        }
-      } catch (err) {}
+      try { const raw = localStorage.getItem(HERO_META_KEY); if (raw) { const p = JSON.parse(raw); if (p) { heroPhotoMeta.fit = p.fit === 'cover' ? 'cover' : 'natural'; heroPhotoMeta.posY = Math.max(0, Math.min(100, Number(p.posY) || 28)); } } } catch (err) {}
     }
-
-    function saveHeroMeta() {
-      try {
-        localStorage.setItem(HERO_META_KEY, JSON.stringify(heroPhotoMeta));
-      } catch (err) {}
-    }
+    function saveHeroMeta() { try { localStorage.setItem(HERO_META_KEY, JSON.stringify(heroPhotoMeta)); } catch (err) {} }
 
     function openHeroDb() {
       return new Promise((resolve, reject) => {
         try {
           if (!window.indexedDB) { reject(new Error('IndexedDB unavailable')); return; }
           const req = window.indexedDB.open(HERO_PHOTO_DB_NAME, 1);
-          req.onupgradeneeded = () => {
-            const db = req.result;
-            if (!db.objectStoreNames.contains(HERO_PHOTO_STORE)) {
-              db.createObjectStore(HERO_PHOTO_STORE);
-            }
-          };
+          req.onupgradeneeded = () => { const db = req.result; if (!db.objectStoreNames.contains(HERO_PHOTO_STORE)) db.createObjectStore(HERO_PHOTO_STORE); };
           req.onsuccess = () => resolve(req.result);
           req.onerror = () => reject(req.error || new Error('DB open failed'));
         } catch (err) { reject(err); }
@@ -2434,36 +1583,21 @@
     async function saveHeroBlobToDb(blob) {
       const db = await openHeroDb();
       return new Promise((resolve, reject) => {
-        try {
-          const tx = db.transaction(HERO_PHOTO_STORE, 'readwrite');
-          tx.objectStore(HERO_PHOTO_STORE).put(blob, HERO_PHOTO_KEY);
-          tx.oncomplete = () => { db.close(); resolve(); };
-          tx.onerror = () => { db.close(); reject(tx.error); };
-        } catch (err) { db.close(); reject(err); }
+        try { const tx = db.transaction(HERO_PHOTO_STORE, 'readwrite'); tx.objectStore(HERO_PHOTO_STORE).put(blob, HERO_PHOTO_KEY); tx.oncomplete = () => { db.close(); resolve(); }; tx.onerror = () => { db.close(); reject(tx.error); }; } catch (err) { reject(err); }
       });
     }
 
     async function loadHeroBlobFromDb() {
       const db = await openHeroDb();
       return new Promise((resolve, reject) => {
-        try {
-          const tx = db.transaction(HERO_PHOTO_STORE, 'readonly');
-          const getReq = tx.objectStore(HERO_PHOTO_STORE).get(HERO_PHOTO_KEY);
-          getReq.onsuccess = () => { db.close(); resolve(getReq.result || null); };
-          getReq.onerror = () => { db.close(); reject(getReq.error); };
-        } catch (err) { db.close(); reject(err); }
+        try { const tx = db.transaction(HERO_PHOTO_STORE, 'readonly'); const req = tx.objectStore(HERO_PHOTO_STORE).get(HERO_PHOTO_KEY); req.onsuccess = () => { db.close(); resolve(req.result || null); }; req.onerror = () => { db.close(); reject(req.error); }; } catch (err) { reject(err); }
       });
     }
 
     async function deleteHeroBlobFromDb() {
       const db = await openHeroDb();
       return new Promise((resolve, reject) => {
-        try {
-          const tx = db.transaction(HERO_PHOTO_STORE, 'readwrite');
-          tx.objectStore(HERO_PHOTO_STORE).delete(HERO_PHOTO_KEY);
-          tx.oncomplete = () => { db.close(); resolve(); };
-          tx.onerror = () => { db.close(); reject(tx.error); };
-        } catch (err) { db.close(); reject(err); }
+        try { const tx = db.transaction(HERO_PHOTO_STORE, 'readwrite'); tx.objectStore(HERO_PHOTO_STORE).delete(HERO_PHOTO_KEY); tx.oncomplete = () => { db.close(); resolve(); }; tx.onerror = () => { db.close(); reject(tx.error); }; } catch (err) { reject(err); }
       });
     }
 
@@ -2477,14 +1611,12 @@
             try {
               const maxW = 1600;
               const ratio = img.width > maxW ? (maxW / img.width) : 1;
-              const w = Math.max(1, Math.round(img.width * ratio));
-              const h = Math.max(1, Math.round(img.height * ratio));
               const c = document.createElement('canvas');
-              c.width = w; c.height = h;
-              c.getContext('2d').drawImage(img, 0, 0, w, h);
-              if (c.toBlob) {
-                c.toBlob(blob => { URL.revokeObjectURL(tempUrl); resolve(blob || file); }, 'image/jpeg', 0.88);
-              } else { URL.revokeObjectURL(tempUrl); resolve(file); }
+              c.width = Math.max(1, Math.round(img.width * ratio));
+              c.height = Math.max(1, Math.round(img.height * ratio));
+              c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+              if (c.toBlob) c.toBlob(blob => { URL.revokeObjectURL(tempUrl); resolve(blob || file); }, 'image/jpeg', 0.88);
+              else { URL.revokeObjectURL(tempUrl); resolve(file); }
             } catch (err) { URL.revokeObjectURL(tempUrl); resolve(file); }
           };
           img.onerror = () => { if (tempUrl) URL.revokeObjectURL(tempUrl); resolve(file); };
@@ -2499,26 +1631,19 @@
       const img = document.getElementById('hero-custom-photo');
       const stamp = document.getElementById('hero-okinawa-stamp');
       const badge = document.getElementById('hero-caption-badge');
-      const btnText = document.getElementById('hero-upload-btn-text');
       const controls = document.getElementById('hero-photo-controls');
       const posWrap = document.getElementById('hero-pos-wrap');
       const fitHint = document.getElementById('hero-fit-hint');
       const fitBtn = document.getElementById('hero-fit-btn');
       const slider = document.getElementById('hero-pos-slider');
       if (!wrap || !canvas || !img) return;
-
       if (hasCustomHeroPhoto) {
-        wrap.classList.add('has-custom-photo');
-        canvas.classList.add('hidden');
-        canvas.style.display = 'none';
-        img.classList.remove('hidden');
-        img.style.display = 'block';
+        wrap.classList.add('has-custom-photo'); canvas.classList.add('hidden'); canvas.style.display = 'none';
+        img.classList.remove('hidden'); img.style.display = 'block';
         if (stamp) stamp.classList.remove('hidden');
         if (badge) badge.textContent = 'MJ Family · 2026';
-        if (btnText) btnText.textContent = '更換封面';
         if (controls) controls.classList.remove('hidden');
         if (slider) slider.value = String(heroPhotoMeta.posY);
-
         if (heroPhotoMeta.fit === 'natural') {
           wrap.classList.add('photo-natural');
           img.className = 'w-full h-auto max-h-[520px] object-contain mx-auto block select-none';
@@ -2535,14 +1660,10 @@
           if (fitBtn) fitBtn.textContent = '完整比例';
         }
       } else {
-        wrap.classList.remove('has-custom-photo', 'photo-natural');
-        canvas.classList.remove('hidden');
-        canvas.style.display = 'block';
-        img.classList.add('hidden');
-        img.style.display = 'none';
+        wrap.classList.remove('has-custom-photo', 'photo-natural'); canvas.classList.remove('hidden'); canvas.style.display = 'block';
+        img.classList.add('hidden'); img.style.display = 'none';
         if (stamp) stamp.classList.add('hidden');
         if (badge) badge.textContent = 'Okinawa Winter Trip · 2026';
-        if (btnText) btnText.textContent = '更換封面';
         if (controls) controls.classList.add('hidden');
       }
     }
@@ -2552,12 +1673,7 @@
       if (!img || !blob) return;
       if (heroPhotoObjectUrl) { try { URL.revokeObjectURL(heroPhotoObjectUrl); } catch (err) {} }
       heroPhotoObjectUrl = URL.createObjectURL(blob);
-      img.onerror = () => {
-        hasCustomHeroPhoto = false;
-        updateHeroCoverUI();
-        setTimeout(() => { try { initHeroCanvas(); } catch (e) {} }, 40);
-        showToast('照片讀取失敗，已切回沖繩風景封面', '⚠️');
-      };
+      img.onerror = () => { hasCustomHeroPhoto = false; updateHeroCoverUI(); setTimeout(() => { try { initHeroCanvas(); } catch (e) {} }, 40); };
       img.src = heroPhotoObjectUrl;
       hasCustomHeroPhoto = true;
       updateHeroCoverUI();
@@ -2565,352 +1681,103 @@
 
     async function loadSavedHeroPhoto() {
       loadHeroMeta();
-      try {
-        const blob = await loadHeroBlobFromDb();
-        if (blob) { applyHeroPhotoBlob(blob); return true; }
-      } catch (err) {}
-      hasCustomHeroPhoto = false;
-      updateHeroCoverUI();
-      return false;
+      try { const blob = await loadHeroBlobFromDb(); if (blob) { applyHeroPhotoBlob(blob); return true; } } catch (err) {}
+      hasCustomHeroPhoto = false; updateHeroCoverUI(); return false;
     }
 
-    function triggerHeroPhotoPicker() {
-      const input = document.getElementById('hero-photo-input');
-      if (input) input.click();
-    }
+    function triggerHeroPhotoPicker() { const input = document.getElementById('hero-photo-input'); if (input) input.click(); }
 
     async function handleHeroPhotoUpload(event) {
-      const input = event && event.target;
-      const file = input && input.files && input.files[0];
+      const file = event && event.target && event.target.files && event.target.files[0];
       if (!file) return;
-      if (!file.type || !file.type.startsWith('image/')) {
-        showToast('請選擇圖片檔案（JPG / PNG / WebP）', '⚠️');
-        return;
-      }
+      if (!file.type || !file.type.startsWith('image/')) { showToast('請選擇圖片檔案', '⚠️'); return; }
       try {
         const optimizedBlob = await downscaleImageFile(file);
-        heroPhotoMeta.fit = 'natural';
-        saveHeroMeta();
-        applyHeroPhotoBlob(optimizedBlob);
-        try {
-          await saveHeroBlobToDb(optimizedBlob);
-          showToast('已換上你們五口的專屬封面並存於此裝置！', '🖼️');
-        } catch (dbErr) {
-          showToast('已套用封面（預覽關閉後需再重選）', '🖼️');
-        }
-      } catch (err) {
-        showToast('讀取照片時發生錯誤，請再試一次', '⚠️');
-      } finally {
-        if (input) input.value = '';
-      }
+        heroPhotoMeta.fit = 'natural'; saveHeroMeta(); applyHeroPhotoBlob(optimizedBlob);
+        try { await saveHeroBlobToDb(optimizedBlob); showToast('已換上專屬封面並存於此裝置！', '🖼️'); }
+        catch (dbErr) { showToast('已套用封面', '🖼️'); }
+      } catch (err) { showToast('讀取照片失敗', '⚠️'); }
+      finally { if (event.target) event.target.value = ''; }
     }
 
     function updateHeroPhotoPosition(val) {
-      heroPhotoMeta.posY = Math.max(0, Math.min(100, Number(val) || 28));
-      saveHeroMeta();
+      heroPhotoMeta.posY = Math.max(0, Math.min(100, Number(val) || 28)); saveHeroMeta();
       const img = document.getElementById('hero-custom-photo');
-      if (img && heroPhotoMeta.fit === 'cover') {
-        img.style.objectPosition = `50% ${heroPhotoMeta.posY}%`;
-      }
+      if (img && heroPhotoMeta.fit === 'cover') img.style.objectPosition = `50% ${heroPhotoMeta.posY}%`;
     }
 
     function toggleHeroPhotoFit() {
-      heroPhotoMeta.fit = heroPhotoMeta.fit === 'natural' ? 'cover' : 'natural';
-      saveHeroMeta();
-      updateHeroCoverUI();
-      showToast(heroPhotoMeta.fit === 'natural' ? '已切至完整比例（五口不裁切）' : '已切至寬版封面（可拖曳上下位置）', '📐');
+      heroPhotoMeta.fit = heroPhotoMeta.fit === 'natural' ? 'cover' : 'natural'; saveHeroMeta(); updateHeroCoverUI();
     }
 
     async function resetHeroPhoto() {
       hasCustomHeroPhoto = false;
-      if (heroPhotoObjectUrl) {
-        try { URL.revokeObjectURL(heroPhotoObjectUrl); } catch (err) {}
-        heroPhotoObjectUrl = null;
-      }
-      const img = document.getElementById('hero-custom-photo');
-      if (img) img.removeAttribute('src');
+      if (heroPhotoObjectUrl) { try { URL.revokeObjectURL(heroPhotoObjectUrl); } catch (err) {} heroPhotoObjectUrl = null; }
+      const img = document.getElementById('hero-custom-photo'); if (img) img.removeAttribute('src');
       try { await deleteHeroBlobFromDb(); } catch (err) {}
-      updateHeroCoverUI();
-      heroStaticBuffer = null;
-      setTimeout(() => { try { initHeroCanvas(); } catch (e) {} }, 40);
+      updateHeroCoverUI(); heroStaticBuffer = null; setTimeout(() => { try { initHeroCanvas(); } catch (e) {} }, 40);
       showToast('已復原為沖繩手繪海景封面', '🌊');
     }
 
-    let heroStaticBuffer = null;
-    let heroRafId = null;
-    let heroLogicalW = 720;
-    let heroLogicalH = 387;
-    let heroMotes = [];
-    let heroResizeTimer = null;
+    let heroStaticBuffer = null, heroRafId = null, heroLogicalW = 720, heroLogicalH = 387, heroMotes = [], heroResizeTimer = null;
 
     function createRng(seed) {
       let t = seed >>> 0;
-      return function () {
-        t += 0x6D2B79F5;
-        let r = Math.imul(t ^ (t >>> 15), 1 | t);
-        r ^= r + Math.imul(r ^ (r >>> 7), 61 | r);
-        return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
-      };
+      return function () { t += 0x6D2B79F5; let r = Math.imul(t ^ (t >>> 15), 1 | t); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; };
     }
 
     function fillRoundedRectCompat(ctx, x, y, w, h, r) {
       const rr = Math.min(r, w / 2, h / 2);
-      ctx.beginPath();
-      ctx.moveTo(x + rr, y);
-      ctx.lineTo(x + w - rr, y);
-      ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
-      ctx.lineTo(x + w, y + h - rr);
-      ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
-      ctx.lineTo(x + rr, y + h);
-      ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
-      ctx.lineTo(x, y + rr);
-      ctx.quadraticCurveTo(x, y, x + rr, y);
-      ctx.closePath();
-      ctx.fill();
+      ctx.beginPath(); ctx.moveTo(x + rr, y); ctx.lineTo(x + w - rr, y); ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
+      ctx.lineTo(x + w, y + h - rr); ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+      ctx.lineTo(x + rr, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
+      ctx.lineTo(x, y + rr); ctx.quadraticCurveTo(x, y, x + rr, y); ctx.closePath(); ctx.fill();
     }
 
     function paintGhibliOkinawaScene(ctx, W, H) {
       const rand = createRng(20261227);
-      const sx = x => (x / 720) * W;
-      const sy = y => (y / 387) * H;
-      const sc = v => (v / 720) * W;
+      const sx = x => (x / 720) * W, sy = y => (y / 387) * H, sc = v => (v / 720) * W;
       const ink = '#3D2B1F';
-
       const skyGrad = ctx.createLinearGradient(0, 0, 0, sy(220));
-      skyGrad.addColorStop(0.0, '#2B7DC2');
-      skyGrad.addColorStop(0.45, '#5FB0E0');
-      skyGrad.addColorStop(0.84, '#BFE6F2');
-      skyGrad.addColorStop(1.0, '#FBF1D1');
-      ctx.fillStyle = skyGrad;
-      ctx.fillRect(0, 0, W, sy(224));
+      skyGrad.addColorStop(0.0, '#2B7DC2'); skyGrad.addColorStop(0.45, '#5FB0E0'); skyGrad.addColorStop(0.84, '#BFE6F2'); skyGrad.addColorStop(1.0, '#FBF1D1');
+      ctx.fillStyle = skyGrad; ctx.fillRect(0, 0, W, sy(224));
 
       const sunGlow = ctx.createRadialGradient(sx(565), sy(76), sc(10), sx(565), sy(76), sc(175));
-      sunGlow.addColorStop(0, 'rgba(255,250,224,0.9)');
-      sunGlow.addColorStop(0.35, 'rgba(255,234,174,0.34)');
-      sunGlow.addColorStop(1, 'rgba(255,234,174,0)');
-      ctx.fillStyle = sunGlow;
-      ctx.fillRect(0, 0, W, sy(224));
+      sunGlow.addColorStop(0, 'rgba(255,250,224,0.9)'); sunGlow.addColorStop(0.35, 'rgba(255,234,174,0.34)'); sunGlow.addColorStop(1, 'rgba(255,234,174,0)');
+      ctx.fillStyle = sunGlow; ctx.fillRect(0, 0, W, sy(224));
 
       function drawCelCloud(puffs) {
-        ctx.fillStyle = '#B8CDE0';
-        puffs.forEach(([cx, cy, r]) => { ctx.beginPath(); ctx.arc(sx(cx), sy(cy + r * 0.16), sc(r), 0, Math.PI * 2); ctx.fill(); });
-        ctx.fillStyle = '#F3F0E4';
-        puffs.forEach(([cx, cy, r]) => { ctx.beginPath(); ctx.arc(sx(cx + r * 0.04), sy(cy - r * 0.05), sc(r * 0.94), 0, Math.PI * 2); ctx.fill(); });
-        ctx.fillStyle = '#FFFDF7';
-        puffs.forEach(([cx, cy, r]) => { ctx.beginPath(); ctx.arc(sx(cx + r * 0.14), sy(cy - r * 0.2), sc(r * 0.72), 0, Math.PI * 2); ctx.fill(); });
+        ctx.fillStyle = '#B8CDE0'; puffs.forEach(([cx, cy, r]) => { ctx.beginPath(); ctx.arc(sx(cx), sy(cy + r * 0.16), sc(r), 0, Math.PI * 2); ctx.fill(); });
+        ctx.fillStyle = '#F3F0E4'; puffs.forEach(([cx, cy, r]) => { ctx.beginPath(); ctx.arc(sx(cx + r * 0.04), sy(cy - r * 0.05), sc(r * 0.94), 0, Math.PI * 2); ctx.fill(); });
+        ctx.fillStyle = '#FFFDF7'; puffs.forEach(([cx, cy, r]) => { ctx.beginPath(); ctx.arc(sx(cx + r * 0.14), sy(cy - r * 0.2), sc(r * 0.72), 0, Math.PI * 2); ctx.fill(); });
       }
       drawCelCloud([[265, 166, 28], [308, 148, 38], [358, 118, 48], [412, 108, 44], [456, 134, 38], [496, 158, 28], [338, 172, 30], [428, 166, 34]]);
       drawCelCloud([[585, 166, 24], [620, 152, 32], [656, 168, 25]]);
 
-      ctx.fillStyle = '#7AAEB0';
-      ctx.beginPath();
-      ctx.moveTo(sx(240), sy(210));
-      ctx.quadraticCurveTo(sx(340), sy(168), sx(455), sy(182));
-      ctx.quadraticCurveTo(sx(530), sy(162), sx(615), sy(186));
-      ctx.lineTo(sx(725), sy(196)); ctx.lineTo(sx(725), sy(214)); ctx.lineTo(sx(240), sy(214));
-      ctx.closePath(); ctx.fill();
-
-      ctx.fillStyle = '#4C7A5C';
-      ctx.beginPath();
-      ctx.moveTo(sx(485), sy(208));
-      ctx.quadraticCurveTo(sx(568), sy(172), sx(655), sy(180));
-      ctx.quadraticCurveTo(sx(695), sy(176), sx(725), sy(188));
-      ctx.lineTo(sx(725), sy(214)); ctx.lineTo(sx(485), sy(214));
-      ctx.closePath(); ctx.fill();
-      ctx.strokeStyle = 'rgba(58,39,27,0.35)';
-      ctx.lineWidth = Math.max(0.8, sc(1.1));
-      ctx.stroke();
-
-      ctx.fillStyle = '#FFFBF0';
-      ctx.strokeStyle = ink;
-      ctx.lineWidth = Math.max(0.8, sc(1.1));
-      ctx.beginPath();
-      ctx.moveTo(sx(613), sy(178)); ctx.lineTo(sx(615.5), sy(160));
-      ctx.lineTo(sx(619.5), sy(160)); ctx.lineTo(sx(622), sy(178));
-      ctx.closePath(); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#C0563B';
-      ctx.fillRect(sx(614.6), sy(157.5), sc(5.8), sy(3.2));
-
       const seaGrad = ctx.createLinearGradient(0, sy(204), 0, sy(270));
-      seaGrad.addColorStop(0.0, '#1D6B94');
-      seaGrad.addColorStop(0.32, '#2B93B0');
-      seaGrad.addColorStop(0.68, '#5EC2C4');
-      seaGrad.addColorStop(1.0, '#AEE6DA');
-      ctx.fillStyle = seaGrad;
-      ctx.fillRect(0, sy(204), W, sy(70));
+      seaGrad.addColorStop(0.0, '#1D6B94'); seaGrad.addColorStop(0.32, '#2B93B0'); seaGrad.addColorStop(0.68, '#5EC2C4'); seaGrad.addColorStop(1.0, '#AEE6DA');
+      ctx.fillStyle = seaGrad; ctx.fillRect(0, sy(204), W, sy(70));
 
-      ctx.strokeStyle = '#3A271B';
-      ctx.lineWidth = Math.max(2.6, sc(4.4));
+      ctx.strokeStyle = '#3A271B'; ctx.lineWidth = Math.max(2.6, sc(4.4));
       ctx.beginPath(); ctx.moveTo(sx(274), sy(209)); ctx.quadraticCurveTo(sx(398), sy(182), sx(520), sy(209)); ctx.stroke();
-      ctx.strokeStyle = '#FFFBF2';
-      ctx.lineWidth = Math.max(1.8, sc(3.0));
+      ctx.strokeStyle = '#FFFBF2'; ctx.lineWidth = Math.max(1.8, sc(3.0));
       ctx.beginPath(); ctx.moveTo(sx(274), sy(209)); ctx.quadraticCurveTo(sx(398), sy(182), sx(520), sy(209)); ctx.stroke();
-      ctx.strokeStyle = '#FFFBF2';
-      ctx.lineWidth = Math.max(0.8, sc(1.3));
-      for (let bx = 304; bx <= 490; bx += 36) {
-        const t = (bx - 274) / 246;
-        const by = (1 - t) * (1 - t) * 209 + 2 * (1 - t) * t * 182 + t * t * 209;
-        ctx.beginPath(); ctx.moveTo(sx(bx), sy(by + 1)); ctx.lineTo(sx(bx), sy(214)); ctx.stroke();
-      }
 
-      ctx.fillStyle = 'rgba(255,253,245,0.28)';
-      for (let i = 0; i < 42; i++) {
-        ctx.fillRect(sx(275 + rand() * 440), sy(212 + rand() * 48), sc(8 + rand() * 20), Math.max(1, sy(1.4)));
-      }
-      ctx.strokeStyle = '#FFFDF5';
-      ctx.lineWidth = Math.max(1.6, sc(2.6));
-      ctx.beginPath();
-      ctx.moveTo(sx(312), sy(256));
-      ctx.quadraticCurveTo(sx(435), sy(247), sx(565), sy(254));
-      ctx.quadraticCurveTo(sx(645), sy(258), sx(725), sy(246));
-      ctx.stroke();
-
-      ctx.fillStyle = '#56784B';
-      ctx.beginPath();
-      ctx.moveTo(0, sy(196));
-      ctx.quadraticCurveTo(sx(145), sy(168), sx(285), sy(204));
-      ctx.quadraticCurveTo(sx(375), sy(226), sx(445), sy(270));
-      ctx.lineTo(0, sy(305)); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#7E9E5E';
-      ctx.beginPath();
-      ctx.moveTo(0, sy(198));
-      ctx.quadraticCurveTo(sx(138), sy(172), sx(268), sy(204));
-      ctx.quadraticCurveTo(sx(165), sy(212), 0, sy(236));
-      ctx.closePath(); ctx.fill();
-
-      ctx.strokeStyle = ink;
-      ctx.lineWidth = Math.max(1.0, sc(1.45));
-      ctx.fillStyle = '#DFD1B4';
-      ctx.fillRect(sx(156), sy(236), sc(142), sy(22));
-      ctx.strokeRect(sx(156), sy(236), sc(142), sy(22));
-      for (let st = 0; st < 20; st++) {
-        const rx = 160 + (st % 7) * 19 + (Math.floor(st / 7) % 2) * 7;
-        const ry = 239 + Math.floor(st / 7) * 6.5;
-        ctx.fillStyle = st % 2 === 0 ? '#EFE5CE' : '#C8B899';
-        fillRoundedRectCompat(ctx, sx(rx), sy(ry), sc(14), sy(4.8), 2);
-      }
-      ctx.fillStyle = '#E8CF9F';
-      ctx.fillRect(sx(176), sy(206), sc(102), sy(31));
-      ctx.strokeRect(sx(176), sy(206), sc(102), sy(31));
-      ctx.fillStyle = '#533A28';
-      ctx.fillRect(sx(186), sy(211), sc(82), sy(25));
-      ctx.fillStyle = '#FCE298';
-      ctx.fillRect(sx(196), sy(214), sc(30), sy(20));
-      ctx.fillRect(sx(235), sy(216), sc(24), sy(18));
-      ctx.strokeStyle = '#533A28';
-      ctx.lineWidth = Math.max(0.9, sc(1.2));
-      ctx.strokeRect(sx(196), sy(214), sc(30), sy(20));
-      ctx.beginPath(); ctx.moveTo(sx(211), sy(214)); ctx.lineTo(sx(211), sy(234)); ctx.stroke();
-
-      ctx.fillStyle = '#C95A3F';
-      ctx.strokeStyle = ink;
-      ctx.lineWidth = Math.max(1.1, sc(1.6));
-      ctx.beginPath();
-      ctx.moveTo(sx(158), sy(210));
-      ctx.quadraticCurveTo(sx(227), sy(173), sx(296), sy(210));
-      ctx.lineTo(sx(291), sy(215));
-      ctx.quadraticCurveTo(sx(227), sy(195), sx(163), sy(215));
-      ctx.closePath(); ctx.fill(); ctx.stroke();
-      ctx.strokeStyle = '#FFF5E0';
-      ctx.lineWidth = Math.max(1, sc(1.6));
-      ctx.setLineDash([sc(5), sc(4)]);
-      ctx.beginPath(); ctx.moveTo(sx(176), sy(204)); ctx.quadraticCurveTo(sx(227), sy(183), sx(278), sy(204)); ctx.stroke();
-      ctx.setLineDash([]);
-
-      ctx.fillStyle = '#739557';
-      ctx.beginPath();
-      ctx.moveTo(0, sy(266));
-      ctx.quadraticCurveTo(sx(175), sy(248), sx(350), sy(272));
-      ctx.quadraticCurveTo(sx(520), sy(292), sx(725), sy(254));
-      ctx.lineTo(sx(725), sy(387)); ctx.lineTo(0, sy(387)); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#4B6E43';
-      ctx.beginPath();
-      ctx.moveTo(0, sy(318));
-      ctx.quadraticCurveTo(sx(240), sy(305), sx(480), sy(328));
-      ctx.quadraticCurveTo(sx(620), sy(335), sx(725), sy(305));
+      ctx.fillStyle = '#739557'; ctx.beginPath();
+      ctx.moveTo(0, sy(266)); ctx.quadraticCurveTo(sx(175), sy(248), sx(350), sy(272)); ctx.quadraticCurveTo(sx(520), sy(292), sx(725), sy(254));
       ctx.lineTo(sx(725), sy(387)); ctx.lineTo(0, sy(387)); ctx.closePath(); ctx.fill();
 
-      ctx.fillStyle = '#F2DCAB';
-      ctx.strokeStyle = ink;
-      ctx.lineWidth = Math.max(0.9, sc(1.3));
-      ctx.beginPath();
-      ctx.moveTo(0, sy(296));
-      ctx.quadraticCurveTo(sx(200), sy(270), sx(395), sy(298));
-      ctx.quadraticCurveTo(sx(565), sy(322), sx(725), sy(280));
-      ctx.lineTo(sx(725), sy(314));
-      ctx.quadraticCurveTo(sx(565), sy(354), sx(395), sy(326));
-      ctx.quadraticCurveTo(sx(200), sy(298), 0, sy(326));
-      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#C95A3F'; ctx.strokeStyle = ink; ctx.lineWidth = Math.max(1.1, sc(1.6));
+      ctx.beginPath(); ctx.moveTo(sx(158), sy(210)); ctx.quadraticCurveTo(sx(227), sy(173), sx(296), sy(210)); ctx.lineTo(sx(291), sy(215)); ctx.quadraticCurveTo(sx(227), sy(195), sx(163), sy(215)); ctx.closePath(); ctx.fill(); ctx.stroke();
 
       const carX = sx(380), carY = sy(276);
-      ctx.fillStyle = 'rgba(42,32,22,0.28)';
-      ctx.beginPath(); ctx.ellipse(carX + sc(32), carY + sy(31), sc(31), sy(4), 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#FDF6E2';
-      ctx.strokeStyle = ink;
-      ctx.lineWidth = Math.max(1.1, sc(1.6));
-      ctx.beginPath();
-      ctx.moveTo(carX + sc(3), carY + sy(16));
-      ctx.quadraticCurveTo(carX + sc(4), carY + sy(6), carX + sc(15), carY + sy(6));
-      ctx.lineTo(carX + sc(42), carY + sy(6));
-      ctx.quadraticCurveTo(carX + sc(50), carY + sy(6), carX + sc(54), carY + sy(16));
-      ctx.lineTo(carX + sc(60), carY + sy(18));
-      ctx.quadraticCurveTo(carX + sc(62), carY + sy(23), carX + sc(60), carY + sy(27));
-      ctx.lineTo(carX + sc(2), carY + sy(27));
-      ctx.quadraticCurveTo(carX + sc(1), carY + sy(21), carX + sc(3), carY + sy(16));
-      ctx.closePath(); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#5F714C';
-      ctx.fillRect(carX + sc(2.2), carY + sy(19.5), sc(58.5), sy(7.2));
-      ctx.strokeRect(carX + sc(2.2), carY + sy(19.5), sc(58.5), sy(7.2));
-      ctx.fillStyle = '#C0E2EA';
-      [10, 26].forEach(wx => {
-        ctx.fillRect(carX + sc(wx), carY + sy(9.2), sc(13), sy(7.5));
-        ctx.strokeRect(carX + sc(wx), carY + sy(9.2), sc(13), sy(7.5));
-      });
-      ctx.fillRect(carX + sc(42), carY + sy(9.2), sc(9), sy(7.5));
-      ctx.strokeRect(carX + sc(42), carY + sy(9.2), sc(9), sy(7.5));
-      ctx.fillStyle = '#D99B45';
-      ctx.fillRect(carX + sc(18), carY + sy(2.2), sc(17), sy(3.6));
-      ctx.strokeRect(carX + sc(18), carY + sy(2.2), sc(17), sy(3.6));
-      [15, 48].forEach(wx => {
-        ctx.fillStyle = ink;
-        ctx.beginPath(); ctx.arc(carX + sc(wx), carY + sy(27.8), sc(5.1), 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#F5ECD2';
-        ctx.beginPath(); ctx.arc(carX + sc(wx), carY + sy(27.8), sc(2.2), 0, Math.PI * 2); ctx.fill();
-      });
+      ctx.fillStyle = '#FDF6E2'; ctx.strokeStyle = ink; ctx.lineWidth = Math.max(1.1, sc(1.6));
+      fillRoundedRectCompat(ctx, carX + sc(2), carY + sy(8), sc(58), sy(18), sc(5));
+      ctx.strokeRect(carX + sc(2), carY + sy(8), sc(58), sy(18));
+      [15, 48].forEach(wx => { ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(carX + sc(wx), carY + sy(27.8), sc(5.1), 0, Math.PI * 2); ctx.fill(); });
 
-      ctx.fillStyle = '#5B3E2A';
-      ctx.strokeStyle = ink;
-      ctx.lineWidth = Math.max(1.1, sc(1.7));
-      ctx.beginPath();
-      ctx.moveTo(sx(48), sy(285));
-      ctx.quadraticCurveTo(sx(56), sy(222), sx(46), sy(142));
-      ctx.lineTo(sx(78), sy(142));
-      ctx.quadraticCurveTo(sx(80), sy(220), sx(98), sy(288));
-      ctx.closePath(); ctx.fill(); ctx.stroke();
-
-      function drawCelCanopy(centers, shadeCol, midCol, hiCol) {
-        ctx.fillStyle = shadeCol;
-        centers.forEach(([x, y, r]) => { ctx.beginPath(); ctx.arc(sx(x), sy(y + r * 0.12), sc(r), 0, Math.PI * 2); ctx.fill(); });
-        ctx.fillStyle = midCol;
-        centers.forEach(([x, y, r]) => { ctx.beginPath(); ctx.arc(sx(x + r * 0.08), sy(y - r * 0.05), sc(r * 0.88), 0, Math.PI * 2); ctx.fill(); });
-        ctx.fillStyle = hiCol;
-        centers.forEach(([x, y, r]) => { ctx.beginPath(); ctx.arc(sx(x + r * 0.2), sy(y - r * 0.2), sc(r * 0.56), 0, Math.PI * 2); ctx.fill(); });
-      }
-      drawCelCanopy([[25, 118, 56], [86, 82, 62], [148, 96, 48], [45, 42, 52], [116, 36, 46], [182, 64, 42], [-6, 80, 48]], '#264731', '#487043', '#96B562');
-      drawCelCanopy([[684, 248, 52], [722, 196, 54], [652, 294, 44], [712, 294, 48]], '#264731', '#487043', '#A1BA67');
-
-      [[644, 286], [668, 258], [692, 276], [282, 232]].forEach(([hx, hy]) => {
-        ctx.fillStyle = '#D95A4B';
-        ctx.strokeStyle = ink;
-        ctx.lineWidth = Math.max(0.8, sc(1.1));
-        ctx.beginPath(); ctx.arc(sx(hx), sy(hy), sc(5.2), 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#FDE79E';
-        ctx.beginPath(); ctx.arc(sx(hx), sy(hy), sc(1.8), 0, Math.PI * 2); ctx.fill();
-      });
-
-      for (let fl = 0; fl < 26; fl++) {
-        const fx = sx(rand() * 700);
-        const fy = sy(326 + rand() * 48);
+      for (let fl = 0; fl < 22; fl++) {
+        const fx = sx(rand() * 700), fy = sy(326 + rand() * 48);
         ctx.fillStyle = fl % 3 === 0 ? '#FFFDF2' : (fl % 3 === 1 ? '#F7D467' : '#E06E5B');
         ctx.beginPath(); ctx.arc(fx, fy, sc(2 + rand() * 1.8), 0, Math.PI * 2); ctx.fill();
       }
@@ -2921,28 +1788,16 @@
       if (!canvas) return;
       const rect = canvas.getBoundingClientRect();
       if (rect.width < 10 || rect.height < 10) return;
-
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      heroLogicalW = rect.width;
-      heroLogicalH = rect.height;
-      canvas.width = Math.round(rect.width * dpr);
-      canvas.height = Math.round(rect.height * dpr);
-
+      heroLogicalW = rect.width; heroLogicalH = rect.height;
+      canvas.width = Math.round(rect.width * dpr); canvas.height = Math.round(rect.height * dpr);
       heroStaticBuffer = document.createElement('canvas');
-      heroStaticBuffer.width = canvas.width;
-      heroStaticBuffer.height = canvas.height;
+      heroStaticBuffer.width = canvas.width; heroStaticBuffer.height = canvas.height;
       const bctx = heroStaticBuffer.getContext('2d');
       bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       paintGhibliOkinawaScene(bctx, heroLogicalW, heroLogicalH);
-
       const rand = createRng(9911);
-      heroMotes = Array.from({ length: 14 }, () => ({
-        x: rand() * heroLogicalW,
-        y: rand() * heroLogicalH * 0.85,
-        r: 0.9 + rand() * 1.8,
-        speedX: 0.08 + rand() * 0.14,
-        phase: rand() * Math.PI * 2
-      }));
+      heroMotes = Array.from({ length: 12 }, () => ({ x: rand() * heroLogicalW, y: rand() * heroLogicalH * 0.85, r: 0.9 + rand() * 1.8, speedX: 0.08 + rand() * 0.14, phase: rand() * Math.PI * 2 }));
       renderHeroFrame(0);
     }
 
@@ -2951,30 +1806,13 @@
       if (!canvas || !heroStaticBuffer) return;
       const ctx = canvas.getContext('2d');
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const W = heroLogicalW, H = heroLogicalH;
-
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.drawImage(heroStaticBuffer, 0, 0);
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(heroStaticBuffer, 0, 0);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
       const t = timeMs * 0.0014;
-      for (let i = 0; i < 16; i++) {
-        const sparkX = ((505 + Math.sin(i * 2.1) * 80) / 720) * W;
-        const sparkY = ((216 + (i % 6) * 6.5) / 387) * H;
-        const alpha = 0.25 + 0.55 * Math.pow(Math.sin(t + i * 1.3), 2);
-        ctx.fillStyle = `rgba(255,248,220,${alpha.toFixed(2)})`;
-        ctx.beginPath();
-        ctx.ellipse(sparkX, sparkY, (4 + (i % 4) * 3) * (W / 720), Math.max(0.8, 1.3 * (H / 387)), 0, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
       heroMotes.forEach(m => {
-        const mx = (m.x + timeMs * 0.008 * m.speedX * 6) % (W + 16) - 8;
+        const mx = (m.x + timeMs * 0.008 * m.speedX * 6) % (heroLogicalW + 16) - 8;
         const my = m.y + Math.sin(t * 0.8 + m.phase) * 5;
-        ctx.fillStyle = 'rgba(255,253,240,0.68)';
-        ctx.beginPath();
-        ctx.arc(mx, my, m.r * (W / 720), 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillStyle = 'rgba(255,253,240,0.68)'; ctx.beginPath(); ctx.arc(mx, my, m.r * (heroLogicalW / 720), 0, Math.PI * 2); ctx.fill();
       });
     }
 
@@ -2983,57 +1821,93 @@
       const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reduced) { renderHeroFrame(0); return; }
       function tick(now) {
-        try {
-          if (activeTab === 'daily' && !hasCustomHeroPhoto) renderHeroFrame(now);
-        } catch (err) { return; }
+        try { if (activeTab === 'daily' && !hasCustomHeroPhoto) renderHeroFrame(now); } catch (err) { return; }
         heroRafId = requestAnimationFrame(tick);
       }
       heroRafId = requestAnimationFrame(tick);
     }
 
-    function initHeroCanvas() {
-      try { setupHeroBuffer(); startHeroLoop(); } catch (err) {}
+    function initHeroCanvas() { try { setupHeroBuffer(); startHeroLoop(); } catch (err) {} }
+
+    const SW_CACHE_VERSION = 'mj-okinawa-v3-20261224';
+    let swWaitingWorker = null;
+
+    function updateOfflineBanner() {
+      const banner = document.getElementById('offline-status-banner');
+      const textEl = document.getElementById('offline-status-text');
+      const badgeEl = document.getElementById('online-pill-badge');
+      const isOnline = navigator.onLine !== false;
+      if (badgeEl) {
+        badgeEl.textContent = isOnline ? '🇯🇵 日本時間' : '📴 離線模式';
+        badgeEl.className = isOnline
+          ? 'inline-flex items-center gap-1 bg-sea-soft text-sea text-[11px] font-semibold px-2.5 py-1 rounded-full border border-sea/25'
+          : 'inline-flex items-center gap-1 bg-ochre-soft text-[#7A4B16] text-[11px] font-bold px-2.5 py-1 rounded-full border border-ochre/45';
+      }
+      if (!banner || !textEl) return;
+      if (!isOnline) {
+        banner.classList.remove('hidden');
+        banner.className = 'mb-3 sketch-subcard bg-ochre-soft border-ochre/50 px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs font-bold text-[#7A4B16]';
+        textEl.textContent = '📴 目前無網路：已切換為離線快取手札（行程、地圖連結與大字卡皆可查閱；即時天氣顯示上次快取或冬季參考值）。';
+      } else { banner.classList.add('hidden'); }
     }
 
-    // ------------------------------------------------------------------
-    // 13. Initialization
-    // ------------------------------------------------------------------
+    function applySwUpdate() {
+      if (swWaitingWorker) swWaitingWorker.postMessage({ type: 'SKIP_WAITING' });
+      else window.location.reload();
+    }
+
+    async function registerOfflineServiceWorker() {
+      updateOfflineBanner();
+      window.addEventListener('online', () => { updateOfflineBanner(); showToast('已恢復連線，正在同步最新天氣...', '🌐'); fetchLiveWeather(false); });
+      window.addEventListener('offline', () => { updateOfflineBanner(); showToast('已切至離線模式，仍可查閱快取手札', '📴'); });
+      if (!('serviceWorker' in navigator)) return;
+      if (window.location.protocol !== 'https:' && window.location.protocol !== 'http:') return;
+      const swCode = `
+const CACHE_NAME = '${SW_CACHE_VERSION}';
+const CORE_ASSETS = ['./', './index.html', './icon.jpg'];
+self.addEventListener('install', e => e.waitUntil(caches.open(CACHE_NAME).then(c => Promise.allSettled(CORE_ASSETS.map(u => c.add(new Request(u, { cache: 'reload' }))))).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))).then(() => self.clients.claim())));
+self.addEventListener('message', e => { if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting(); });
+self.addEventListener('fetch', e => {
+  const req = e.request; if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {
+    e.respondWith(fetch(req).then(res => { if (res && res.ok) { const copy = res.clone(); caches.open(CACHE_NAME).then(c => c.put(req, copy)); } return res; }).catch(async () => (await caches.match(req)) || (await caches.match('./index.html')) || (await caches.match('./')));
+    return;
+  }
+  if (url.origin === self.location.origin) {
+    e.respondWith(caches.match(req).then(cached => cached || fetch(req).then(res => { if (res && res.ok) { const copy = res.clone(); caches.open(CACHE_NAME).then(c => c.put(req, copy)); } return res; })));
+  }
+});`;
+      try {
+        const swUrl = URL.createObjectURL(new Blob([swCode], { type: 'application/javascript' }));
+        const reg = await navigator.serviceWorker.register(swUrl, { scope: './' });
+        if (reg.waiting) { swWaitingWorker = reg.waiting; document.getElementById('sw-update-bar')?.classList.remove('hidden'); }
+        reg.addEventListener('updatefound', () => {
+          const nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener('statechange', () => {
+            if (nw.state === 'installed' && navigator.serviceWorker.controller) { swWaitingWorker = nw; document.getElementById('sw-update-bar')?.classList.remove('hidden'); }
+          });
+        });
+      } catch (err) {}
+    }
+
     function initApp() {
       try {
-        loadCheckState();
-        loadWeatherCache();
-        updateCountdownAndDefaultDay();
-        renderFamilyBadges();
-        renderDayPills();
-        renderActiveDay();
-        renderOverview();
-        renderJpSection();
-        renderNotesAndEmergency();
-        renderChecklist();
-        loadSavedHeroPhoto().then(hasPhoto => {
-          if (!hasPhoto) initHeroCanvas();
-        });
+        loadCheckState(); loadWeatherCache(); updateCountdownAndDefaultDay();
+        renderFamilyBadges(); renderDayPills(); renderActiveDay(); renderOverview();
+        renderJpSection(); renderNotesAndEmergency(); renderChecklist();
+        loadSavedHeroPhoto().then(hasPhoto => { if (!hasPhoto) initHeroCanvas(); });
+        registerOfflineServiceWorker();
         fetchLiveWeather(false);
-      } catch (err) {
-        console.error('Initialization error:', err);
-        showToast('手札載入發生小狀況，請重新整理', '⚠️');
-      }
+      } catch (err) { showToast('手札載入發生小狀況，請重新整理', '⚠️'); }
     }
 
-    if (document.readyState === 'loading') {
-      window.addEventListener('DOMContentLoaded', initApp);
-    } else {
-      initApp();
-    }
-    window.addEventListener('load', () => {
-      if (!heroStaticBuffer) initHeroCanvas();
-    });
-    window.addEventListener('resize', () => {
-      if (heroResizeTimer) clearTimeout(heroResizeTimer);
-      heroResizeTimer = setTimeout(() => {
-        try { setupHeroBuffer(); } catch (err) {}
-      }, 150);
-    });
+    if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', initApp);
+    else initApp();
+    window.addEventListener('load', () => { if (!heroStaticBuffer) initHeroCanvas(); });
+    window.addEventListener('resize', () => { if (heroResizeTimer) clearTimeout(heroResizeTimer); heroResizeTimer = setTimeout(() => { try { setupHeroBuffer(); } catch (err) {} }, 150); });
   </script>
 </body>
 </html>
