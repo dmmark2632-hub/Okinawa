@@ -1,0 +1,3808 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>MJ一家的第一沖｜沖繩9天8夜水彩旅日記</title>
+  <!-- iPhone Home Screen App Icon & Web App Settings -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="MJ一家第一沖" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icon.jpg" />
+  <link rel="icon" type="image/jpeg" href="icon.jpg" />
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Japanese Diary Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Klee+One:wght@400;600&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F6EEDB',
+            'paper-light': '#FDF8EC',
+            'paper-warm': '#ECE0C3',
+            pine: '#2D3E2B',
+            forest: '#4D6145',
+            moss: '#6D855E',
+            meadow: '#C9D18B',
+            'forest-soft': '#E7EDE0',
+            sea: '#277494',
+            'sea-light': '#68B7CC',
+            'sea-soft': '#DFF1F5',
+            terracotta: '#C0563B',
+            'terracotta-soft': '#FBE8E0',
+            ochre: '#D18F3B',
+            'ochre-soft': '#FDF0CF',
+            sepia: '#3A271B',
+            'sepia-soft': '#6E523D',
+            'sepia-line': '#8C6C52',
+          },
+          fontFamily: {
+            diary: ['"Klee One"', '"Noto Serif TC"', 'serif'],
+            story: ['"Noto Serif TC"', '"Klee One"', 'serif'],
+            hand: ['"Caveat"', '"Klee One"', 'cursive'],
+          },
+          boxShadow: {
+            journal: '0 10px 26px -10px rgba(58, 44, 33, 0.24), 0 2px 6px rgba(58, 44, 33, 0.08)',
+            stamp: '0 4px 12px -2px rgba(46, 93, 67, 0.28)',
+            alarm: '0 6px 16px -4px rgba(184, 78, 57, 0.3)',
+            leg: '0 3px 10px -2px rgba(58, 44, 33, 0.14)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --sepia-ink: #3A2C21;
+      --paper-cream: #F3EAD2;
+      --paper-card: #FBF6E8;
+    }
+
+    body {
+      font-family: 'Klee One', 'Noto Serif TC', serif;
+      color: var(--sepia-ink);
+      background-color: var(--paper-cream);
+      background-image:
+        radial-gradient(ellipse at 10% 5%, rgba(108, 175, 192, 0.20) 0%, transparent 45%),
+        radial-gradient(ellipse at 92% 14%, rgba(182, 197, 116, 0.24) 0%, transparent 42%),
+        radial-gradient(ellipse at 85% 86%, rgba(217, 147, 53, 0.14) 0%, transparent 44%),
+        radial-gradient(ellipse at 12% 78%, rgba(84, 128, 91, 0.16) 0%, transparent 46%),
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 31px,
+          rgba(140, 115, 91, 0.05) 31px,
+          rgba(140, 115, 91, 0.05) 32px
+        );
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    .paper-grain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      pointer-events: none;
+      opacity: 0.34;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0.18'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
+    }
+
+    .paper-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 998;
+      pointer-events: none;
+      box-shadow: inset 0 0 85px rgba(107, 85, 67, 0.16);
+    }
+
+    .sketch-card {
+      background-color: #FDF8EC;
+      border: 2px solid #4A3526;
+      border-radius: 18px 15px 19px 16px / 16px 19px 15px 18px;
+      box-shadow: 0 3px 0 rgba(58, 39, 27, 0.2), 0 12px 24px -12px rgba(58, 39, 27, 0.24);
+      position: relative;
+    }
+    .sketch-card::after {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border: 1px dashed rgba(107, 85, 67, 0.22);
+      border-radius: 14px 11px 15px 12px / 12px 15px 11px 14px;
+      pointer-events: none;
+    }
+
+    .sketch-subcard {
+      border: 1.5px solid rgba(74, 57, 44, 0.28);
+      border-radius: 16px 12px 18px 13px / 13px 17px 12px 16px;
+    }
+
+    .washi-tape {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 96px;
+      height: 22px;
+      border-radius: 2px;
+      opacity: 0.82;
+      box-shadow: 0 2px 6px rgba(58, 44, 33, 0.14);
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 250, 236, 0.42),
+        rgba(255, 250, 236, 0.42) 5px,
+        transparent 5px,
+        transparent 11px
+      );
+      clip-path: polygon(2% 0%, 98% 2%, 100% 30%, 97% 65%, 100% 98%, 2% 100%, 0% 68%, 3% 28%);
+      pointer-events: none;
+      z-index: 15;
+    }
+    .washi-left { left: 26px; transform: rotate(-4.5deg); width: 78px; }
+    .washi-right { left: auto; right: 26px; transform: rotate(4deg); width: 78px; }
+
+    .hanko-seal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border: 2.2px solid #B84E39;
+      border-radius: 6px 8px 6px 7px;
+      color: #B84E39;
+      font-family: 'Noto Serif TC', serif;
+      font-weight: 900;
+      font-size: 16px;
+      line-height: 1;
+      transform: rotate(-7deg);
+      background-color: rgba(248, 229, 223, 0.45);
+      box-shadow: inset 0 0 0 1px rgba(184, 78, 57, 0.25);
+    }
+
+    .jp-box {
+      display: inline-flex;
+      align-items: baseline;
+      margin-left: 0.2rem;
+      padding: 0.01rem 0.32rem;
+      border-radius: 6px;
+      background-color: rgba(84, 128, 91, 0.11);
+      border: 1px dashed rgba(58, 90, 64, 0.35);
+      color: #2E513A;
+      font-size: 0.8em;
+      font-weight: 600;
+      line-height: 1.46;
+      vertical-align: baseline;
+      word-break: break-word;
+    }
+
+    .hero-canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 8.6;
+      min-height: 185px;
+      background: linear-gradient(180deg, #3A8DC9 0%, #98D7E8 68%, #F8EBC7 100%);
+      overflow: hidden;
+    }
+    .hero-canvas-wrap.photo-natural {
+      aspect-ratio: auto !important;
+      min-height: 0 !important;
+      height: auto !important;
+      background: #FDF8EC;
+    }
+    .hero-canvas-wrap::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 32px;
+      z-index: 2;
+      background: linear-gradient(to bottom, rgba(253, 248, 236, 0) 0%, #FDF8EC 100%);
+      pointer-events: none;
+    }
+    .hero-canvas-wrap.has-custom-photo::after {
+      height: 18px;
+      opacity: 0.4;
+    }
+    .hero-canvas-wrap.photo-natural::after {
+      display: none;
+    }
+    #ghibli-hero-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .hero-canvas-wrap.has-custom-photo #ghibli-hero-canvas,
+    #ghibli-hero-canvas.hidden,
+    #ghibli-hero-canvas[hidden] {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+    .hero-canvas-wrap.photo-natural #hero-custom-photo {
+      display: block !important;
+      width: 100%;
+      height: auto;
+      max-height: none;
+    }
+    .hero-caption-note {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      z-index: 5;
+      font-family: 'Caveat', 'Klee One', cursive;
+      font-size: 13px;
+      font-weight: 700;
+      color: #3A271B;
+      background: rgba(253, 248, 236, 0.86);
+      border: 1px solid rgba(74, 53, 38, 0.25);
+      padding: 0 8px;
+      border-radius: 999px;
+      backdrop-filter: blur(2px);
+      pointer-events: none;
+    }
+    .hero-upload-btn {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      z-index: 6;
+      background: rgba(253, 248, 236, 0.92);
+      border: 1.6px solid #4A3526;
+      box-shadow: 0 2px 0 rgba(58, 39, 27, 0.22);
+      backdrop-filter: blur(3px);
+    }
+    .hero-okinawa-stamp {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 5;
+      transform: rotate(3deg);
+      background: rgba(253, 248, 236, 0.9);
+      border: 1.8px solid #277494;
+      color: #1F5B75;
+      box-shadow: 0 2px 6px rgba(31, 91, 117, 0.18);
+      pointer-events: none;
+    }
+    #hero-pos-slider {
+      accent-color: #4D6145;
+    }
+
+    .stamp-node {
+      background-color: #FBF6E8;
+      background-image: radial-gradient(circle at 30% 30%, rgba(255,253,245,0.9), rgba(238,228,204,0.45));
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .leg-connector {
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+    }
+    .leg-connector:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px -3px rgba(44, 111, 133, 0.22);
+    }
+    .leg-connector:active {
+      transform: scale(0.975);
+    }
+    .leg-doodle-svg {
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .btn-storybook {
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+    }
+    .btn-storybook:active {
+      transform: translateY(1px) scale(0.985);
+    }
+
+    .story-check {
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border: 2px solid #54805B;
+      border-radius: 7px 9px 6px 8px;
+      background-color: #FBF6E8;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+    .story-check:checked {
+      background-color: #2E5D43;
+      border-color: #2E5D43;
+    }
+    .story-check:checked::after {
+      content: '✓';
+      color: #FBF6E8;
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .pb-safe-nav {
+      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    }
+    .bottom-nav-pad {
+      padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    }
+
+    @keyframes spinSoft {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-soft {
+      display: inline-block;
+      animation: spinSoft 0.9s linear infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .spin-soft { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <div class="paper-grain-overlay" aria-hidden="true"></div>
+  <div class="paper-vignette" aria-hidden="true"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[1000] pointer-events-none opacity-0 transition-opacity duration-200 max-w-[92vw]">
+    <div class="bg-forest text-paper-light text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 border-2 border-paper text-center">
+      <span id="toast-icon">🍃</span>
+      <span id="toast-text">已更新</span>
+    </div>
+  </div>
+
+  <!-- Full-Screen Japanese Flashcard Modal -->
+  <div id="jp-modal" class="fixed inset-0 z-[950] hidden items-center justify-center p-4 bg-sepia/75 backdrop-blur-sm" onclick="closeJpModal(event)">
+    <div class="sketch-card w-full max-w-lg p-6 sm:p-7 space-y-5 relative text-center" onclick="event.stopPropagation()">
+      <div class="washi-tape bg-sea-light/70"></div>
+      <div class="flex items-center justify-between pt-1">
+        <span id="jp-modal-cat" class="text-xs font-black bg-forest-soft text-forest px-3 py-1 rounded-full border border-forest/30">分類</span>
+        <button type="button" onclick="closeJpModal()" class="btn-storybook w-9 h-9 rounded-full bg-paper-warm border border-sepia/30 text-sepia font-black text-base flex items-center justify-center" aria-label="關閉大字卡">✕</button>
+      </div>
+
+      <div class="space-y-2 py-2">
+        <div id="jp-modal-zh" class="text-sm sm:text-base font-bold text-sepia-soft">中文意思</div>
+        <div id="jp-modal-ja" class="font-story text-2xl sm:text-3xl font-black text-sepia leading-relaxed tracking-wide py-3 px-2 bg-paper rounded-2xl border-2 border-dashed border-sepia-line/35 select-all">
+          日本語
+        </div>
+        <div id="jp-modal-kana" class="text-xs sm:text-sm font-semibold text-sea pt-1">平假名／發音提示</div>
+      </div>
+
+      <div id="jp-modal-note" class="hidden text-xs font-semibold text-terracotta bg-terracotta-soft/80 border border-terracotta/30 rounded-xl px-3 py-2 text-left"></div>
+
+      <div class="flex items-center justify-center gap-2.5 pt-1">
+        <button type="button" onclick="speakCurrentJpCard()" class="btn-storybook flex-1 bg-sea hover:bg-[#1f5f7a] text-paper-light font-bold text-sm py-3 px-4 rounded-2xl shadow-sm flex items-center justify-center gap-1.5">
+          <span>🔊</span><span>日文語音朗讀</span>
+        </button>
+        <button type="button" onclick="closeJpModal()" class="btn-storybook bg-paper-warm border-2 border-sepia-line/35 text-sepia font-bold text-sm py-3 px-5 rounded-2xl">
+          關閉
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Info / Diagram Modal (Offline SVG Guides) -->
+  <div id="info-modal" class="fixed inset-0 z-[960] hidden items-center justify-center p-3 sm:p-4 bg-sepia/75 backdrop-blur-sm" onclick="closeInfoModal(event)">
+    <div class="sketch-card w-full max-w-lg max-h-[88vh] flex flex-col p-5 sm:p-6 relative" onclick="event.stopPropagation()">
+      <div class="washi-tape bg-ochre/65"></div>
+      <div class="flex items-center justify-between gap-2 pt-1 pb-3 border-b border-dashed border-sepia-line/35 flex-shrink-0">
+        <div class="min-w-0">
+          <div id="info-modal-badge" class="inline-flex text-[10.5px] font-black bg-sea-soft text-sea px-2.5 py-0.5 rounded-full border border-sea/25 mb-1">實用圖卡</div>
+          <h3 id="info-modal-title" class="font-story text-base sm:text-lg font-black text-sepia leading-snug">標題</h3>
+        </div>
+        <button type="button" onclick="closeInfoModal()" class="btn-storybook w-9 h-9 rounded-full bg-paper-warm border border-sepia/30 text-sepia font-black text-base flex items-center justify-center flex-shrink-0" aria-label="關閉圖卡">✕</button>
+      </div>
+      <div id="info-modal-body" class="overflow-y-auto pt-3 space-y-3 text-xs text-sepia leading-relaxed pr-0.5"></div>
+      <div id="info-modal-footer" class="pt-3 mt-2 border-t border-dashed border-sepia-line/30 flex flex-wrap gap-2 justify-end flex-shrink-0"></div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-paper/92 backdrop-blur-md border-b-2 border-sepia-line/25 shadow-[0_2px_10px_rgba(58,44,33,0.06)]">
+    <div class="max-w-3xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+      <button onclick="switchTab('daily'); scrollToTop();" class="flex items-center gap-2.5 text-left min-w-0">
+        <svg class="w-9 h-9 flex-shrink-0" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+          <circle cx="22" cy="22" r="19" fill="#2E5D43" stroke="#3A2C21" stroke-width="1.5"/>
+          <circle cx="22" cy="22" r="16" fill="none" stroke="#F3EAD2" stroke-width="0.9" stroke-dasharray="3 2.5" opacity="0.65"/>
+          <path d="M22 9 C15 13, 12 20, 14 29 C20 28, 26 25, 30 20 C31 14, 27 10, 22 9Z" fill="#B6C574" stroke="#1E4331" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M22 11 C21 18, 18.5 23, 15 30" stroke="#1E4331" stroke-width="1.4" stroke-linecap="round"/>
+          <circle cx="29" cy="28" r="3.4" fill="#D47255" stroke="#3A2C21" stroke-width="1"/>
+          <circle cx="28" cy="27" r="1" fill="#FBF6E8" opacity="0.8"/>
+        </svg>
+        <div class="truncate">
+          <div class="font-story text-sm sm:text-base font-black text-pine leading-tight truncate tracking-wide">MJ一家的第一沖</div>
+          <div class="text-[10.5px] font-semibold text-sepia-soft leading-tight">2026.12.27 – 2027.01.04 · 旅日記</div>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-1.5 flex-shrink-0">
+        <span id="trip-countdown-badge" class="hidden sm:inline-flex items-center gap-1 bg-ochre-soft text-[#7A4B16] text-[11px] font-bold px-2.5 py-1 rounded-full border border-ochre/40">
+          ✈️ 準備出發
+        </span>
+        <span id="online-pill-badge" class="inline-flex items-center gap-1 bg-sea-soft text-sea text-[11px] font-semibold px-2.5 py-1 rounded-full border border-sea/25">
+          🇯🇵 日本時間
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-3xl mx-auto px-3 sm:px-5 pt-4 pb-safe-nav">
+    <div id="offline-status-banner" class="hidden mb-3">
+      <span id="offline-status-text"></span>
+    </div>
+    <div id="sw-update-bar" class="hidden mb-3 sketch-subcard bg-forest-soft border-forest/45 px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs font-bold text-pine">
+      <span>✨ 手札有新版本已快取完成</span>
+      <button type="button" onclick="applySwUpdate()" class="btn-storybook bg-forest text-paper-light px-3 py-1 rounded-full text-[11px]">立即套用</button>
+    </div>
+
+    <!-- TAB 1: DAILY STORYBOOK -->
+    <section id="panel-daily" class="tab-panel space-y-5">
+      <div class="sketch-card overflow-hidden">
+        <div class="washi-tape washi-left bg-sea-light/55"></div>
+        <div class="washi-tape washi-right bg-ochre/45"></div>
+
+        <div id="hero-cover-wrap" class="hero-canvas-wrap border-b-2 border-sepia/25">
+          <canvas id="ghibli-hero-canvas" role="img" aria-label="動畫賽璐璐風沖繩海岸、古宇利大橋與紅瓦古厝插畫"></canvas>
+          <img id="hero-custom-photo" class="hidden w-full h-full object-cover select-none" style="object-position: 50% 28%;" alt="MJ一家五口沖繩封面合照" />
+          <div id="hero-okinawa-stamp" class="hero-okinawa-stamp hidden px-2.5 py-1 rounded-lg text-[10.5px] font-black tracking-wider flex items-center gap-1">
+            <span>🌺</span><span>OKINAWA · 2026</span>
+          </div>
+          <input type="file" id="hero-photo-input" accept="image/*" class="hidden" onchange="handleHeroPhotoUpload(event)" />
+          <button type="button" onclick="triggerHeroPhotoPicker()" class="hero-upload-btn btn-storybook text-sepia text-[11.5px] font-bold px-3 py-1.5 rounded-full flex items-center gap-1">
+            <span>🖼️</span><span id="hero-upload-btn-text">更換封面</span>
+          </button>
+          <span id="hero-caption-badge" class="hero-caption-note">Okinawa Winter Trip · 2026</span>
+        </div>
+
+        <div id="hero-photo-controls" class="hidden px-4 py-2 bg-ochre-soft/75 border-b border-dashed border-sepia-line/35 flex flex-wrap items-center justify-between gap-2 text-[11.5px]">
+          <div id="hero-pos-wrap" class="flex items-center gap-2 flex-1 min-w-[165px]">
+            <span class="font-bold text-sepia whitespace-nowrap">上下位置</span>
+            <input type="range" id="hero-pos-slider" min="0" max="100" value="28" oninput="updateHeroPhotoPosition(this.value)" class="w-full h-1.5 cursor-pointer" />
+          </div>
+          <span id="hero-fit-hint" class="hidden text-[11px] font-semibold text-sepia-soft">完整比例（五口不裁切）</span>
+          <div class="flex items-center gap-1.5 flex-shrink-0">
+            <button type="button" id="hero-fit-btn" onclick="toggleHeroPhotoFit()" class="btn-storybook bg-paper-light border border-sepia/35 text-sepia font-bold px-2.5 py-1 rounded-full">
+              切換寬版
+            </button>
+            <button type="button" onclick="resetHeroPhoto()" class="btn-storybook bg-paper-warm border border-terracotta/40 text-terracotta font-bold px-2.5 py-1 rounded-full">
+              復原風景
+            </button>
+          </div>
+        </div>
+
+        <div class="relative px-5 pt-4 pb-5 text-center space-y-3">
+          <svg class="hidden sm:block absolute left-4 bottom-3 w-12 h-12 opacity-45 pointer-events-none" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+            <path d="M6 54 Q20 34, 48 12" stroke="#2E5D43" stroke-width="2" stroke-linecap="round"/>
+            <path d="M16 42 Q8 36, 12 28 Q20 32, 16 42Z" fill="#54805B"/>
+            <path d="M26 32 Q18 24, 24 18 Q30 24, 26 32Z" fill="#54805B"/>
+            <path d="M24 38 Q34 38, 36 30 Q28 29, 24 38Z" fill="#82A774"/>
+            <path d="M35 26 Q46 26, 48 18 Q40 18, 35 26Z" fill="#82A774"/>
+          </svg>
+          <svg class="hidden sm:block absolute right-4 bottom-3 w-12 h-12 opacity-45 pointer-events-none scale-x-[-1]" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+            <path d="M6 54 Q20 34, 48 12" stroke="#2E5D43" stroke-width="2" stroke-linecap="round"/>
+            <path d="M16 42 Q8 36, 12 28 Q20 32, 16 42Z" fill="#54805B"/>
+            <path d="M26 32 Q18 24, 24 18 Q30 24, 26 32Z" fill="#54805B"/>
+            <path d="M24 38 Q34 38, 36 30 Q28 29, 24 38Z" fill="#82A774"/>
+          </svg>
+
+          <div class="flex items-center justify-center gap-2.5">
+            <span class="hanko-seal" aria-hidden="true">旅</span>
+            <div class="text-left">
+              <div class="text-[11px] font-semibold text-forest tracking-widest">2026.12.27（日）– 2027.01.04（一）</div>
+              <h1 class="font-story text-2xl sm:text-3xl font-black text-sepia tracking-wide leading-tight">MJ一家的第一沖</h1>
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-[13px] text-sepia-soft font-semibold">
+            五個人的冬日海風・森林與公路筆記（時間皆為日本時間，台灣 +1 小時）
+          </p>
+
+          <div class="flex flex-wrap justify-center gap-2 pt-1" id="family-badges"></div>
+
+          <div class="flex flex-wrap justify-center gap-1.5 pt-2 text-[11px] font-semibold">
+            <span class="bg-terracotta-soft text-terracotta px-2.5 py-1 rounded-full border border-terracotta/30">⏰ 訂位出發鬧鐘</span>
+            <span class="bg-sea-soft text-sea px-2.5 py-1 rounded-full border border-sea/30">🚐 點「路段小插圖」開導航</span>
+            <span class="bg-forest-soft text-forest px-2.5 py-1 rounded-full border border-dashed border-forest/40">🌤️ 含沖繩即時天氣</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day Switcher -->
+      <div class="bg-paper-light/92 backdrop-blur sketch-subcard p-2 shadow-sm">
+        <div id="day-pills" class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
+      </div>
+
+      <!-- Active Day Journal Sheet -->
+      <div id="day-content" class="space-y-4"></div>
+
+      <!-- Turn-the-Page Navigation -->
+      <div class="flex items-center justify-between gap-2.5 pt-1">
+        <button id="prev-day-btn" onclick="changeDay(-1)" class="btn-storybook flex-1 bg-paper-light hover:bg-paper-warm border-2 border-sepia-line/35 text-sepia font-semibold text-sm py-3 px-4 rounded-2xl shadow-sm flex items-center justify-center gap-1.5 disabled:opacity-40 disabled:pointer-events-none">
+          <span>←</span><span>上一頁</span>
+        </button>
+        <button onclick="switchTab('overview'); scrollToTop();" class="btn-storybook bg-sea-soft hover:bg-sea/15 border-2 border-sea/30 text-sea font-semibold text-xs py-3 px-3.5 rounded-2xl whitespace-nowrap">
+          全覽頁
+        </button>
+        <button id="next-day-btn" onclick="changeDay(1)" class="btn-storybook flex-1 bg-forest hover:bg-pine text-paper-light font-semibold text-sm py-3 px-4 rounded-2xl shadow-stamp flex items-center justify-center gap-1.5 disabled:opacity-40 disabled:pointer-events-none">
+          <span>翻下一頁</span><span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 2: COMPLETE 9-DAY OVERVIEW -->
+    <section id="panel-overview" class="tab-panel hidden space-y-4">
+      <div class="sketch-card p-5">
+        <div class="washi-tape bg-sea-light/55"></div>
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pt-1">
+          <div>
+            <h2 class="font-story text-xl font-black text-pine flex items-center gap-2">
+              <span>🗺️</span><span>9 天 8 夜完整行程總覽</span>
+            </h2>
+            <p class="text-xs text-sepia-soft mt-1">一頁俯瞰所有時間點、訂位離場鬧鐘，與每日 Google Maps 完整路線連結</p>
+          </div>
+          <span class="inline-flex self-start items-center gap-1 bg-terracotta-soft text-terracotta text-xs font-semibold px-3 py-1 rounded-full border border-terracotta/30">
+            ⏰ 含 4 間訂位餐廳
+          </span>
+        </div>
+      </div>
+
+      <div id="overview-container" class="space-y-4"></div>
+
+      <div class="sketch-subcard bg-ochre-soft/80 p-4 text-center space-y-2.5">
+        <p class="text-xs font-semibold text-[#7A4B16]">點餐溝通想找日文大字卡，或想重新核對行前待辦事項？</p>
+        <div class="flex flex-wrap justify-center gap-2">
+          <button onclick="switchTab('jp'); scrollToTop();" class="btn-storybook bg-paper-light border border-ochre/45 text-[#7A4B16] text-xs font-semibold px-4 py-2 rounded-full">
+            🗣️ 日文指指點點卡
+          </button>
+          <button onclick="switchTab('notes'); scrollToTop();" class="btn-storybook bg-forest text-paper-light text-xs font-semibold px-4 py-2 rounded-full">
+            🍃 叮嚀＆待辦清單
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: JAPANESE POINT-AND-SPEAK CARDS -->
+    <section id="panel-jp" class="tab-panel hidden space-y-4">
+      <div class="sketch-card p-5 space-y-3">
+        <div class="washi-tape bg-terracotta/45"></div>
+        <div class="pt-1">
+          <h2 class="font-story text-xl font-black text-pine flex items-center gap-2">
+            <span>🗣️</span><span>日文指指點點大字卡</span>
+          </h2>
+          <p class="text-xs text-sepia-soft mt-1">
+            點任一張卡片即可「全螢幕放大」直接拿給日本店員看，還支援日文語音朗讀喔！
+          </p>
+        </div>
+        <div id="jp-cat-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+      </div>
+
+      <div id="jp-cards-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- TAB 4: SPECIAL NOTES, EMERGENCY & CHECKLIST -->
+    <section id="panel-notes" class="tab-panel hidden space-y-5">
+      <div class="sketch-card p-5">
+        <div class="washi-tape bg-moss/60"></div>
+        <h2 class="font-story text-xl font-black text-pine flex items-center gap-2 pt-1">
+          <span>🍀</span><span>旅行叮嚀・緊急速查・待辦清單</span>
+        </h2>
+        <p class="text-xs text-sepia-soft mt-1">全部項目皆完整列出方便 double check，打勾紀錄自動保存於此裝置</p>
+      </div>
+
+      <div id="notes-container" class="space-y-3"></div>
+
+      <div class="sketch-card bg-terracotta-soft/65 p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 class="font-story text-base font-black text-terracotta flex items-center gap-1.5">
+            <span>🚑</span><span>旅途狀況第一時間速查</span>
+          </h3>
+          <span class="text-[11px] font-semibold bg-paper-light text-terracotta px-2.5 py-0.5 rounded-full border border-terracotta/30">點擊號碼直接撥打</span>
+        </div>
+        <div id="emergency-container" class="space-y-2.5"></div>
+      </div>
+
+      <div class="sketch-card p-4 sm:p-5 space-y-4">
+        <div class="flex items-start justify-between gap-2 flex-wrap">
+          <div>
+            <h3 class="font-story text-lg font-black text-pine flex items-center gap-2">
+              <span>✅</span><span>出發前待辦清單</span>
+            </h3>
+            <p class="text-xs text-sepia-soft mt-0.5">無論先前是否處理過皆全數列出，方便出發前最後巡檢</p>
+          </div>
+          <button onclick="resetChecklist()" class="btn-storybook text-[11px] font-semibold text-sepia-soft bg-paper-warm hover:bg-terracotta-soft hover:text-terracotta px-3 py-1.5 rounded-full border border-sepia-line/30">
+            🔄 全部清空重檢
+          </button>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-xs font-semibold text-pine">
+            <span>檢查進度</span>
+            <span id="checklist-progress-text">0 / 0</span>
+          </div>
+          <div class="w-full h-3 bg-paper-warm rounded-full overflow-hidden border border-sepia-line/25">
+            <div id="checklist-progress-bar" class="h-full bg-gradient-to-r from-forest to-sea transition-all duration-300 rounded-full" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div id="checklist-container" class="space-y-4"></div>
+      </div>
+
+      <div class="text-center text-xs text-sepia-soft py-3 space-y-1">
+        <p class="font-semibold">🌿 願海風與陽光一路陪伴 爸爸・媽媽・嫙・芩・喬 平安快樂</p>
+        <p class="text-[11px] opacity-80">MJ一家的第一沖 · 水彩旅日記（可加入手機主畫面查閱）</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Sticky Bottom Navigation (4 Tabs) -->
+  <nav class="fixed bottom-0 left-0 right-0 z-50 bg-paper-light/95 backdrop-blur-md border-t-2 border-sepia-line/30 shadow-[0_-4px_18px_rgba(58,44,33,0.1)] bottom-nav-pad">
+    <div class="max-w-3xl mx-auto px-2 pt-1.5 grid grid-cols-4 gap-1">
+      <button data-tab="daily" onclick="switchTab('daily')" class="nav-btn btn-storybook flex flex-col items-center justify-center py-1.5 rounded-2xl text-pine bg-forest-soft">
+        <span class="text-lg leading-none mb-0.5">📖</span>
+        <span class="text-[11px] font-black">每日手札</span>
+      </button>
+      <button data-tab="overview" onclick="switchTab('overview')" class="nav-btn btn-storybook flex flex-col items-center justify-center py-1.5 rounded-2xl text-sepia-soft">
+        <span class="text-lg leading-none mb-0.5">🗺️</span>
+        <span class="text-[11px] font-semibold">完整行程</span>
+      </button>
+      <button data-tab="jp" onclick="switchTab('jp')" class="nav-btn btn-storybook flex flex-col items-center justify-center py-1.5 rounded-2xl text-sepia-soft">
+        <span class="text-lg leading-none mb-0.5">🗣️</span>
+        <span class="text-[11px] font-semibold">日文指點</span>
+      </button>
+      <button data-tab="notes" onclick="switchTab('notes')" class="nav-btn btn-storybook flex flex-col items-center justify-center py-1.5 rounded-2xl text-sepia-soft">
+        <span class="text-lg leading-none mb-0.5">🍀</span>
+        <span class="text-[11px] font-semibold">叮嚀＆待辦</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    // ------------------------------------------------------------------
+    // 1. Helpers & Verified Places Dictionary
+    // ------------------------------------------------------------------
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function jp(text) {
+      return `<span class="jp-box">（${escapeHtml(text)}）</span>`;
+    }
+
+    function buildMapsRouteUrl(stops, mode = 'driving') {
+      if (!stops || stops.length < 2) return '#';
+      const origin = stops[0];
+      const dest = stops[stops.length - 1];
+      const waypoints = stops.slice(1, -1);
+
+      const params = new URLSearchParams();
+      params.set('api', '1');
+      params.set('origin', origin.name);
+      params.set('origin_place_id', origin.id);
+      params.set('destination', dest.name);
+      params.set('destination_place_id', dest.id);
+      params.set('travelmode', mode);
+      if (waypoints.length > 0) {
+        params.set('waypoints', waypoints.map(w => w.name).join('|'));
+        params.set('waypoint_place_ids', waypoints.map(w => w.id).join('|'));
+      }
+      return `https://www.google.com/maps/dir/?${params.toString()}`;
+    }
+
+    function buildPointToPointUrl(from, to, mode = 'driving') {
+      const params = new URLSearchParams();
+      params.set('api', '1');
+      params.set('origin', from.name);
+      params.set('origin_place_id', from.id);
+      params.set('destination', to.name);
+      params.set('destination_place_id', to.id);
+      params.set('travelmode', mode);
+      return `https://www.google.com/maps/dir/?${params.toString()}`;
+    }
+
+    function buildPlaceUrl(name, id) {
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name)}&query_place_id=${encodeURIComponent(id)}`;
+    }
+
+    const P = {
+      airport:     { name: '那覇空港', id: 'ChIJjSyLjsRp5TQRkP5WN6rOTFA' },
+      ots:         { name: 'OTS臨空豊崎営業所', id: 'ChIJA_ZXXglo5TQRQg9q45KYr9Y' },
+      nahaWest:    { name: 'NAHA-WEST INN', id: 'ChIJJdVk25lp5TQRsrsX8nhUWFo' },
+      danbo:       { name: '暖暮 那覇牧志店', id: 'ChIJq6q-z3tp5TQR7_beBOTvC4Y' },
+      danboKainan: { name: '烈火ラーメン暖暮 那覇開南店', id: 'ChIJrVKlBABp5TQRp1sBYmqsU_c' },
+      manmaru:     { name: '甘味処 万丸 那覇泉崎店', id: 'ChIJ3x1yhp5p5TQRv5QbhbpSZE8' },
+      tigerPatch:  { name: 'Tiger Patch Embroidery', id: 'ChIJf3WbsA8S5TQRc9XVFhStg9I' },
+      avenuePark:  { name: 'アベニュー共同駐車場（第1）', id: 'ChIJBZ6M-VgT5TQR89B2TZsKvIc' },
+      kouriTower:  { name: '古宇利オーシャンタワー', id: 'ChIJEx3cOjJY5DQRJM-BcuwWU-g' },
+      heartRock:   { name: 'ハートロック', id: 'ChIJf3Y9SjJY5DQRIZUnKV_U1Hg' },
+      kouriShrimp: { name: 'KOURI SHRIMP', id: 'ChIJcep34MxZ5DQR5VjNV0a8HWg' },
+      dinoPark:    { name: 'DINO恐竜PARK やんばる亜熱帯の森', id: 'ChIJVYXVGAD55DQRa04_Jmd7B4A' },
+      park21:      { name: '21世紀の森公園', id: 'ChIJ3d7tZGP_5DQRXBFiKLO5Pbc' },
+      akemio:      { name: 'あけみおテラス', id: 'ChIJQcL7fAD_5DQRzuP5kj8UUQo' },
+      awNago:      { name: 'A&W名護21世紀の森公園店', id: 'ChIJvd9iIwD_5DQRb7X-rOVFB6w' },
+      lieta:       { name: 'Lieta Nakayama', id: 'ChIJI0kQi1L_5DQROsFIWhdf4CE' },
+      potama:      { name: 'ポーたま 沖縄本部町店', id: 'ChIJ-boutbP75DQR3014iAZnBBM' },
+      churaumi:    { name: '沖縄美ら海水族館', id: 'ChIJPZ5hUjH65DQR_p_dD3CmCOo' },
+      bise:        { name: '備瀬のフクギ並木', id: 'ChIJ6z_osjv65DQRNpoSOgG1iqM' },
+      pineapple:   { name: 'ナゴパイナップルパーク', id: 'ChIJpRkTRFL_5DQRaoYquVrISOQ' },
+      chabu:       { name: 'ちゃぁぶ～名護店', id: 'ChIJtfGBMHJV5DQRig1pShwnBQk' },
+      kyoda:       { name: '道の駅 許田', id: 'ChIJFfz3q_H_5DQRttsFg7-7wLE' },
+      manzamo:     { name: '万座毛', id: 'ChIJ-adBh3gD5TQRGFnnzG897N8' },
+      kintuki:     { name: '金月そば 読谷本店', id: 'ChIJP9dy5AQR5TQR9GS10nKbC98' },
+      banta:       { name: 'BANTA CAFE', id: 'ChIJWwtxRZkX5TQRd_jZvuds3BQ' },
+      minatogawa:  { name: '港川ステイツサイドタウン', id: 'ChIJVZI3L3pr5TQRq_bhNxMxk_w' },
+      monpa:       { name: 'コンドミニアムホテル モンパ', id: 'ChIJfYLUqhoT5TQRlPrsjEaoFk0' },
+      americanVil: { name: '美浜アメリカンビレッジ', id: 'ChIJzZoVCAUT5TQRzIueHYt83hs' },
+      kijimuna:    { name: 'Taco Rice Cafe Kijimuna Depot Island', id: 'ChIJReXHeAUT5TQRc0wG9u2ZGvI' },
+      zoo:         { name: '沖縄こどもの国', id: 'ChIJDaYAgHMS5TQRC-7ZO_2U5Is' },
+      kisekiUra:   { name: '貝出汁らーめん 奇跡 浦添本店', id: 'ChIJtyNmL4dp5TQR_ws15JMyF5w' },
+      kisekiCha:   { name: '貝出汁らーめん 奇跡 北谷店', id: 'ChIJ7zEURVsT5TQRO5kDpaCioeQ' },
+      rycom:       { name: 'イオンモール沖縄ライカム', id: 'ChIJJ_TSFGIS5TQRa_HkdjGALss' },
+      kainan:      { name: 'ブランシエラ那覇開南プレミスト', id: 'ChIJu0CyaKFp5TQRlfotV0EJ6PE' },
+      motobu:      { name: '焼肉もとぶ牧場 国際通り店', id: 'ChIJ6_gI7Ahp5TQRRAArCAk2Z2Y' },
+      naminoueSh:  { name: '波上宮', id: 'ChIJdT8KUYVp5TQRrCRV4eFRanc' },
+      naminoueBe:  { name: '波の上ビーチ', id: 'ChIJCW_zD5Bp5TQRngNNmTHsPVg' },
+      tondoOroku:  { name: '琉球新麺 通堂 小禄本店', id: 'ChIJGaKzQLFp5TQRYmh800Fdr9o' },
+      tondoYori:   { name: '琉球新麺 通堂 寄宮十字路店', id: 'ChIJgchRvmtp5TQRqWidlmDyLdc' },
+      ounoyama:    { name: '奥武山公園', id: 'ChIJq6rqhqNp5TQRL0Kvs0alP5o' },
+      kushikado:   { name: '串角 久茂地店', id: 'ChIJl_1EHHlp5TQRj2wPDG5duBM' },
+      urasoePark:  { name: '浦添大公園', id: 'ChIJzwFiZYBs5TQRfOoeh9o5BOY' },
+      parco:       { name: 'PARCO CITY', id: 'ChIJxZQf9gpr5TQRwLWyT5Osigc' },
+      issin:       { name: 'お肉の一心', id: 'ChIJLcZbI5xp5TQRtD4FrGpXwws' },
+      jimmys:      { name: "Jimmy's Shuri", id: 'ChIJq6pe3Ahs5TQRoZ04-i0q244' },
+      shuri:       { name: '首里城公園', id: 'ChIJZ9v0bP5r5TQRi0-esrqficA' },
+      ashibinaa:   { name: '沖縄アウトレットモール あしびなー', id: 'ChIJ98yehgto5TQRJj4hYbNQH9U' },
+      senaga:      { name: 'ウミカジテラス 瀬長島', id: 'ChIJTXE7iR5o5TQRuIMt_jUINqU' },
+      gyoshi:      { name: '漁師食堂 大ばんぶる舞', id: 'ChIJyWVLfARr5TQReiziDijRcD4' },
+      yachimun:    { name: 'やちむん通り', id: 'ChIJ26Rz129p5TQRKpGosmnIhxg' },
+      makishi:     { name: '第一牧志公設市場', id: 'ChIJy1Zdsr9p5TQR2ET-2o69ZKg' },
+      koyaji:      { name: 'とんかつ小やじ那覇店', id: 'ChIJXZSYUXJp5TQRKHRayqxu2a4' },
+      dmm:         { name: 'DMMかりゆし水族館', id: 'ChIJx5aUc7Rp5TQRd7FStKxoa24' },
+      iias:        { name: 'イーアス沖縄豊崎', id: 'ChIJj-bxt39p5TQRVVi5ETcWlRM' },
+      steak88:     { name: 'ステーキハウス88 那覇空港店', id: 'ChIJ8fSLsNRp5TQRpF7HkZ8yxOs' },
+      // 新增／替換景點與彈性備案（Google Maps Place ID 已驗證）
+      okashiGoten:   { name: '御菓子御殿 名護店', id: 'ChIJBWT12Lj45DQRv0-vqugULsU' },
+      kanehide:      { name: 'タウンプラザかねひで 美ら海市場', id: 'ChIJd-eg1OT75DQRp9JEEMoXAAw' },
+      aeonNago:      { name: 'イオン名護店', id: 'ChIJG1MS9PtV5DQRWRDTmYFzAko' },
+      pancholina:    { name: 'パンチョリーナ 名護', id: 'ChIJ8bfxV-1V5DQRQuWfqvZ9PDw' },
+      maxvalu:       { name: 'マックスバリュ 牧志店', id: 'ChIJM0zcXHtp5TQRiSYflTFDKyA' },
+      jefSunrise:    { name: 'ジェフ サンライズ那覇店', id: 'ChIJzZfsV3Bp5TQR10RxVi_e4yc' },
+      mikasa:        { name: '三笠食堂 松山店', id: 'ChIJAQAAAJ1p5TQRmMyVZ5hUqR4' },
+      seaside:       { name: 'Seaside 嘉手納', id: 'ChIJG4I9F9gT5TQRMjOMd7P_Q7c' },
+      kadenaDeck:    { name: '道の駅かでな 展望場', id: 'ChIJj1oZ4oQR5TQRhEosxEhG2Ec' },
+      hamasushi:     { name: 'はま寿司 北谷伊平店', id: 'ChIJA4idpgcT5TQReyLDA7L3SsM' },
+      ichibaMihama:  { name: 'グルメ回転寿司市場 美浜店', id: 'ChIJT4BBagQT5TQRnbD5OHCLWNA' },
+      soho:          { name: 'ＳＯＨＯ', id: 'ChIJIZpgXQUT5TQR8OFo7tl1WJw' },
+      toritama:      { name: '鳥玉 豊崎', id: 'ChIJAZScz6Fp5TQRosNK9z526Ew' },
+      nogamiPlaza:   { name: '乃が美 はなれ プラザハウス販売店', id: 'ChIJZy8-EcwT5TQRsmDZ8Jv5MyU' },
+      fukusuke:      { name: '福助の玉子焼き', id: 'ChIJBVNM3OVp5TQRvoIOwqaX8RU' },
+      milkMochi:     { name: '琉球ミルクもち', id: 'ChIJh-g_3ahp5TQRngt6RCJLLGw' },
+      etoile:        { name: 'Etoile 那覇クレープ', id: 'ChIJqykNyZRp5TQRdM-YZ56SlHA' },
+      bsNago:        { name: 'ブルーシール 名護店', id: 'ChIJg40VHIJV5DQR07ihYsIyF9c' },
+      bsAmVil:       { name: 'ブルーシール アメリカンビレッジ', id: 'ChIJ2efsAwAT5TQRVLr4R_VeR4k' },
+      bsDepot:       { name: 'ブルーシール デポアイランド店', id: 'ChIJReXHeAUT5TQRsRAMPjuInjM' },
+      bsDepotSea:    { name: 'ブルーシール デポアイランドシーサイド店', id: 'ChIJWeahKBAT5TQR7VvSL9dkEUI' },
+      bsRycom:       { name: 'ブルーシール 沖縄ライカム店', id: 'ChIJ_WMoIGMS5TQRE48CSV-9Y4c' },
+      bsParco:       { name: 'ブルーシール 浦添パルコシティ店', id: 'ChIJJzDdE_Jr5TQR7Ehfnqe0KDU' },
+      bsKokusai:     { name: 'ブルーシール 国際通り店', id: 'ChIJ69DVZ3dp5TQRIuEiLckkA1M' },
+      bsAirportIntl: { name: 'ブルーシール 那覇空港国際線ターミナル店', id: 'ChIJGScOQAJp5TQREsHW5dT6S9s' },
+      // v4 新增已驗證 Place ID
+      lyuhai:        { name: '綠海都心', id: 'ChIJBxOFZgB3bjQRl-r3it_NiaE' },
+      khhAirport:    { name: '高雄國際機場', id: 'ChIJmbv2P84cbjQRKdFFacSu6hw' },
+      camel:         { name: 'CAMEL SANDWICH STAND', id: 'ChIJvUgCdgAT5TQRi7hbCeQWJ_k' },
+      nakagusukuPa:  { name: '中城パーキングエリア 下り', id: 'ChIJ4WeRSzNt5TQRQKaHrghGxag' },
+      igeiSa:        { name: '伊藝休息站 (下行)', id: 'ChIJK2KZBUgE5TQRKaL55BrlLUY' },
+      aeonNaha:      { name: 'イオン那覇店', id: 'ChIJnyJKV7Fp5TQRHWdGau5JmQk' },
+      sanAMain:      { name: 'サンエー那覇メインプレイス', id: 'ChIJFewVGNpr5TQRWa4uFVWLhxk' },
+      kokusai:       { name: '国際通り', id: 'ChIJMS9BUXdp5TQRAl6RXvY5aY0' },
+      eneosToyosaki: { name: 'ENEOS加油站 豐崎店', id: 'ChIJd-h3YQlo5TQR9e8v4PwcXIc' },
+      avenueMain:    { name: 'アベニュー共同駐車場', id: 'ChIJxV5JOAAT5TQRWvcK2i75WV4' },
+      // v4.3 新增已驗證 Place ID
+      camelMotobu:   { name: 'CAMEL SANDWICH & SMOOTHIE', id: 'ChIJrVFwmuP75DQRCmMKhNCWAzE' },
+      potamaChatan:  { name: 'ポーたま 北谷アメリカンビレッジ店', id: 'ChIJMyrT2Q8T5TQRJgpRbfVw6G8' },
+    };
+
+    // ------------------------------------------------------------------
+    // 2. Compact Hand-Inked Route Doodles & Sepia Timeline Icons
+    // ------------------------------------------------------------------
+    function getLegIllustrationSvg(type) {
+      if (type === 'highway') {
+        return `<svg viewBox="0 0 44 26" class="leg-doodle-svg w-[42px] h-[25px]" aria-hidden="true">
+          <path d="M2 20 Q22 17, 42 20" stroke="#9A8063" stroke-width="1.4" stroke-dasharray="3.5 3" fill="none" stroke-linecap="round"/>
+          <g transform="translate(33,5)">
+            <line x1="4" y1="6" x2="4" y2="14" stroke="#4D3D2F" stroke-width="1.1"/>
+            <rect x="0" y="1" width="8" height="5.5" rx="1.2" fill="#467054" stroke="#2D4A36" stroke-width="0.7"/>
+            <line x1="1.8" y1="3.8" x2="6.2" y2="3.8" stroke="#FBF6E8" stroke-width="0.9"/>
+          </g>
+          <path d="M2 13 L6 13 M1 16 L5 16" stroke="#7BB0B8" stroke-width="1" stroke-linecap="round" opacity="0.8"/>
+          <g transform="translate(8,7)">
+            <path d="M1 8 C1 3.5, 4 1.5, 8 1.5 L16 1.5 C19 1.5, 21.2 4, 22 8 L23 8.8 C24 9.6, 24 11.4, 23 12.2 L1.5 12.2 C0.6 12.2, 0.5 10.2, 1 8Z" fill="#F8F2E2" stroke="#443326" stroke-width="1.05" stroke-linejoin="round"/>
+            <path d="M1 9 L23.5 9 L23 12.2 L1.5 12.2Z" fill="#4E7E5F"/>
+            <rect x="4" y="3.5" width="5" height="4" rx="0.8" fill="#BBDADF" stroke="#443326" stroke-width="0.7"/>
+            <rect x="11" y="3.5" width="5.5" height="4" rx="0.8" fill="#BBDADF" stroke="#443326" stroke-width="0.7"/>
+            <circle cx="6" cy="12.5" r="2.2" fill="#3B2D22"/><circle cx="6" cy="12.5" r="0.85" fill="#F5EEDB"/>
+            <circle cx="18" cy="12.5" r="2.2" fill="#3B2D22"/><circle cx="18" cy="12.5" r="0.85" fill="#F5EEDB"/>
+          </g>
+        </svg>`;
+      }
+      if (type === 'walk') {
+        return `<svg viewBox="0 0 44 26" class="leg-doodle-svg w-[42px] h-[25px]" aria-hidden="true">
+          <path d="M3 19 Q16 14, 26 18 T41 16" stroke="#B59D7C" stroke-width="1.1" stroke-dasharray="2.5 2.5" fill="none"/>
+          <g fill="#5E4938" opacity="0.85">
+            <ellipse cx="10" cy="16.5" rx="2.4" ry="1.2" transform="rotate(-14 10 16.5)"/>
+            <ellipse cx="18" cy="13.8" rx="2.4" ry="1.2" transform="rotate(8 18 13.8)"/>
+            <ellipse cx="26" cy="17" rx="2.4" ry="1.2" transform="rotate(-8 26 17)"/>
+            <ellipse cx="34" cy="14.5" rx="2.4" ry="1.2" transform="rotate(6 34 14.5)"/>
+          </g>
+          <path d="M21 10 C19 6, 15 6.5, 16 9.5 C18 10.5, 20 10.5, 21 10Z" fill="#6F9A66" stroke="#36543A" stroke-width="0.7"/>
+          <path d="M21 10 C22 5.5, 26 6, 25 9.2 C23.5 10.3, 22 10.5, 21 10Z" fill="#9ABA74" stroke="#36543A" stroke-width="0.7"/>
+        </svg>`;
+      }
+      if (type === 'bus') {
+        return `<svg viewBox="0 0 44 26" class="leg-doodle-svg w-[42px] h-[25px]" aria-hidden="true">
+          <path d="M3 21 L41 21" stroke="#A68B6B" stroke-width="1" stroke-dasharray="3 2.5" fill="none"/>
+          <g transform="translate(8,5)">
+            <rect x="0" y="2" width="27" height="12" rx="3.2" fill="#FBF4E4" stroke="#443326" stroke-width="1.05"/>
+            <path d="M0 9.5 L27 9.5 L27 11.8 Q27 14, 24 14 L3 14 Q0 14, 0 11.8Z" fill="#C4624B"/>
+            <rect x="3" y="4.2" width="5.5" height="4" rx="0.8" fill="#C5E0E4" stroke="#443326" stroke-width="0.65"/>
+            <rect x="10.5" y="4.2" width="5.5" height="4" rx="0.8" fill="#C5E0E4" stroke="#443326" stroke-width="0.65"/>
+            <rect x="18" y="4.2" width="6.5" height="4" rx="0.8" fill="#C5E0E4" stroke="#443326" stroke-width="0.65"/>
+            <circle cx="6.5" cy="14.5" r="2.2" fill="#3B2D22"/><circle cx="6.5" cy="14.5" r="0.85" fill="#F5EEDB"/>
+            <circle cx="20.5" cy="14.5" r="2.2" fill="#3B2D22"/><circle cx="20.5" cy="14.5" r="0.85" fill="#F5EEDB"/>
+          </g>
+        </svg>`;
+      }
+      if (type === 'fuel') {
+        return `<svg viewBox="0 0 44 26" class="leg-doodle-svg w-[42px] h-[25px]" aria-hidden="true">
+          <path d="M3 21 L41 21" stroke="#A68B6B" stroke-width="1" stroke-dasharray="3 2.5" fill="none"/>
+          <g transform="translate(8,5)">
+            <rect x="1" y="3" width="9" height="12.5" rx="1.6" fill="#BA5741" stroke="#443326" stroke-width="1"/>
+            <rect x="2.8" y="5.2" width="5.4" height="3.6" rx="0.6" fill="#FBF4E4" stroke="#443326" stroke-width="0.6"/>
+            <path d="M10 7.5 Q13.5 7.5, 13.5 12 Q13.5 14, 11 14" stroke="#443326" stroke-width="1" fill="none" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(23,9)">
+            <path d="M0 7 C0 3, 3 1.2, 6.5 1.2 L12.5 1.2 C14.5 1.2, 16.5 3.5, 17 7 L18 7.6 L18 10.6 L0.5 10.6Z" fill="#F8F2E2" stroke="#443326" stroke-width="0.95"/>
+            <path d="M0.5 7.8 L18 7.8 L18 10.6 L0.5 10.6Z" fill="#4E7E5F"/>
+            <circle cx="4.5" cy="10.8" r="1.9" fill="#3B2D22"/>
+            <circle cx="13.8" cy="10.8" r="1.9" fill="#3B2D22"/>
+          </g>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 44 26" class="leg-doodle-svg w-[42px] h-[25px]" aria-hidden="true">
+        <path d="M3 16 Q11 14, 18 16 T33 15.5 T42 16" stroke="#75AEB7" stroke-width="1.2" fill="none" opacity="0.6"/>
+        <path d="M2 21 Q22 18.5, 42 21" stroke="#A68B6B" stroke-width="1.1" stroke-dasharray="3.5 3" fill="none"/>
+        <g transform="translate(10,6.5)">
+          <rect x="6" y="-1.6" width="8" height="2.6" rx="0.8" fill="#D49B4F" stroke="#443326" stroke-width="0.65"/>
+          <path d="M1 8.5 C1 3.8, 4 1.5, 8 1.5 L16 1.5 C19 1.5, 21.2 4.2, 22 8.5 L23.5 9.2 C24.3 10, 24.2 12, 23 12.8 L1.5 12.8 C0.5 12.8, 0.5 10.6, 1 8.5Z" fill="#F8F2E2" stroke="#443326" stroke-width="1.05" stroke-linejoin="round"/>
+          <path d="M1 9.4 L23.5 9.4 L23 12.8 L1.5 12.8Z" fill="#4E7E5F"/>
+          <line x1="1" y1="9" x2="23.5" y2="9" stroke="#B84E39" stroke-width="0.85"/>
+          <rect x="4" y="3.5" width="5" height="4" rx="0.8" fill="#BBDADF" stroke="#443326" stroke-width="0.65"/>
+          <rect x="11" y="3.5" width="5.5" height="4" rx="0.8" fill="#BBDADF" stroke="#443326" stroke-width="0.65"/>
+          <circle cx="6" cy="13" r="2.2" fill="#3B2D22"/><circle cx="6" cy="13" r="0.85" fill="#F5EEDB"/>
+          <circle cx="18.2" cy="13" r="2.2" fill="#3B2D22"/><circle cx="18.2" cy="13" r="0.85" fill="#F5EEDB"/>
+        </g>
+      </svg>`;
+    }
+
+    function getStoryIcon(rawEmoji) {
+      const s = 'class="w-[19px] h-[19px]" viewBox="0 0 24 24" fill="none" stroke="#423225" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"';
+      const map = {
+        '✈️': `<svg ${s}><path d="M3 13l18-7-7 14-3-6-8-1z" fill="#DCEEF0"/></svg>`,
+        '🛃': `<svg ${s}><rect x="5" y="4" width="14" height="16" rx="2" fill="#E9DFC4"/><circle cx="12" cy="10" r="2.5" fill="#C9D8BE"/><path d="M8.5 16h7"/></svg>`,
+        '🚐': `<svg ${s}><path d="M3 13V9a3 3 0 013-3h9l4 4v3a2 2 0 01-2 2H5a2 2 0 01-2-2z" fill="#E6EFE0"/><path d="M3 12h16" stroke="#4A7457"/><circle cx="7.5" cy="16.5" r="2" fill="#FBF6E8"/><circle cx="15.5" cy="16.5" r="2" fill="#FBF6E8"/></svg>`,
+        '🚗': `<svg ${s}><path d="M4 13l2-5h11l2 5v4H4v-4z" fill="#DCEEEB"/><circle cx="7.5" cy="17" r="1.8" fill="#FBF6E8"/><circle cx="16.5" cy="17" r="1.8" fill="#FBF6E8"/></svg>`,
+        '🏨': `<svg ${s}><path d="M4 19V7l8-3 8 3v12" fill="#F3E6D1"/><path d="M9 19v-5h6v5"/><path d="M9 10h2M13 10h2"/></svg>`,
+        '🏡': `<svg ${s}><path d="M3 11l9-7 9 7" stroke="#B84E39" fill="#F0C7B8"/><path d="M5 10v9h14v-9" fill="#FBF4E4"/><path d="M10 19v-5h4v5" fill="#DCC7A0"/></svg>`,
+        '🍜': `<svg ${s}><path d="M4 11h16c0 5-3.5 8-8 8s-8-3-8-8z" fill="#F5E1BE"/><path d="M7 7l10-3M9 9.5c0-1 1-1.5 1-2.5M13 9.5c0-1 1-1.5 1-2.5"/></svg>`,
+        '🧳': `<svg ${s}><rect x="4" y="7" width="16" height="12" rx="2" fill="#E6CCA0"/><path d="M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2M9 7v12M15 7v12"/></svg>`,
+        '🥪': `<svg ${s}><path d="M4 16l8-11 8 11H4z" fill="#F3D8A8"/><path d="M6.5 13h11" stroke="#5E8C5B"/></svg>`,
+        '🐯': `<svg ${s}><circle cx="12" cy="12" r="7.5" fill="#F6D58D"/><path d="M8.5 10.5l1.5 1M15.5 10.5l-1.5 1M10 15c1 .8 3 .8 4 0M12 4.8v2.4"/></svg>`,
+        '🗼': `<svg ${s}><path d="M9 19l2-12h2l2 12M7 19h10M10 11h4" fill="#DCEEF0"/><circle cx="12" cy="6" r="1.5" fill="#D46B50"/></svg>`,
+        '💙': `<svg ${s}><path d="M12 19s-7-4.5-7-9.2A4 4 0 0112 7a4 4 0 017 2.8C19 14.5 12 19 12 19z" fill="#8DC6CF"/></svg>`,
+        '🍤': `<svg ${s}><path d="M16 7c-4-2-9 1-9 6a5 5 0 007 4.5c2-1 2.5-3 1-4.5s-3.5-1-3.5 1" fill="#F2B48C"/><path d="M16 7l3-2M17 8l2 1"/></svg>`,
+        '🦖': `<svg ${s}><path d="M5 18c2-1 3-3 3-6 0-5 4-8 6-6 1 1 0 3-2 4 3 1 5 4 5 8H5z" fill="#B6CE96"/></svg>`,
+        '🛝': `<svg ${s}><path d="M5 19V7h3v12M8 10c4 0 6 4 11 9h-4c-3-3-5-6-7-6" fill="#E9D6AE"/></svg>`,
+        '✨': `<svg ${s}><path d="M12 4l1.6 4.8L18.5 10l-4.9 1.6L12 16.5l-1.6-4.9L5.5 10l4.9-1.2L12 4z" fill="#FBE39E"/></svg>`,
+        '🍔': `<svg ${s}><path d="M4 12a8 6 0 0116 0H4z" fill="#EAB86E"/><path d="M3.5 14.5h17" stroke="#5A8759" stroke-width="2"/><rect x="4.5" y="16" width="15" height="3" rx="1.2" fill="#EAB86E"/></svg>`,
+        '🍙': `<svg ${s}><path d="M5 17L12 6l7 11a2 2 0 01-1.7 2H6.7A2 2 0 015 17z" fill="#FFFDF5"/><path d="M9 19v-4h6v4" fill="#3B423D"/></svg>`,
+        '🐋': `<svg ${s}><path d="M3 13c3-4 10-5 14-2l4-3v7l-4-2c-4 3-11 4-14 0z" fill="#77B1C2"/><circle cx="8" cy="12" r="0.6" fill="#3A2C21"/></svg>`,
+        '🌿': `<svg ${s}><path d="M5 19c2-7 8-12 14-14-2 6-7 12-14 14z" fill="#A9C68D"/><path d="M5 19L16 8"/></svg>`,
+        '🍍': `<svg ${s}><ellipse cx="12" cy="14" rx="5" ry="6" fill="#ECC060"/><path d="M9 8l3-4 3 4M7 9l4-1M17 9l-4-1" stroke="#4D7E4E"/></svg>`,
+        '🛋️': `<svg ${s}><rect x="5" y="9" width="14" height="6" rx="2" fill="#E6D2B2"/><path d="M3 12v5h18v-5M5 17v2M19 17v2"/></svg>`,
+        '🍲': `<svg ${s}><path d="M4 11h16v3a5 5 0 01-5 5H9a5 5 0 01-5-5v-3z" fill="#EBC5A5"/><path d="M8 8c0-1.5 1-1.5 1-3M12 8c0-1.5 1-1.5 1-3M16 8c0-1.5 1-1.5 1-3"/></svg>`,
+        '🍩': `<svg ${s}><circle cx="12" cy="12" r="7" fill="#E8BE82"/><circle cx="12" cy="12" r="2.3" fill="#FBF6E8"/></svg>`,
+        '🐘': `<svg ${s}><path d="M4 18V9c4-3 10-3 13 0 2 2 2 6 0 9h-2v-5h-3v5H4z" fill="#BAC6A8"/></svg>`,
+        '☕': `<svg ${s}><path d="M5 9h11v5a4 4 0 01-4 4H9a4 4 0 01-4-4V9z" fill="#E6D2B5"/><path d="M16 10h2a2 2 0 010 4h-2M8 6V5M12 6V4.5"/></svg>`,
+        '🧁': `<svg ${s}><path d="M6 12h12l-1.5 7h-9L6 12z" fill="#E6C6A2"/><path d="M5.5 12a3 3 0 013-3 3.5 3.5 0 017 0 3 3 0 013 3" fill="#F3C1BC"/></svg>`,
+        '🎡': `<svg ${s}><circle cx="12" cy="11" r="6.5" fill="#F4E2CC"/><path d="M12 4.5v13M5.5 11h13M8 19l4-8 4 8"/></svg>`,
+        '🌮': `<svg ${s}><path d="M4 16a8 8 0 0116 0H4z" fill="#F2CA74"/><path d="M6 13.5c2-1 4 1 6-1s4 1 6 0" stroke="#5E8C5B"/></svg>`,
+        '🦁': `<svg ${s}><circle cx="12" cy="12" r="7.5" fill="#E8C27A"/><circle cx="12" cy="12.5" r="4.5" fill="#F8E3B8"/><circle cx="10.5" cy="11.5" r="0.7" fill="#3A2C21"/><circle cx="13.5" cy="11.5" r="0.7" fill="#3A2C21"/></svg>`,
+        '🛒': `<svg ${s}><path d="M4 5h2.5l2 10h9l2-7H7.5" fill="#E3ECE3"/><circle cx="9.5" cy="18.5" r="1.3"/><circle cx="16.5" cy="18.5" r="1.3"/></svg>`,
+        '🥩': `<svg ${s}><path d="M5 13c0-4 3.5-7 8-7s6 2 6 5-3 7-8 7-6-2-6-5z" fill="#DC8F7E"/><circle cx="10.5" cy="12" r="1.5" fill="#FBF6E8"/></svg>`,
+        '⛩️': `<svg ${s}><path d="M4 6h16M5.5 10h13M7.5 6v13M16.5 6v13" stroke="#B84E39" stroke-width="2"/></svg>`,
+        '🥐': `<svg ${s}><path d="M5 14c1-5 5-8 10-7s5 6 2 9c-2 2-6-2-7-2s-4 2-5 0z" fill="#EAB86E"/></svg>`,
+        '🏖️': `<svg ${s}><path d="M3 18h18" stroke="#68A8B3"/><path d="M12 18V8M6 10a6 6 0 0112 0H6z" fill="#E8B8A2"/></svg>`,
+        '🍢': `<svg ${s}><path d="M6 18L18 6" /><circle cx="10" cy="14" r="2.2" fill="#E6C39A"/><circle cx="13.5" cy="10.5" r="2.2" fill="#E0A590"/><circle cx="16.5" cy="7.5" r="1.8" fill="#B6CE96"/></svg>`,
+        '🎂': `<svg ${s}><rect x="4" y="12" width="16" height="7" rx="2" fill="#F8D8C8"/><path d="M4 15c2 1.2 4-1.2 6 0s4-1.2 6 0 2-1.2 4 0" stroke="#C0563B"/><path d="M9 12V9M15 12V9"/><circle cx="9" cy="7" r="1" fill="#F7C948" stroke="#C0563B"/><circle cx="15" cy="7" r="1" fill="#F7C948" stroke="#C0563B"/></svg>`,
+        '🎢': `<svg ${s}><path d="M3 17c4-8 6-8 9 0s5-6 9-10" stroke="#5A8E9E"/><path d="M6 17v-3M12 17v-2M18 17V9"/></svg>`,
+        '🛍️': `<svg ${s}><path d="M6 8h12l1 11H5L6 8z" fill="#E9D6BE"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>`,
+        '🥧': `<svg ${s}><path d="M4 13h16l-1.8 5H5.8L4 13z" fill="#E5C089"/><path d="M4.5 13c2-3 13-3 15 0" fill="#D47E5B"/></svg>`,
+        '🏰': `<svg ${s}><path d="M4 19h16M6 19v-7h12v7M4 12h16M7 12l5-5 5 5" fill="#EAC1AE" stroke="#A64834"/></svg>`,
+        '🥞': `<svg ${s}><ellipse cx="12" cy="15.5" rx="7" ry="2.2" fill="#E8C280"/><ellipse cx="12" cy="12" rx="6.5" ry="2.2" fill="#F0D092"/><ellipse cx="12" cy="8.5" rx="6" ry="2.2" fill="#F5DDA6"/><rect x="10.5" y="5.5" width="3" height="2" rx="0.5" fill="#FFFDF5"/></svg>`,
+        '🐟': `<svg ${s}><path d="M4 12c3-4 9-4 13 0-4 4-10 4-13 0z" fill="#8DC0CC"/><path d="M17 12l3.5-3v6L17 12z" fill="#8DC0CC"/><circle cx="7.5" cy="11.5" r="0.6" fill="#3A2C21"/></svg>`,
+        '🔑': `<svg ${s}><circle cx="8" cy="12" r="3.5" fill="#F3DC9E"/><path d="M11.5 12H20M17 12v3M19.5 12v2"/></svg>`,
+        '🏺': `<svg ${s}><path d="M9 5h6M10 5v2c-3 1-4 4-4 7s2 5 6 5 6-2 6-5-1-6-4-7V5" fill="#DFBE9F"/></svg>`,
+        '🦞': `<svg ${s}><path d="M12 6c2.5 2 3 6 0 11-3-5-2.5-9 0-11z" fill="#D87D64"/><path d="M9 8c-2-2-3.5 0-2 2M15 8c2-2 3.5 0 2 2"/></svg>`,
+        '🐠': `<svg ${s}><path d="M4 12c3-5 10-5 13 0-3 5-10 5-13 0z" fill="#F2CA74"/><path d="M17 12l3-3v6l-3-3z" fill="#E39762"/></svg>`,
+        '⛽': `<svg ${s}><rect x="5" y="5" width="9" height="14" rx="1.5" fill="#D9836A"/><rect x="7" y="7.5" width="5" height="3.5" rx="0.5" fill="#FBF6E8"/><path d="M14 9h2a2 2 0 012 2v5a1.5 1.5 0 01-3 0"/></svg>`,
+        '🛫': `<svg ${s}><path d="M3 16l18-5-3-2-5 1-5-4-2 1 3 4-5 1-2-1.5-1 1 2 4.5z" fill="#DCEEF0"/><path d="M4 19h16"/></svg>`
+      };
+      return map[rawEmoji] || `<span class="text-sm leading-none">${rawEmoji}</span>`;
+    }
+
+    // ------------------------------------------------------------------
+    // 3. Family Avatar Stickers (媽媽已同步換成長髮)
+    // ------------------------------------------------------------------
+    const FAMILY_MEMBERS = [
+      {
+        name: '爸爸', role: '主駕駛・領航員', bg: '#EAEFE2', border: '#4D6145',
+        svg: `<svg viewBox="0 0 40 40" class="w-9 h-9 flex-shrink-0"><circle cx="20" cy="20" r="18.2" fill="#E3ECDB" stroke="#3A271B" stroke-width="1.3"/><path d="M8 35 C9 28, 15 26.5, 20 26.5 C25 26.5, 31 28, 32 35" fill="#6D7A58" stroke="#3A271B" stroke-width="1.2"/><path d="M18.2 26.8 L18.2 33 M21.8 26.8 L21.8 33" stroke="#454E37" stroke-width="0.9"/><circle cx="20" cy="29.4" r="0.8" fill="#E8DFC8"/><circle cx="20" cy="32" r="0.8" fill="#E8DFC8"/><circle cx="20" cy="19.5" r="8.6" fill="#F6C99E" stroke="#3A271B" stroke-width="1.15"/><path d="M10.4 17.5 C9.8 10.2, 16.5 6.8, 22.8 8.2 C27.8 9.2, 30.8 13, 29.4 18 C27.2 14.5, 23 12.2, 18.8 13.8 C15 12.6, 12.2 15, 10.4 17.5Z" fill="#2E2622" stroke="#241914" stroke-width="0.9" stroke-linejoin="round"/><path d="M13 15.8 Q15.5 14.5 18 15.6 M22 15.6 Q24.5 14.5 27 15.8" stroke="#2E2622" stroke-width="1.35" fill="none" stroke-linecap="round"/><rect x="12" y="16.8" width="6.8" height="4.8" rx="1.6" fill="rgba(255,252,244,0.22)" stroke="#5E4636" stroke-width="1.3"/><rect x="21.2" y="16.8" width="6.8" height="4.8" rx="1.6" fill="rgba(255,252,244,0.22)" stroke="#5E4636" stroke-width="1.3"/><line x1="18.8" y1="18.8" x2="21.2" y2="18.8" stroke="#5E4636" stroke-width="1.25"/><circle cx="15.5" cy="19.2" r="1.1" fill="#2D1E15"/><circle cx="24.5" cy="19.2" r="1.1" fill="#2D1E15"/><path d="M15.8 23.4 Q20 26.8 24.2 23.4 Z" fill="#FFFDF6" stroke="#3A271B" stroke-width="1.05" stroke-linejoin="round"/></svg>`
+      },
+      {
+        name: '媽媽', role: '副駕駛・總管家', bg: '#FBF0E4', border: '#B85A3F',
+        svg: `<svg viewBox="0 0 40 40" class="w-9 h-9 flex-shrink-0"><circle cx="20" cy="20" r="18.2" fill="#FBECE1" stroke="#3A271B" stroke-width="1.3"/><path d="M10.2 20 C9.6 9.5, 30.4 9.5, 29.8 20 L31.6 34.2 C27 35.8, 13 35.8, 8.4 34.2 Z" fill="#5A3D2B" stroke="#2D1E15" stroke-width="0.95" stroke-linejoin="round"/><path d="M11.2 35 C12.2 28.8, 15.5 27, 20 27 C24.5 27, 27.8 28.8, 28.8 35" fill="#EDE4D5" stroke="#3A271B" stroke-width="1.15"/><path d="M15.2 27.8 L15.2 34.5 M17.6 27.2 L17.6 34.5 M22.4 27.2 L22.4 34.5 M24.8 27.8 L24.8 34.5" stroke="#D1C4B0" stroke-width="0.7"/><circle cx="20" cy="19.6" r="8" fill="#F8D2B0" stroke="#3A271B" stroke-width="1.1"/><path d="M11.6 18.2 C12.2 10.6, 27.8 10.6, 28.4 18.2 C25.6 15.2, 23 14.2, 20 15.4 C17 14, 14.4 15.4, 11.6 18.2Z" fill="#5A3D2B" stroke="#2D1E15" stroke-width="0.75"/><path d="M11.8 17.8 C10.8 22.5, 11.2 28.5, 13 33.2 M28.2 17.8 C29.2 22.5, 28.8 28.5, 27 33.2" stroke="#5A3D2B" stroke-width="2.1" fill="none" stroke-linecap="round"/><path d="M14.6 18.8 Q16.3 17.5 17.8 18.8 M22.2 18.8 Q23.7 17.5 25.4 18.8" stroke="#3A271B" stroke-width="1.25" fill="none" stroke-linecap="round"/><circle cx="13.8" cy="21.4" r="1.4" fill="#EA9B8A" opacity="0.65"/><circle cx="26.2" cy="21.4" r="1.4" fill="#EA9B8A" opacity="0.65"/><path d="M16.2 23.2 Q20 26.8 23.8 23.2 Z" fill="#FFFDF6" stroke="#3A271B" stroke-width="1" stroke-linejoin="round"/></svg>`
+      },
+      {
+        name: '嫙', role: '元氣大姊', bg: '#F2ECF7', border: '#7D6FA0',
+        svg: `<svg viewBox="0 0 40 40" class="w-9 h-9 flex-shrink-0"><circle cx="20" cy="20" r="18.2" fill="#F3EEF8" stroke="#3A271B" stroke-width="1.3"/><path d="M9.8 21 C9.5 9.8, 30.5 9.8, 30.2 21 L31.2 33 L8.8 33 Z" fill="#322723" stroke="#241B18" stroke-width="0.9"/><path d="M12 35 C12.6 29.2, 15.5 27.2, 20 27.2 C24.5 27.2, 27.4 29.2, 28 35" fill="#F6EFDD" stroke="#3A271B" stroke-width="1.1"/><path d="M12.5 28.8 L14 27.5 M27.5 28.8 L26 27.5" stroke="#B6A8CE" stroke-width="1.8"/><circle cx="17" cy="31.5" r="1.6" fill="#B6A8CE"/><circle cx="22.8" cy="30.6" r="1.5" fill="#F0D875"/><circle cx="20" cy="20" r="7.8" fill="#FAD7B8" stroke="#3A271B" stroke-width="1.05"/><path d="M12.2 18.2 C12.5 11.2, 27.5 11.2, 27.8 18.2 C25.2 15.5, 22.8 16.5, 20 14.5 C17.5 16.6, 14.8 15.6, 12.2 18.2Z" fill="#322723"/><circle cx="16.8" cy="20" r="1.25" fill="#2A1D15"/><circle cx="23.2" cy="20" r="1.25" fill="#2A1D15"/><circle cx="16.4" cy="19.6" r="0.38" fill="#FFF"/><circle cx="22.8" cy="19.6" r="0.38" fill="#FFF"/><circle cx="14.2" cy="22.1" r="1.35" fill="#EE9E90" opacity="0.55"/><circle cx="25.8" cy="22.1" r="1.35" fill="#EE9E90" opacity="0.55"/><path d="M17.4 24 Q20 25.9 22.6 24" stroke="#8C4838" stroke-width="1.25" fill="none" stroke-linecap="round"/></svg>`
+      },
+      {
+        name: '芩', role: '小探險家', bg: '#FDF3C9', border: '#C9962B',
+        svg: `<svg viewBox="0 0 40 40" class="w-9 h-9 flex-shrink-0"><circle cx="20" cy="20" r="18.2" fill="#FCF3CE" stroke="#3A271B" stroke-width="1.3"/><path d="M9.6 22 C8.8 10.2, 31.2 10.2, 30.4 22 C31 27, 29.5 31, 28 33 L12 33 C10.5 31, 9 27, 9.6 22Z" fill="#382A24" stroke="#241B18" stroke-width="0.9"/><path d="M11.6 35 C12.4 29, 15.5 27.2, 20 27.2 C24.5 27.2, 27.6 29, 28.4 35" fill="#F8E99E" stroke="#3A271B" stroke-width="1.15"/><circle cx="20" cy="20.2" r="8" fill="#F9D4B4" stroke="#3A271B" stroke-width="1.05"/><path d="M11.8 18.8 C12.2 11.2, 27.8 11.2, 28.2 18.8 C25.8 16, 22.8 17.2, 20.6 14.5 C18 17.2, 14.6 15.8, 11.8 18.8Z" fill="#382A24"/><circle cx="16.6" cy="20.2" r="1.45" fill="#2A1D15"/><circle cx="23.4" cy="20.2" r="1.45" fill="#2A1D15"/><circle cx="16.1" cy="19.7" r="0.48" fill="#FFF"/><circle cx="22.9" cy="19.7" r="0.48" fill="#FFF"/><circle cx="13.8" cy="22.4" r="1.7" fill="#ED8F82" opacity="0.72"/><circle cx="26.2" cy="22.4" r="1.7" fill="#ED8F82" opacity="0.72"/><path d="M17.2 23.8 Q20 27.4 22.8 23.8 Z" fill="#D46E62" stroke="#3A271B" stroke-width="1" stroke-linejoin="round"/></svg>`
+      },
+      {
+        name: '喬', role: '快樂小寶貝', bg: '#FDF0CF', border: '#B57B2C',
+        svg: `<svg viewBox="0 0 40 40" class="w-9 h-9 flex-shrink-0"><circle cx="20" cy="20" r="18.2" fill="#FCF0D2" stroke="#3A271B" stroke-width="1.3"/><path d="M11.2 35 C12 29, 15.5 27.6, 20 27.6 C24.5 27.6, 28 29, 28.8 35" fill="#F6E59B" stroke="#3A271B" stroke-width="1.15"/><path d="M16.2 27.8 L20 30.2 L23.8 27.8" fill="#FAF2CC" stroke="#3A271B" stroke-width="0.9"/><circle cx="20" cy="20.8" r="8.2" fill="#FAD7B9" stroke="#3A271B" stroke-width="1.1"/><path d="M11.8 19.6 C11.8 11.4, 28.2 11.4, 28.2 19.6 C26 16.5, 23 16.2, 20.4 17 C17.8 15.5, 14.5 16.4, 11.8 19.6Z" fill="#4C3526" stroke="#2D1E15" stroke-width="0.8"/><circle cx="16.8" cy="21" r="1.4" fill="#2A1D15"/><circle cx="23.2" cy="21" r="1.4" fill="#2A1D15"/><circle cx="16.4" cy="20.5" r="0.45" fill="#FFF"/><circle cx="22.8" cy="20.5" r="0.45" fill="#FFF"/><circle cx="13.8" cy="22.8" r="1.8" fill="#F09486" opacity="0.72"/><circle cx="26.2" cy="22.8" r="1.8" fill="#F09486" opacity="0.72"/><path d="M17.5 24.4 Q20 27.3 22.5 24.4 Z" fill="#D77667" stroke="#3A271B" stroke-width="0.95" stroke-linejoin="round"/></svg>`
+      }
+    ];
+
+    // ------------------------------------------------------------------
+    // 4. Complete 9-Day Itinerary (v4.3 Finalized + 5-Zone Live Weather)
+    // ------------------------------------------------------------------
+    const DAYS = [
+      {
+        day: 1, isoDate: '2026-12-27', region: 'naha', regionLabel: '那霸',
+        date: '12/27', weekday: '日', shortTitle: '抵達那霸',
+        title: '抵達那霸・取車・先吃暖暮再回飯店',
+        subtitle: '飛往碧海藍天，領車後先吃暖暮拉麵再入住休息',
+        themeColor: '#277494',
+        stay: '那霸西旅店 (NAHA-WEST INN)',
+        regionJa: '那覇市',
+        weather: { icon: '☁️', label: '陰', temp: '13°–15°C', rain: '30%', tip: '偏涼防風外套・偶飄雨', refSource: '參考' },
+        routeStops: [P.airport, P.ots, P.danbo, P.nahaWest],
+        items: [
+          {
+            time: '11:45–12:00', icon: '🏡', title: '住家：綠海都心 出發',
+            noPlaceLink: true,
+            desc: '由台南永康走國道 1 號前往高雄小港機場（車程約 47–70 分鐘，已含週末車流緩衝）。\n建議抵達機場時間：13:00–13:20（CI132 15:50 起飛前約 2.5 小時）。',
+            alarm: '最晚 12:15 務必離開綠海都心（自行開車進場停車建議別晚於 12:00 出發）！'
+          },
+          {
+            time: '13:00–15:50', icon: '🧳', title: '抵達高雄國際機場・報到託運',
+            place: P.khhAirport,
+            desc: '辦理華航 CI132 登機與行李託運（建議先於 12/25 15:50 後完成線上報到），帶好 5 本護照、駕照正本與紙本日文譯本原件。',
+            legBefore: { from: P.lyuhai, to: P.khhAirport, mode: 'driving', type: 'highway', label: '60.4 km｜約 47–70 分鐘' }
+          },
+          {
+            time: '15:50–18:30', icon: '✈️', title: '華航 CI132｜高雄 → 那霸機場',
+            jpText: '那覇空港',
+            place: P.airport,
+            desc: '台灣時間 15:50 起飛 → 日本時間 18:30 抵達那霸機場國際航廈（已訂免費嬰兒餐 1 份）。',
+            tags: ['CI132', 'A321neo']
+          },
+          {
+            time: '18:30–19:00', icon: '🛃', title: '那霸機場入境通關＆領行李',
+            jpText: '那覇空港 国際線',
+            place: P.airport,
+            desc: '走自動通關也記得確認取得「上陸許可」貼紙或印章；完成後依「国内線ターミナル / Domestic」指標走往國內線 1F 4 號出口 10A 等 OTS 接駁車。',
+            infoButtons: [{ icon: '🗺️', label: '4號出口10A動線圖', modalKey: 'nahaAirport10A' }],
+            alarm: '請在 18:55 前抵達國內線 4 號出口 10A，銜接 19:00 OTS 取車接駁！'
+          },
+          {
+            time: '19:00–20:10', icon: '🚐', title: 'OTS 臨空豐崎營業所取車',
+            jpText: 'OTS臨空豊崎営業所',
+            place: P.ots,
+            desc: '備妥夫妻護照、台灣駕照正本、紙本日文譯本原件與主預約人信用卡（現場刷 ¥219,040），確認後向 ISOFIX 座椅與 Junior 座椅。',
+            legBefore: { from: P.airport, to: P.ots, mode: 'driving', type: 'bus', label: '接駁車約 15–20 分鐘' }
+          },
+          {
+            time: '20:30–21:20', icon: '🍜', title: '晚餐：暖暮拉麵 那霸牧志店 / 開南店',
+            jpText: '暖暮 那覇牧志店 / 烈火ラーメン暖暮',
+            place: P.danbo,
+            desc: '取車後順路直接吃晚餐，吃完再回飯店放行李可提早休息。依現場車位與體力選牧志店或開南店；行李請妥善放於後車廂勿顯眼外露。\n備案：Union 24H 超市／便利商店買熟食回房。',
+            legBefore: { from: P.ots, to: P.danbo, mode: 'driving', type: 'car', label: '9.8 km｜約 18 分鐘' },
+            extraLinks: [
+              { label: '開南店', url: buildPlaceUrl(P.danboKainan.name, P.danboKainan.id) }
+            ]
+          },
+          {
+            time: '21:30', icon: '🏨', title: '辦理入住：那霸西旅店',
+            jpText: 'NAHA-WEST INN',
+            place: P.nahaWest,
+            desc: '飯店車位先到先得，較晚抵達如遇滿位請點下方圖示查詢周邊投幣停車場。',
+            infoButtons: [{ icon: '🅿️', label: '周邊停車場說明', modalKey: 'nahaWestParking' }],
+            legBefore: { from: P.danbo, to: P.nahaWest, mode: 'driving', type: 'car', label: '2 km｜約 6–10 分鐘' }
+          }
+        ]
+      },
+      {
+        day: 2, isoDate: '2026-12-28', region: 'kouri', regionLabel: '古宇利',
+        date: '12/28', weekday: '一', shortTitle: '古宇利・名護',
+        title: '沖縄市布章 → 古宇利島 → 名護鳳梨園',
+        subtitle: '年前最後營業日順路買臂章，一路向北看海、鳳梨園與公園放電',
+        themeColor: '#4D6145',
+        stay: '名護麗塔中山飯店 (Lieta Nakayama・連住 2 晚)',
+        regionJa: '今帰仁村',
+        weather: { icon: '🌤️', label: '陰轉晴', temp: '12°–18°C', rain: '30%', tip: '早晚涼洋蔥穿・海邊留意風', refSource: '參考' },
+        routeStops: [P.nahaWest, P.manmaru, P.tigerPatch, P.kouriTower, P.kouriShrimp, P.heartRock, P.pineapple, P.park21, P.awNago, P.lieta],
+        items: [
+          {
+            time: '07:00', icon: '🧳', title: '那霸西旅店 退房出發',
+            jpText: 'NAHA-WEST INN',
+            place: P.nahaWest,
+            desc: '行李上車（最晚須於 11:00 前退房）。'
+          },
+          {
+            time: '07:05–08:00', icon: '🥪', title: '早餐：甘味處 萬丸 那霸泉崎店',
+            jpText: '甘味処 万丸 那覇泉崎店',
+            place: P.manmaru,
+            desc: '週一至五 07:00–15:00，店旁車位僅限輕型車，8 人座需停周邊收費停車場。當天看情況二選一：\n• 方案 A｜快速內用（07:05–08:00）：坐著吃熱食、順便上完廁所再上路，較舒服也不會在車內掉屑。\n• 方案 B｜外帶車上吃（07:05–07:25）：想多睡或趕時間，派一位大人進去外帶較乾爽的三明治（現做仍需等約 10–15 分鐘）。',
+            alarm: '務必於 08:15 前離開萬丸（走國道 330 號接沖繩自動車道，過路費約 ¥500），確保 09:00 準時趕上老虎布章開門！',
+            legBefore: { from: P.nahaWest, to: P.manmaru, mode: 'driving', type: 'car', label: '950 m｜約 4 分鐘' }
+          },
+          {
+            time: '09:00–09:30', icon: '🐯', title: '老虎刺繡布章專賣店 採買現貨',
+            jpText: 'Tiger Patch Embroidery・パッチショップ タイガーエンブ',
+            place: P.tigerPatch,
+            desc: '週一至六 09:00–18:00（12/29–1/3 年末年始公休，今日為年前最後營業日）。請停至指定「アベニュー共同駐車場」（中央 4-10-10），出發前確認週一 09:00 開放與自備零錢。',
+            legBefore: { from: P.manmaru, to: P.tigerPatch, mode: 'driving', type: 'highway', label: '24.7 km｜約 40 分鐘（過路費約 ¥500）' },
+            extraLinks: [
+              { label: 'アベニュー共同駐車場', url: 'https://maps.app.goo.gl/vqmwCW3gBs7WEVSM8?g_st=al' }
+            ]
+          },
+          {
+            time: '10:40–11:55', icon: '🗼', title: '古宇利海洋塔',
+            jpText: '古宇利オーシャンタワー',
+            place: P.kouriTower,
+            desc: '坐上自動高爾夫球車上塔俯瞰超藍古宇利大橋！\n🚻 一路向北廁所補給：高速公路可停「中城 PA（下行）」、「伊芸 SA（下行・主力大休息站，商店 08:00–20:00）」與「許田休息站」；平面道路可轉進超商借廁所。',
+            legBefore: { from: P.tigerPatch, to: P.kouriTower, mode: 'driving', type: 'highway', label: '65 km｜約 1 小時 6 分' },
+            extraLinks: [
+              { label: '中城 PA (下行)', url: buildPlaceUrl(P.nakagusukuPa.name, P.nakagusukuPa.id) },
+              { label: '伊芸 SA (下行)', url: buildPlaceUrl(P.igeiSa.name, P.igeiSa.id) },
+              { label: '許田休息站', url: buildPlaceUrl(P.kyoda.name, P.kyoda.id) }
+            ]
+          },
+          {
+            time: '12:00–13:10', icon: '🍤', title: '午餐：古宇利蝦蝦飯',
+            jpText: 'KOURI SHRIMP 古宇利シュリンプ',
+            place: P.kouriShrimp,
+            desc: '每日 11:00–16:00，先吃飽再帶孩子去沙灘看心形岩比較有體力！',
+            legBefore: { from: P.kouriTower, to: P.kouriShrimp, mode: 'driving', type: 'car', label: '約 5 分鐘' }
+          },
+          {
+            time: '13:15–13:50', icon: '💙', title: '心形岩（蒂努海灘）',
+            jpText: 'ハートロック',
+            place: P.heartRock,
+            desc: '24 小時開放，走一小段礁岩路拍照吹海風，帶 1 歲弟弟建議用揹巾或大人抱。',
+            legBefore: { from: P.kouriShrimp, to: P.heartRock, mode: 'driving', type: 'car', label: '約 6 分鐘' }
+          },
+          {
+            time: '14:20–15:50', icon: '🍍', title: '名護鳳梨園',
+            jpText: 'ナゴパイナップルパーク',
+            place: P.pineapple,
+            desc: '平時 10:00–18:00（出發前再確認年末年始公告）；搭自動鳳梨車、動線平緩且多有遮蔽，離 Lieta Nakayama 僅約 5 分鐘，累了可先回房休息。沿途經過御菓子御殿 名護店（09:00–18:00），想上廁所或買紅芋塔可免費短停約 15–20 分鐘。',
+            legBefore: { from: P.heartRock, to: P.pineapple, mode: 'driving', type: 'car', label: '約 25–30 分鐘' },
+            extraLinks: [
+              { label: '御菓子御殿 名護店(順停)', url: buildPlaceUrl(P.okashiGoten.name, P.okashiGoten.id) }
+            ]
+          },
+          {
+            time: '16:05–17:20', icon: '🛝', title: '21 世紀之森公園 放電',
+            jpText: '21世紀の森公園',
+            place: P.park21,
+            desc: '週一 09:00–21:00，日落約 17:45，備防風外套與替換衣物；順路點心：Blue Seal 名護店（10:00–21:00）。',
+            legBefore: { from: P.pineapple, to: P.park21, mode: 'driving', type: 'car', label: '約 10–15 分鐘' },
+            extraLinks: [
+              { label: 'Blue Seal 名護店', url: buildPlaceUrl(P.bsNago.name, P.bsNago.id) }
+            ]
+          },
+          {
+            time: '17:20–17:40', icon: '✨', title: '明見露台 傍晚點燈散步',
+            jpText: 'あけみおテラス',
+            place: P.akemio,
+            desc: '位於 21 世紀之森公園內，欣賞冬日傍晚的點燈氣氛（園內步行免挪車）。',
+            legBefore: { from: P.park21, to: P.akemio, mode: 'walking', type: 'walk', label: '園內步行約 3 分鐘' }
+          },
+          {
+            time: '17:40–18:55', icon: '🍔', title: '晚餐：A&W 美式漢堡 名護 21 世紀之森公園店',
+            jpText: 'A&W名護21世紀の森公園店',
+            place: P.awNago,
+            desc: '營業至 20:00（無得來速、車上點餐與手機點餐）。備案：逾 19:30 或小孩累睡改 A&W Nago Store（06:00–01:00）得來速外帶；客滿可轉同棟其他餐廳。',
+            legBefore: { from: P.akemio, to: P.awNago, mode: 'walking', type: 'walk', label: '步行約 100 m' }
+          },
+          {
+            time: '19:05', icon: '🏡', title: '入住：名護麗塔中山飯店（第 1 晚）',
+            jpText: 'Lieta Nakayama',
+            place: P.lieta,
+            desc: '84㎡ 大空間附洗烘衣機，把這兩天的衣服輕鬆洗乾淨。',
+            legBefore: { from: P.awNago, to: P.lieta, mode: 'driving', type: 'car', label: '4.4 km｜約 8 分鐘' }
+          }
+        ]
+      },
+      {
+        day: 3, isoDate: '2026-12-29', region: 'motobu', regionLabel: '本部',
+        date: '12/29', weekday: '二', shortTitle: '美麗海水族館',
+        title: '美麗海水族館・備瀨・採買 → 阿古豬',
+        subtitle: '跟鯨鯊打招呼，順路補水果麵包，傍晚大吃名護阿古豬涮涮鍋',
+        themeColor: '#277494',
+        stay: '名護麗塔中山飯店 (Lieta Nakayama・第 2 晚)',
+        regionJa: '本部町',
+        weather: { icon: '🌤️', label: '晴時多雲', temp: '13°–20°C', rain: '20%', tip: '晴暖微涼備外套・海豚秀風大', refSource: '參考' },
+        routeStops: [P.lieta, P.camelMotobu, P.churaumi, P.bise, P.kanehide, P.pancholina, P.chabu, P.lieta],
+        items: [
+          {
+            time: '07:50', icon: '🏡', title: '名護麗塔中山飯店 出發',
+            jpText: 'Lieta Nakayama',
+            place: P.lieta,
+            desc: '準備前往本部町外帶早餐與美麗海水族館。'
+          },
+          {
+            time: '08:15–08:55', icon: '🥪', title: '外帶早餐：CAMEL 本部 1 號店',
+            jpText: 'CAMEL SANDWICH & SMOOTHIE',
+            place: P.camelMotobu,
+            desc: '12/29（二）年末特別縮短營業 07:00–13:30（IG @camel_okinawa 公告年末不公休）；建議外帶於車上或水族館戶外廣場享用（展館內禁止飲食），備案：豬肉蛋飯糰 本部町店。',
+            legBefore: { from: P.lieta, to: P.camelMotobu, mode: 'driving', type: 'car', label: '12.6 km｜約 22 分鐘' },
+            extraLinks: [
+              { label: '豬肉蛋飯糰本部(備案)', url: buildPlaceUrl(P.potama.name, P.potama.id) }
+            ]
+          },
+          {
+            time: '09:00–13:00', icon: '🐋', title: '沖繩美麗海水族館＆午餐',
+            jpText: '沖縄美ら海水族館',
+            place: P.churaumi,
+            desc: '黑潮之海大水槽＋海豚秀；實玩 3.5–4 小時（含館內午餐），若未逛夠順延至 13:30–14:00 出發也不影響晚餐訂位。午餐於 Ocean Blue / Inoh 依現場排隊決定。',
+            infoButtons: [{ icon: '🐬', label: '表演時間表', modalKey: 'churaumiShows' }],
+            legBefore: { from: P.camelMotobu, to: P.churaumi, mode: 'driving', type: 'car', label: '2.9 km｜約 7 分鐘' }
+          },
+          {
+            time: '13:15–14:30', icon: '🌿', title: '備瀨福木林道 散步',
+            jpText: '備瀬のフクギ並木',
+            place: P.bise,
+            desc: '冬日午後斜陽穿過樹蔭最舒服。避雷提醒：Blue Seal 備瀨福木林道店（フクギ並木店）週二公休。',
+            legBefore: { from: P.churaumi, to: P.bise, mode: 'driving', type: 'car', label: '1.6 km｜約 6 分鐘' }
+          },
+          {
+            time: '14:45–15:30', icon: '🛒', title: '採買補給：金秀超市 美麗海市場',
+            jpText: 'タウンプラザかねひで 美ら海市場',
+            place: P.kanehide,
+            desc: '每日 07:00–23:00，大車好停、生鮮水果划算。備案：若需補買衣物／藥妝才改去永旺名護店（08:00–23:00）；若 12/28 因雨錯過鳳梨園或 21 世紀之森公園，可用 14:45–17:00 補跑（scape general store 週二公休）。',
+            legBefore: { from: P.bise, to: P.kanehide, mode: 'driving', type: 'car', label: '回名護必經・順路採買' },
+            extraLinks: [
+              { label: '永旺名護店(備案)', url: buildPlaceUrl(P.aeonNago.name, P.aeonNago.id) },
+              { label: 'Blue Seal 名護店', url: buildPlaceUrl(P.bsNago.name, P.bsNago.id) }
+            ]
+          },
+          {
+            time: '15:30–16:00', icon: '🥐', title: '順停：PANCHORI-NA 麵包店',
+            jpText: 'パンチョリーナ 名護',
+            place: P.pancholina,
+            desc: '週一至五 07:00–19:00（週六日公休）；買來可當 Day 4 退房前早餐或車上點心（下午熱門品項易完售，12/30 前確認年末休店）。順路點心：Blue Seal 名護店（10:00–21:00）。',
+            legBefore: { from: P.kanehide, to: P.pancholina, mode: 'driving', type: 'car', label: '往名護市區順路' },
+            extraLinks: [
+              { label: 'Blue Seal 名護店', url: buildPlaceUrl(P.bsNago.name, P.bsNago.id) }
+            ]
+          },
+          {
+            time: '16:00–17:45', icon: '🛋️', title: '回名護麗塔中山飯店休息整理',
+            jpText: 'Lieta Nakayama',
+            place: P.lieta,
+            desc: '提早回房充電整理、洗衣服，讓孩子休息準備吃大餐。',
+            alarm: '最晚 17:45 務必離開飯店出發，避免錯過 18:00 訂位！',
+            legBefore: { from: P.pancholina, to: P.lieta, mode: 'driving', type: 'car', label: '返回飯店休息' }
+          },
+          {
+            time: '18:00–20:00', icon: '🍲', title: '【已訂位】查布阿古豬涮涮鍋 名護店',
+            jpText: 'ちゃぁぶ～名護店',
+            place: P.chabu,
+            desc: '已訂位（預約碼見離線 PDF）｜5 位（含孩童 3 位）｜用餐限 2 小時，當天未告知取消罰 ¥4,000／人。',
+            legBefore: { from: P.lieta, to: P.chabu, mode: 'driving', type: 'car', label: '3.4 km｜約 7 分鐘' }
+          },
+          {
+            time: '20:10', icon: '🏡', title: '返回名護麗塔中山飯店（第 2 晚）',
+            jpText: 'Lieta Nakayama',
+            place: P.lieta,
+            legBefore: { from: P.chabu, to: P.lieta, mode: 'driving', type: 'car', label: '3.4 km｜約 7 分鐘' }
+          }
+        ]
+      },
+      {
+        day: 4, isoDate: '2026-12-30', region: 'onna', regionLabel: '恩納', regionJa: '恩納村',
+        date: '12/30', weekday: '三', shortTitle: '恩納・美國村',
+        title: '許田・萬座毛・讀谷 → 北谷美國村',
+        subtitle: '沿著西海岸一路南下看海、喝咖啡與逛美國村',
+        themeColor: '#C0563B',
+        stay: '北谷門巴公寓酒店 (Monpa・1 晚)',
+        weather: { icon: '⛅', label: '晴轉陰', temp: '16°–21°C', rain: '40%', tip: '微涼備摺疊傘・海邊風強', refSource: '參考' },
+        routeStops: [P.lieta, P.kyoda, P.manzamo, P.kintuki, P.banta, P.minatogawa, P.monpa, P.kijimuna],
+        items: [
+          {
+            time: '09:15', icon: '🧳', title: '名護麗塔中山飯店 退房出發',
+            jpText: 'Lieta Nakayama',
+            place: P.lieta,
+            desc: '最晚須於 10:00 前完成退房。'
+          },
+          {
+            time: '09:30–10:15', icon: '🍩', title: '許田休息站',
+            jpText: '道の駅 許田',
+            place: P.kyoda,
+            desc: '買三矢本舖開口笑沙翁、海蘊天婦羅等點心當早餐與車上補給。',
+            legBefore: { from: P.lieta, to: P.kyoda, mode: 'driving', type: 'car', label: '約 12 分鐘' }
+          },
+          {
+            time: '10:45–11:30', icon: '🐘', title: '萬座毛 觀景',
+            jpText: '万座毛',
+            place: P.manzamo,
+            desc: '走海景步道看大象岩，風大記得幫孩子加外套。雨天備案：嘉手納賞機展望台（道の駅かでな，08:30–22:00）。',
+            legBefore: { from: P.kyoda, to: P.manzamo, mode: 'driving', type: 'car', label: '約 28 分鐘' },
+            extraLinks: [
+              { label: '嘉手納展望台(雨備)', url: buildPlaceUrl(P.kadenaDeck.name, P.kadenaDeck.id) }
+            ]
+          },
+          {
+            time: '11:45–12:45', icon: '🍜', title: '午餐：金月蕎麥麵 讀谷本店',
+            jpText: '金月そば 読谷本店',
+            place: P.kintuki,
+            desc: '沖繩麵人氣名店，早點到較好停車。備案：海濱美式餐廳（Seaside 嘉手納，週三至五 10:30–21:00，空間寬敞好停）。',
+            legBefore: { from: P.manzamo, to: P.kintuki, mode: 'driving', type: 'car', label: '約 15 分鐘' },
+            extraLinks: [
+              { label: 'Seaside 嘉手納(備案)', url: buildPlaceUrl(P.seaside.name, P.seaside.id) }
+            ]
+          },
+          {
+            time: '13:00–14:15', icon: '☕', title: '星野海景咖啡館 看海休息',
+            jpText: 'BANTA CAFE',
+            place: P.banta,
+            desc: '斷崖海景咖啡廳（2026/12/26–2027/1/3 提早 08:00 開門，最後點餐為日落）。遇雨建議優先搶室內沙發長廊「ごろごろラウンジ」，其次大屋根デッキ半戶外區（露台區濕滑且較不便推車）。',
+            legBefore: { from: P.kintuki, to: P.banta, mode: 'driving', type: 'car', label: '約 12 分鐘' }
+          },
+          {
+            time: '14:55–16:15', icon: '🧁', title: '港川外人住宅 散步甜點',
+            jpText: '港川ステイツサイドタウン',
+            place: P.minatogawa,
+            desc: '色彩繽紛的小屋街道，逛 Houki Boshi 可麗露與 oHacorte 水果塔。雨天備案：嘉手納賞機展望台（道の駅かでな）。',
+            legBefore: { from: P.banta, to: P.minatogawa, mode: 'driving', type: 'car', label: '約 35 分鐘' },
+            extraLinks: [
+              { label: '嘉手納展望台(雨備)', url: buildPlaceUrl(P.kadenaDeck.name, P.kadenaDeck.id) }
+            ]
+          },
+          {
+            time: '16:35–17:00', icon: '🏨', title: '入住：北谷門巴公寓酒店',
+            jpText: 'コンドミニアムホテル モンパ',
+            place: P.monpa,
+            desc: '櫃台另付 11 歲孩童 ¥4,000（＋住宿稅）；已確認併床與加嬰兒床。車位先到先得。',
+            legBefore: { from: P.minatogawa, to: P.monpa, mode: 'driving', type: 'car', label: '約 20 分鐘' }
+          },
+          {
+            time: '17:00–18:00', icon: '🎡', title: '美濱美國村 逛街看夕陽',
+            jpText: '美浜アメリカンビレッジ',
+            place: P.americanVil,
+            desc: '從飯店步行就能逛街看冬季燈飾。順路備案：SOHO 美式選物（11:00–20:00）；順路點心：Blue Seal 美國村／Depot Island／Seaside 店（皆 11:00–21:00）。',
+            legBefore: { from: P.monpa, to: P.americanVil, mode: 'walking', type: 'walk', label: '步行約 3 分鐘' },
+            extraLinks: [
+              { label: 'SOHO 選物', url: buildPlaceUrl(P.soho.name, P.soho.id) },
+              { label: 'Blue Seal 美國村', url: buildPlaceUrl(P.bsAmVil.name, P.bsAmVil.id) },
+              { label: 'Blue Seal Depot', url: buildPlaceUrl(P.bsDepot.name, P.bsDepot.id) },
+              { label: 'Blue Seal Seaside', url: buildPlaceUrl(P.bsDepotSea.name, P.bsDepotSea.id) }
+            ]
+          },
+          {
+            time: '18:00–19:00', icon: '🌮', title: '晚餐：塔可飯咖啡 基吉姆納',
+            jpText: 'Taco Rice Cafe Kijimuna・きじむなぁ',
+            place: P.kijimuna,
+            desc: '人氣歐姆蛋塔可飯！備案：HAMA 壽司 北谷伊平店（10:00–24:00）。',
+            legBefore: { from: P.americanVil, to: P.kijimuna, mode: 'walking', type: 'walk', label: '園區內步行' },
+            extraLinks: [
+              { label: 'HAMA 壽司北谷', url: buildPlaceUrl(P.hamasushi.name, P.hamasushi.id) }
+            ]
+          }
+        ]
+      },
+      {
+        day: 5, isoDate: '2026-12-31', region: 'chatan', regionLabel: '北谷', regionJa: '北谷町',
+        date: '12/31', weekday: '四', shortTitle: '來客夢・跨年',
+        title: '永旺來客夢整天 → 燒肉・跨年',
+        subtitle: '雨備滿分一站到底，採買完入住開南、晚上燒肉與跨年',
+        themeColor: '#D18F3B',
+        stay: '開南公寓 1107（連住 4 晚）',
+        weather: { icon: '🌧️', label: '陰轉雨', temp: '19°–25°C', rain: '70%', tip: '偏暖備傘・推車雨罩', refSource: '參考' },
+        routeStops: [P.monpa, P.potamaChatan, P.rycom, P.kainan, P.motobu, P.naminoueSh],
+        items: [
+          {
+            time: '08:40', icon: '🧳', title: '北谷門巴公寓酒店 退房出發',
+            jpText: 'コンドミニアムホテル モンパ',
+            place: P.monpa,
+            desc: '提早退房留出外帶早餐時間（最晚須於 10:00 前完成退房）。'
+          },
+          {
+            time: '08:50–09:15', icon: '🍙', title: '外帶早餐：豬肉蛋飯糰 北谷店',
+            jpText: 'ポーたま 北谷アメリカンビレッジ店',
+            place: P.potamaChatan,
+            desc: 'CAMEL 北谷 2 號店（@camel_chatan）12/31 公休，改外帶美國村豬肉蛋飯糰；出發前再確認 12/31 跨年營業，若公休就直接開去來客夢 2F AEON Style（08:00–23:00）買麵包水果墊胃。',
+            legBefore: { from: P.monpa, to: P.potamaChatan, mode: 'walking', type: 'walk', label: '美國村內短程步行' }
+          },
+          {
+            time: '09:30–16:00', icon: '🛒', title: '永旺夢樂城沖繩來客夢（整天）',
+            jpText: 'イオンモール沖縄ライカム',
+            place: P.rycom,
+            desc: '雨天主力一站到底（約 6.5 小時，含午餐）！09:30 到可先逛 2F AEON Style（12/31 營業 08:00–23:00），10:00 專賣店開門衝 1F 寶可夢中心與 4F 玩具／遊戲層；美食街 10:00–21:00／餐廳 11:00–22:00。\n• 一次買齊今晚宵夜、跨年點心與 1/1 元旦早餐／水果。\n• 12:00（日本時間）起可坐著測試登入開南公寓 Tebra connect App。\n• 順路備案：乃賀美生吐司 プラザハウス販売店（11:00–19:00，視 12/31 營業決定）、Blue Seal 沖繩來客夢店（12/31 參考 10:00–21:00）。',
+            legBefore: { from: P.potamaChatan, to: P.rycom, mode: 'driving', type: 'car', label: '約 7 km｜約 18–22 分鐘' },
+            extraLinks: [
+              { label: '乃賀美生吐司(備案)', url: buildPlaceUrl(P.nogamiPlaza.name, P.nogamiPlaza.id) },
+              { label: 'Blue Seal 來客夢', url: buildPlaceUrl(P.bsRycom.name, P.bsRycom.id) }
+            ]
+          },
+          {
+            time: '16:45–17:35', icon: '🏡', title: '入住：開南公寓 1107 單純 Check-in',
+            jpText: 'ブランシエラ那覇開南プレミスト',
+            place: P.kainan,
+            desc: '16:00 離開來客夢（跨年傍晚車流偏重，已留約 50 分鐘給首次入住、搬行李與上廁所）。改用 Tebra connect App 開關門鎖（帳號密碼見離線 PDF／確認信，12/31 12:00 起開放登入）；無附設車位、21:00 後禁喧嘩、禁明火。順路備案：愛托瓦爾 那霸可麗餅（13:00–21:00）、Blue Seal 國際通店（12/31 參考 10:00–22:00）。',
+            alarm: '最晚 17:35–17:40 務必出發前往國際通（步行約 14–15 分鐘；雨大推車建議提早或搭計程車），切勿超過 18:10 以免訂位被取消！',
+            legBefore: { from: P.rycom, to: P.kainan, mode: 'driving', type: 'highway', label: '19.3 km｜約 41 分鐘' },
+            extraLinks: [
+              { label: 'Etoile 可麗餅(備案)', url: buildPlaceUrl(P.etoile.name, P.etoile.id) },
+              { label: 'Blue Seal 國際通', url: buildPlaceUrl(P.bsKokusai.name, P.bsKokusai.id) }
+            ]
+          },
+          {
+            time: '18:00–20:00', icon: '🥩', title: '【已訂位】燒肉本部牧場 國際通店',
+            jpText: '焼肉もとぶ牧場 国際通り店',
+            place: P.motobu,
+            desc: 'TableCheck 已訂位（預約碼見離線 PDF）｜遲到逾 10 分鐘未聯絡恐取消，24 小時內取消罰 ¥5,000／人。位於國際通上，可順逛感受跨年氣氛（12/31 部分小店可能提早打烊）。\n夜間補給：若來客夢未買齊元旦早餐與水果，優先 20:05 晚餐後去 MaxValu 牧志店（平時 24H，12/30 後再確認 2026 跨年營業公告；車程約 5 分鐘）。',
+            legBefore: { from: P.kainan, to: P.motobu, mode: 'walking', type: 'walk', label: '1 km｜步行約 14 分鐘' },
+            extraLinks: [
+              { label: '國際通', url: buildPlaceUrl(P.kokusai.name, P.kokusai.id) },
+              { label: 'MaxValu 牧志(24H)', url: buildPlaceUrl(P.maxvalu.name, P.maxvalu.id) }
+            ]
+          },
+          {
+            time: '22:30–00:30', icon: '⛩️', title: '波上宮 跨年參拜（備案：國際通／公寓）',
+            jpText: '波上宮',
+            place: P.naminoueSh,
+            desc: '維持波上宮參拜為主，視雨勢與小孩體力決定。\n🌧️ 雨天／體力備案：① 國際通騎樓商店街散步逛街；② 開南公寓 1107 室內跨年（吃來客夢買好的宵夜點心）；初詣亦可順延至 1/1 白天波之上海灘旁補拜。',
+            legBefore: { from: P.kainan, to: P.naminoueSh, mode: 'driving', type: 'car', label: '約 10 分鐘' },
+            extraLinks: [
+              { label: '國際通(雨備)', url: buildPlaceUrl(P.kokusai.name, P.kokusai.id) }
+            ]
+          }
+        ]
+      },
+      {
+        day: 6, isoDate: '2027-01-01', region: 'naha', regionLabel: '那霸',
+        date: '1/1', weekday: '五', shortTitle: '元旦・那霸',
+        title: '元旦海灘・公園放電 → 串角晚餐',
+        subtitle: '避開元旦公休潮，慢步調享受那霸海風與串燒美食',
+        themeColor: '#C0563B',
+        stay: '開南公寓 1107（第 2 晚）',
+        regionJa: '那覇市',
+        weather: { icon: '🌧️', label: '陰短暫雨', temp: '16°–19°C', rain: '80%', tip: '降溫陣雨・推車雨罩', refSource: '參考' },
+        routeStops: [P.kainan, P.naminoueBe, P.tondoOroku, P.ounoyama, P.kainan, P.kushikado],
+        items: [
+          {
+            time: '08:30–10:00', icon: '🥐', title: '早餐：開南公寓房內自理',
+            jpText: 'ブランシエラ那覇開南プレミスト',
+            place: P.kainan,
+            desc: '元旦很多店家公休，昨天先買好麵包牛奶超安心。'
+          },
+          {
+            time: '10:30–12:00', icon: '🏖️', title: '波之上海灘',
+            jpText: '波の上ビーチ',
+            place: P.naminoueBe,
+            desc: '元旦上午到市區沙灘走走吹海風、踩踩沙子（若跨年夜未去波上宮，可趁雨停順路初詣）。\n🌧️ 雨備：首選 AEON 那霸店（小祿，平時 08:00–23:00，就在午餐通堂小祿本店旁，室內好推推車；出發前確認元旦公告），或提早前往 San-A 那霸 Main Place（平時 09:00–22:00）。',
+            legBefore: { from: P.kainan, to: P.naminoueBe, mode: 'driving', type: 'car', label: '約 10 分鐘' },
+            extraLinks: [
+              { label: 'AEON 那霸店(雨備)', url: buildPlaceUrl(P.aeonNaha.name, P.aeonNaha.id) },
+              { label: 'San-A Main Place(雨備)', url: buildPlaceUrl(P.sanAMain.name, P.sanAMain.id) }
+            ]
+          },
+          {
+            time: '12:15–13:15', icon: '🍜', title: '午餐：通堂拉麵 小祿本店 / 寄宮十字路店',
+            jpText: '琉球新麺 通堂',
+            place: P.tondoOroku,
+            desc: '出發前順手確認元旦營業狀態。備案：三笠食堂 松山店（平時週五 09:00–16:00，出發前確認元旦營業）。',
+            legBefore: { from: P.naminoueBe, to: P.tondoOroku, mode: 'driving', type: 'car', label: '約 10 分鐘' },
+            extraLinks: [
+              { label: '寄宮店', url: buildPlaceUrl(P.tondoYori.name, P.tondoYori.id) },
+              { label: '三笠食堂(備案)', url: buildPlaceUrl(P.mikasa.name, P.mikasa.id) }
+            ]
+          },
+          {
+            time: '14:00–16:30', icon: '🛝', title: '奧武山公園 或 San-A Naha Main Place',
+            jpText: '奥武山公園',
+            place: P.ounoyama,
+            desc: '依天氣決定戶外公園放電或改逛室內商場；順路點心：Blue Seal 國際通店（10:00–23:00）。',
+            legBefore: { from: P.tondoOroku, to: P.ounoyama, mode: 'driving', type: 'car', label: '約 8 分鐘' },
+            extraLinks: [
+              { label: 'Blue Seal 國際通', url: buildPlaceUrl(P.bsKokusai.name, P.bsKokusai.id) }
+            ]
+          },
+          {
+            time: '16:30–17:35', icon: '🛋️', title: '回開南公寓休息整裝',
+            jpText: 'ブランシエラ那覇開南プレミスト',
+            place: P.kainan,
+            desc: '洗把臉休息一下，準備出門吃串燒晚餐。',
+            alarm: '請於 17:35 前離開公寓前往串角久茂地店（停車與步行約 15–20 分鐘），準時 18:00 入座！',
+            legBefore: { from: P.ounoyama, to: P.kainan, mode: 'driving', type: 'car', label: '約 10 分鐘' }
+          },
+          {
+            time: '18:00–19:30', icon: '🍢', title: '【已訂位】串角 久茂地店',
+            jpText: '串角 久茂地店',
+            place: P.kushikado,
+            desc: 'ぐるなび 已訂位（預約碼見離線 PDF）｜禁菸席位，已備註 3 位孩童，希望座敷或掘式和室。',
+            legBefore: { from: P.kainan, to: P.kushikado, mode: 'driving', type: 'car', label: '約 10 分鐘（步行約 18 分）' }
+          },
+          {
+            time: '20:00', icon: '🏡', title: '返回開南公寓休息',
+            jpText: 'ブランシエラ那覇開南プレミスト',
+            place: P.kainan,
+            desc: '夜間補給：返公寓前可順去 MaxValu 牧志店補飲料、水果或隔天早餐（平時 24H，留意元旦公告）；住宅區 21:00 後請留意音量。',
+            legBefore: { from: P.kushikado, to: P.kainan, mode: 'driving', type: 'car', label: '返回公寓約 10 分鐘' },
+            extraLinks: [
+              { label: 'MaxValu 牧志(24H)', url: buildPlaceUrl(P.maxvalu.name, P.maxvalu.id) }
+            ]
+          }
+        ]
+      },
+      {
+        day: 7, isoDate: '2027-01-02', region: 'naha', regionLabel: '浦添・那霸',
+        date: '1/2', weekday: '六', shortTitle: '拉麵・PARCO',
+        title: '貝出汁拉麵・PARCO → 壽喜燒・國際通',
+        subtitle: '拿掉雨後易濕的戶外公園，室內輕鬆逛商場、晚上吃壽喜燒',
+        themeColor: '#4D6145',
+        stay: '開南公寓 1107（第 3 晚）',
+        regionJa: '浦添市',
+        weather: { icon: '☁️', label: '陰天', temp: '12°–16°C', rain: '30%', tip: '偏冷防風外套', refSource: '參考' },
+        routeStops: [P.kainan, P.kisekiUra, P.parco, P.kainan, P.issin, P.kokusai],
+        items: [
+          {
+            time: '10:30', icon: '🏡', title: '開南公寓 1107 出發',
+            jpText: 'ブランシエラ那覇開南プレミスト',
+            place: P.kainan,
+            desc: '早餐超商或房內自理（可多睡一會）。外帶備案：JEF 苦瓜漢堡 昇龍店（步行約 2–3 分鐘；去年同期參考 09:00–18:00，12/30 後再確認公告）。',
+            extraLinks: [
+              { label: 'JEF 昇龍店(外帶備案)', url: buildPlaceUrl(P.jefSunrise.name, P.jefSunrise.id) }
+            ]
+          },
+          {
+            time: '11:00–12:00', icon: '🍜', title: '午餐：貝出汁拉麵 奇蹟 浦添本店',
+            jpText: '貝出汁らーめん 奇跡 浦添本店',
+            place: P.kisekiUra,
+            desc: '週六常態營業較平日寬裕（Google 參考 11:00–20:30／Tabelog 11:00–20:45）；出發前請滑店家 IG 確認 1/2 新年營業，若公告公休則直接轉往 PARCO CITY 美食街用餐。',
+            legBefore: { from: P.kainan, to: P.kisekiUra, mode: 'driving', type: 'car', label: '6.7 km｜約 19 分鐘' }
+          },
+          {
+            time: '12:20–16:15', icon: '🛍️', title: '浦添西海岸 PARCO 購物中心',
+            jpText: 'サンエー浦添西海岸 PARCO CITY',
+            place: P.parco,
+            desc: '1/2 恢復 10:00–22:00（1F 食品館 09:00–23:00，館內 1/2–1/5 有新春抽選活動）。因 12/31 已逛整天來客夢，這天鎖定重點品牌悠閒晃、喝下午茶避冷即可；順路點心：Blue Seal 浦添 PARCO CITY 店（10:00–22:00）。',
+            legBefore: { from: P.kisekiUra, to: P.parco, mode: 'driving', type: 'car', label: '6.1 km｜約 18 分鐘' },
+            extraLinks: [
+              { label: 'Blue Seal PARCO', url: buildPlaceUrl(P.bsParco.name, P.bsParco.id) }
+            ]
+          },
+          {
+            time: '16:40–17:35', icon: '🛋️', title: '返回開南公寓休息',
+            jpText: 'ブランシエラ那覇開南プレミスト',
+            place: P.kainan,
+            desc: '建議 16:00–16:15 離場避開國道 58 號傍晚尖峰。彈性補給：視需求至 MaxValu 牧志店（平時 24H）補鮮奶與隔天早餐（PARCO CITY 已買齊可略）。',
+            alarm: '請於 17:35 前離開公寓（無兒童椅、已備註摺疊推車 1 台），固定 18:00–19:45 遲到不延後！',
+            legBefore: { from: P.parco, to: P.kainan, mode: 'driving', type: 'car', label: '7.3 km｜約 22 分鐘' },
+            extraLinks: [
+              { label: 'MaxValu 牧志(24H)', url: buildPlaceUrl(P.maxvalu.name, P.maxvalu.id) }
+            ]
+          },
+          {
+            time: '18:00–19:45', icon: '🥩', title: '【已訂位】一心肉料理（壽喜燒）',
+            jpText: 'お肉の一心',
+            place: P.issin,
+            desc: 'TableCheck 已訂位（預約碼見離線 PDF）｜桌位費 ¥300／人（未稅）；24 小時內取消／當天變更罰 ¥3,300／人。',
+            legBefore: { from: P.kainan, to: P.issin, mode: 'walking', type: 'walk', label: '步行約 15–20 分鐘' }
+          },
+          {
+            time: '19:45–20:45', icon: '✨', title: '國際通 夜間散步逛街（彈性）',
+            jpText: '国際通り',
+            place: P.kokusai,
+            desc: '1/2 週六新春店家多已營業，吃完壽喜燒順路逛伴手禮／唐吉訶德或吃 Blue Seal 國際通店（10:00–23:00），再步行約 15–20 分鐘回開南公寓；小孩累了可直接返房。',
+            legBefore: { from: P.issin, to: P.kokusai, mode: 'walking', type: 'walk', label: '步行約 5 分鐘' },
+            extraLinks: [
+              { label: 'Blue Seal 國際通', url: buildPlaceUrl(P.bsKokusai.name, P.bsKokusai.id) }
+            ]
+          }
+        ]
+      },
+      {
+        day: 8, isoDate: '2027-01-03', region: 'naha', regionLabel: '那霸・豐崎',
+        date: '1/3', weekday: '日', shortTitle: '兒童王國・瀨長島',
+        title: '兒童王國・瀨長島 → 泊港海鮮',
+        subtitle: '拿掉首里城與 Outlet，動物園＋兒童博物館接海島夕陽與飛機',
+        themeColor: '#277494',
+        stay: '開南公寓 1107（第 4 晚）',
+        regionJa: '豊見城市',
+        weather: { icon: '☁️', label: '陰天', temp: '12°–17°C', rain: '30%', tip: '偏冷防風外套・海風強', refSource: '參考' },
+        routeStops: [P.kainan, P.zoo, P.senaga, P.gyoshi, P.kainan],
+        items: [
+          {
+            time: '09:00 前', icon: '🥐', title: '早餐：開南公寓房內自理',
+            jpText: 'ブランシエラ那覇開南プレミスト',
+            place: P.kainan,
+            desc: '預設吃前一晚 MaxValu 買好的麵包／牛奶／優格。外帶備案：派一位大人步行至 JEF 苦瓜漢堡 昇龍店外帶（去年同期參考 09:00 開門，12/30 後再確認公告；若未開或需久候直接放棄）。',
+            extraLinks: [
+              { label: 'JEF 昇龍店(外帶備案)', url: buildPlaceUrl(P.jefSunrise.name, P.jefSunrise.id) }
+            ]
+          },
+          {
+            time: '09:35–12:30', icon: '🦁', title: '沖繩兒童王國（動物園＋兒童博物館）',
+            jpText: '沖縄こどもの国',
+            place: P.zoo,
+            desc: '1/2 起恢復通常營業，週日開放 09:30–21:00（Wonder Museum 09:30–20:30，15 歲以下／國中生以下免費）；建議「戶外看動物約 1–1.5 小時 → 進室內 Wonder Museum 互動暖身約 1 小時」。出發當天再看一下官網 okzm.jp 確認新春活動或臨時設施維護。',
+            legBefore: { from: P.kainan, to: P.zoo, mode: 'driving', type: 'highway', label: '24 km｜約 34 分鐘（過路費約 ¥500）' }
+          },
+          {
+            time: '13:15–17:00', icon: '🥞', title: '瀨長島海風露台・午餐＆幸福鬆餅',
+            jpText: 'ウミカジテラス 瀬長島',
+            place: P.senaga,
+            desc: '提早進島避開下午尖峰停車潮（1/3 日落約 17:49–17:51）；海邊冬季海風偏強且冷，務必帶防風外套、帽子與推車防風罩（上下層多坡道與階梯）。幸福鬆餅已改現場候位，視人潮決定是否排隊。\nKiseki 備案：若 1/2 沒吃到奇蹟拉麵可改繞浦添本店（週日常態 16:00 打烊，繞行多約 19 分鐘／¥170）。避雷提醒：Blue Seal 豐崎店及名護店 1/1–1/3 公休。',
+            legBefore: { from: P.zoo, to: P.senaga, mode: 'driving', type: 'highway', label: '32.9 km｜約 41 分鐘（過路費約 ¥580）' },
+            extraLinks: [
+              { label: 'Kiseki 浦添本店(備案)', url: buildPlaceUrl(P.kisekiUra.name, P.kisekiUra.id) }
+            ]
+          },
+          {
+            time: '17:30–19:30', icon: '🐟', title: '晚餐：泊港 漁師食堂 大盤振舞',
+            jpText: '漁師食堂 大ばんぶる舞',
+            place: P.gyoshi,
+            desc: '營業至 21:00（若想留到日落約 17:50 再走，順延至 18:15 用餐也很寬裕）；距離瀨長島約 11.5 km（含車流約 20–30 分鐘）。彈性補給：晚餐後可至 MaxValu 牧志店補隔天退房前早餐與零食；順路點心：Blue Seal 國際通店（10:00–23:00）。\n備案① 不想拉車排隊：直接留在瀨長島／iias 豐崎美食街用餐。\n備案② 回市區吃熱食：三笠食堂 松山店（平時週日 09:00–21:00，出發前確認 1/3 營業）或國際通周邊餐館／MaxValu 牧志熟食。',
+            legBefore: { from: P.senaga, to: P.gyoshi, mode: 'driving', type: 'car', label: '11.5 km｜約 20–30 分鐘' },
+            extraLinks: [
+              { label: 'iias 豐崎(備案)', url: buildPlaceUrl(P.iias.name, P.iias.id) },
+              { label: '三笠食堂(備案)', url: buildPlaceUrl(P.mikasa.name, P.mikasa.id) },
+              { label: 'MaxValu 牧志(24H)', url: buildPlaceUrl(P.maxvalu.name, P.maxvalu.id) },
+              { label: 'Blue Seal 國際通', url: buildPlaceUrl(P.bsKokusai.name, P.bsKokusai.id) }
+            ]
+          },
+          {
+            time: '19:45', icon: '🏡', title: '返回開南公寓（第 4 晚）',
+            jpText: 'ブランシエラ那覇開南プレミスト',
+            place: P.kainan,
+            desc: '打包整理大行李，確認退房物品與明天要交給 OTS 的加油備品。',
+            legBefore: { from: P.gyoshi, to: P.kainan, mode: 'driving', type: 'car', label: '5.2 km｜約 12 分鐘' }
+          }
+        ]
+      },
+      {
+        day: 9, isoDate: '2027-01-04', region: 'naha', regionLabel: '那霸・豐崎',
+        date: '1/4', weekday: '一', shortTitle: '返台回家',
+        title: '壺屋・國際通・牧志 → 提早還車返台',
+        subtitle: '白天慢逛國際通與牧志市場，提早還車充裕搭機回綠海都心',
+        themeColor: '#D18F3B',
+        stay: '甜蜜的家（台南永康・綠海都心）',
+        regionJa: '那覇市',
+        weather: { icon: '⛅', label: '多雲時晴', temp: '14°–19°C', rain: '40%', tip: '微涼備摺疊傘・方便穿脫', refSource: '參考' },
+        routeStops: [P.kainan, P.yachimun, P.kokusai, P.makishi, P.dmm, P.eneosToyosaki, P.ots, P.airport],
+        items: [
+          {
+            time: '10:00', icon: '🔑', title: '開南公寓 1107 準時退房',
+            jpText: 'ブランシエラ那覇開南プレミスト',
+            place: P.kainan,
+            desc: '清掃人員將準時進場，請務必確認隨身護照與充電器都收進包包（延遲 30 分罰 ¥5,000）。'
+          },
+          {
+            time: '10:15–10:50', icon: '🏺', title: '壺屋通 散步採買陶瓷',
+            jpText: 'やちむん通り',
+            place: P.yachimun,
+            desc: '離公寓超近，慢逛沖繩傳統陶器小店。',
+            legBefore: { from: P.kainan, to: P.yachimun, mode: 'walking', type: 'walk', label: '步行約 6 分鐘' }
+          },
+          {
+            time: '10:50–12:15', icon: '🦞', title: '國際通・平和通 ＆ 午餐：牧志市場 / 小やじ',
+            jpText: '国際通り / 第一牧志公設市場 / とんかつ小やじ',
+            place: P.makishi,
+            desc: '白天最推薦的國際通逛街窗口！穿越平和通與國際通中段買伴手禮，再進第一牧志公設市場 2F 或炸豬排小やじ用餐。小吃：福助玉子燒（07:00–20:00，易提早賣完）、琉球牛奶麻糬（11:00–18:30，1 歲寶寶避開麻糬類）；順路可吃可麗餅與 Blue Seal 國際通店。若 12/28 老虎布章缺貨，今日開工首日（09:00–18:00）可挪用中午約 1.25 小時往返沖縄市補買。',
+            legBefore: { from: P.yachimun, to: P.makishi, mode: 'walking', type: 'walk', label: '沿平和通／國際通步行約 6–10 分鐘' },
+            extraLinks: [
+              { label: '國際通', url: buildPlaceUrl(P.kokusai.name, P.kokusai.id) },
+              { label: '炸豬排小やじ', url: buildPlaceUrl(P.koyaji.name, P.koyaji.id) },
+              { label: '福助玉子燒', url: buildPlaceUrl(P.fukusuke.name, P.fukusuke.id) },
+              { label: '琉球牛奶麻糬', url: buildPlaceUrl(P.milkMochi.name, P.milkMochi.id) },
+              { label: 'Etoile 可麗餅', url: buildPlaceUrl(P.etoile.name, P.etoile.id) },
+              { label: 'Blue Seal 國際通', url: buildPlaceUrl(P.bsKokusai.name, P.bsKokusai.id) }
+            ]
+          },
+          {
+            time: '12:45–15:00', icon: '🐠', title: 'DMM 水族館＆豐崎永旺購物中心 最後採買',
+            jpText: 'DMMかりゆし水族館 / イーアス沖縄豊崎',
+            place: P.dmm,
+            desc: '配合提早還車多抓緩衝時間，最後把藥妝與零食補齊。餐飲備案：雞與蛋 鳥玉 豐崎（10:00–21:00）。',
+            legBefore: { from: P.makishi, to: P.dmm, mode: 'driving', type: 'car', label: '約 25 分鐘' },
+            extraLinks: [
+              { label: 'iias 豐崎', url: buildPlaceUrl(P.iias.name, P.iias.id) },
+              { label: '鳥玉 豐崎(備案)', url: buildPlaceUrl(P.toritama.name, P.toritama.id) }
+            ]
+          },
+          {
+            time: '15:00–15:30', icon: '⛽', title: '加滿油（ENEOS 豐崎店）＆ OTS 提早還車',
+            jpText: 'ENEOS 豊崎 SS → OTS臨空豊崎営業所',
+            place: P.ots,
+            desc: '原預約歸還時間 16:00，刻意提早半小時於 15:30 還車，多抓前置量避免趕飛機！離 DMM 僅 600 m 的「ENEOS加油站 豐崎店」（平時 08:00–19:00，1/4 留意年節公告）就在 OTS 旁（僅 67 m），務必保留加油收據交給人員檢查。',
+            infoButtons: [{ icon: '⛽', label: '日本加油教學', modalKey: 'japanRefuel' }],
+            alarm: '最晚 15:00 離開 iias 豐崎先去加滿油，目標 15:30 抵達 OTS 提早還車！',
+            legBefore: { from: P.dmm, to: P.eneosToyosaki, mode: 'driving', type: 'fuel', label: '600 m｜約 1 分鐘（加完油直達 OTS 67 m）' },
+            extraLinks: [
+              { label: 'ENEOS 豐崎店', url: buildPlaceUrl(P.eneosToyosaki.name, P.eneosToyosaki.id) }
+            ]
+          },
+          {
+            time: '16:00–18:00', icon: '🥩', title: '那霸機場報到託運 ＆ 晚餐：牛排屋 88',
+            jpText: 'ステーキハウス88 那覇空港店',
+            place: P.steak88,
+            desc: '預估 16:00–16:20 抵達機場，先辦華航報到託運（約 20–40 分鐘），弄完約 16:40–17:00 就能悠閒在國內線 3F 吃牛排屋 88（約 45–60 分鐘）。出境安檢後順路點心：Blue Seal 國際線航廈店（08:30–21:00）。',
+            alarm: '最晚 18:00 務必出發走回國際線過安檢與出境（18:30 關櫃）！',
+            legBefore: { from: P.ots, to: P.airport, mode: 'driving', type: 'bus', label: '接駁車約 15–20 分鐘（不含候車）' },
+            extraLinks: [
+              { label: 'Blue Seal 國際線', url: buildPlaceUrl(P.bsAirportIntl.name, P.bsAirportIntl.id) }
+            ]
+          },
+          {
+            time: '19:30–20:25', icon: '🛫', title: '華航 CI133｜那霸 → 高雄國際機場',
+            jpText: '那覇空港',
+            place: P.airport,
+            desc: '日本時間 19:30 起飛 → 台灣時間 20:25 抵達高雄小港機場（領行李與入境約 30–50 分鐘）。'
+          },
+          {
+            time: '21:15–22:30', icon: '🏡', title: '返抵溫暖的家：綠海都心',
+            noPlaceLink: true,
+            desc: '由高雄小港機場走國道 1 號返回台南永康（預計約 22:00–22:30 抵達；深夜駕車注意精神與車速）。',
+            legBefore: { from: P.khhAirport, to: P.lyuhai, mode: 'driving', type: 'highway', label: '60.4 km｜約 47–70 分鐘' }
+          }
+        ]
+      }
+    ];
+
+    // ------------------------------------------------------------------
+    // 5. Japanese Point-and-Speak Cards (Tailored for MJ Family)
+    // ------------------------------------------------------------------
+    const JP_CARDS = [
+      {
+        cat: '🍽️ 餐廳親子',
+        zh: '我們是 2 大 3 小共 5 位',
+        ja: '大人2名、子ども3名の計5名です。',
+        kana: 'おとな 2めい、こども 3めいの けい 5めいです。',
+        note: '適用於現場候位（暖暮、通堂、蝦蝦飯、幸福鬆餅等）'
+      },
+      {
+        cat: '🍽️ 餐廳親子',
+        zh: '我們有訂位（姓黃 HUANG）',
+        ja: '予約しています。名前は HUANG（ファン）です。',
+        kana: 'よやくしています。なまえは ファン です。',
+        note: '適用於 Chabu～、もとぶ牧場、串角、お肉の一心'
+      },
+      {
+        cat: '🍽️ 餐廳親子',
+        zh: '請問可以借兒童椅與兒童餐具嗎？',
+        ja: '子ども用の椅子と食器をお借りできますか？',
+        kana: 'こどもようの いすと しょっきを おかりできますか？'
+      },
+      {
+        cat: '🍽️ 餐廳親子',
+        zh: '請問折疊推車可以放在店內嗎？',
+        ja: '折りたたんだベビーカーを店内に置いてもいいですか？',
+        kana: 'おりたたんだ ベビーカーを てんないに おいても いいですか？',
+        note: 'Day 7「お肉の一心」無兒童椅，已備註帶折疊推車 1 台'
+      },
+      {
+        cat: '🍽️ 餐廳親子',
+        zh: '小孩要吃的，請不要辣／不要生食',
+        ja: '子どもが食べるので、辛くしないでください。生ものは控えています。',
+        kana: 'こどもが たべるので、からくしないでください。なまものは ひかえています。'
+      },
+      {
+        cat: '🚗 租車加油',
+        zh: '請加滿 Regular（一般汽油），並給我收據',
+        ja: 'レギュラー満タンでお願いします。レシート（領収書）をください。',
+        kana: 'レギュラー まんたんで おねがいします。レシートを ください。',
+        note: 'Day 9 OTS 還車前加滿油必用！務必拿收據交給 OTS 人員'
+      },
+      {
+        cat: '🚗 租車加油',
+        zh: 'OTS 取車：我們有預約後向嬰兒椅與增高墊',
+        ja: '後ろ向きのベビーシート（ISOFIX）とジュニアシートをお願いしています。',
+        kana: 'うしろむきの ベビーシートと ジュニアシートを おねがいしています。'
+      },
+      {
+        cat: '🚗 租車加油',
+        zh: '請問附近有投幣停車場嗎？',
+        ja: '近くにコインパーキング（駐車場）はありますか？',
+        kana: 'ちかくに コインパーキングは ありますか？',
+        note: '那霸西旅店、北谷 Monpa 滿位或開南公寓周邊找車位超好用'
+      },
+      {
+        cat: '🛍️ 購物退稅',
+        zh: '老虎布章：請問有魔鬼氈或無背膠款嗎？',
+        ja: 'ベルクロ（マジックテープ）付き、または裏に糊のないタイプはありますか？',
+        kana: 'ベルクロ つき、または うらに のりのない タイプは ありますか？',
+        note: 'Day 2 Tiger Patch Embroidery 採買臂章專用！'
+      },
+      {
+        cat: '🛍️ 購物退稅',
+        zh: '請問可以辦理免稅（Tax-Free）嗎？',
+        ja: '免税（Tax-Free）の手続きはできますか？',
+        kana: 'めんぜいの てつづきは できますか？',
+        note: '記得隨身攜帶護照正本（勿用翻拍照片）'
+      },
+      {
+        cat: '👶 育兒友善',
+        zh: '請問哺乳室或尿布台在哪裡？',
+        ja: '授乳室やおむつ替え台はどこにありますか？',
+        kana: 'じゅにゅうしつや おむつがえだいは どこに ありますか？'
+      },
+      {
+        cat: '🆘 緊急求助',
+        zh: '小孩發燒／不舒服，請問附近有小兒科嗎？',
+        ja: '子どもが熱を出しました。近くの小児科か病院を教えてください。',
+        kana: 'こどもが ねつを だしました。ちかくの しょうにかか びょういんを おしえてください。',
+        note: '就醫記得保留診斷書與收據正本，回台申請臺產保險理賠'
+      },
+      {
+        cat: '🍽️ 餐廳親子',
+        zh: '謝謝招待！非常好吃！',
+        ja: 'ごちそうさまでした！とても美味しかったです。',
+        kana: 'ごちそうさまでした！とても おいしかったです。'
+      }
+    ];
+
+    // ------------------------------------------------------------------
+    // 6. Notes, Emergency & Checklist Data
+    // ------------------------------------------------------------------
+    const TRAVEL_NOTES = [
+      {
+        icon: '🚗', title: '自駕與證件鐵律',
+        color: 'bg-sea-soft/65 border-sea/30',
+        body: 'OTS 櫃台必備「5 本護照正本＋夫妻台灣駕照正本＋紙本日文譯本原件＋主預約人實體信用卡」。出境走自動通關務必補蓋「上陸許可」印章，且確認後向 Baby seat 安裝穩固。'
+      },
+      {
+        icon: '🏠', title: '開南公寓 1107 特別規定',
+        color: 'bg-ochre-soft/65 border-ochre/35',
+        body: '改用 Tebra connect App 開關門鎖（帳號密碼見離線 PDF／確認信，12/31 12:00 起開放登入）；無附設停車位（須停周邊投幣車位）、室內嚴禁明火、住宅區 21:00 後注意音量；1/4 早上 10:00 清掃人員準時進場，請務必準時退房。'
+      },
+      {
+        icon: '🎍', title: '元旦與年末年始營業提醒',
+        color: 'bg-terracotta-soft/60 border-terracotta/30',
+        body: '已確認：CAMEL 本部 1 號店 12/29 特別營業 07:00–13:30（@camel_okinawa）；北谷 2 號店 12/31 公休（@camel_chatan）；沖繩兒童王國 12/31 白天休業、1/2 起恢復通常營業 09:30–21:00。仍需確認年末公告：豬肉蛋飯糰北谷店（12/31 跨年）、Kiseki 浦添本店（1/2 IG 公告）、JEF 昇龍店（1/2–1/3）、名護鳳梨園（12/28）、PANCHORI-NA（12/29）、乃賀美生吐司 プラザハウス販売店（12/31）、通堂拉麵、牧志公設市場、小やじ與 MaxValu 牧志店（12/31）。公休避雷：Blue Seal 備瀨店週二公休、豐崎店＆名護店 1/1–1/3 公休；迴轉壽司市場美濱店週三公休；三笠食堂松山店週三四公休。'
+      },
+      {
+        icon: '🐯', title: '12/28 老虎布章採買提醒',
+        color: 'bg-forest-soft/75 border-forest/30',
+        body: '店家 12/29–1/3 年末年始公休，12/28 週一 09:00 是年前最後營業日。記得確認要買魔鬼氈版或無背膠版，並自備日圓現鈔與零錢付停車費（改停「アベニュー共同駐車場」（中央 4-10-10），建議 09:00 前確認開放狀況）。'
+      },
+      {
+        icon: '📴', title: '離線快取與多人同步說明',
+        color: 'bg-sea-soft/65 border-sea/30',
+        body: '已啟用 Service Worker 離線快取（網頁本體、icon.jpg 與樣式字體會快取於裝置，無網路時仍可開手札與大字卡；即時天氣顯示上次快取或冬季參考值）。GitHub Pages 更新後重開或點「立即套用」即可同步；封面照與待辦打勾則存於各自手機本機。'
+      }
+    ];
+
+    const EMERGENCY_CONTACTS = [
+      { label: '日本警察 / 交通事故', num: '110', desc: '擦撞或事故務必先報警取得事故證明（才能理賠 VIP 保險）' },
+      { label: '日本救護車 / 火警', num: '119', desc: '緊急就醫或火災' },
+      { label: 'OTS 臨空豐崎救援專線', num: '0120-934-237', desc: '事故後立即通報 OTS，切勿自行移動車輛或私下和解' },
+      { label: '臺產 24H 海外急難救助', num: '+886-2-6619-9205', desc: '海外就醫保留診斷書與收據正本' },
+      { label: '外交部旅外國人急難救助', num: '+886-800-085-095', desc: '護照遺失或重大急難協助' }
+    ];
+
+    const CHECKLIST_ITEMS = [
+      { id: 'c1', cat: '行前必辦＆確認', label: '開南公寓 1107 minpakuIN 住客登錄＋下載 Tebra connect App', doneNote: '住客登錄已完成' },
+      { id: 'c2', cat: '行前必辦＆確認', label: '北谷 Monpa 飯店併床＆嬰兒床確認', doneNote: '先前已處理' },
+      { id: 'c3', cat: '行前必辦＆確認', label: 'Tabelog「Chabu～ 名護店」確認保留', doneNote: '先前已處理' },
+      { id: 'c4', cat: '行前必辦＆確認', label: '幸福鬆餅瀨長島確認改現場候位', doneNote: '先前已處理' },
+      { id: 'c5', cat: '行前必辦＆確認', label: '燒肉もとぶ牧場無包廂標記確認', doneNote: '先前已處理' },
+      { id: 'c6', cat: '下週收尾＆上網', label: '填妥 Visit Japan Web（全家 5 人）並截圖 QR Code' },
+      { id: 'c7', cat: '下週收尾＆上網', label: '確認媽媽手機上網方案（KDDI 原生 eSIM 或原號漫遊）' },
+      { id: 'c8', cat: '下週收尾＆上網', label: '爸爸 12/27 登機前連 Wi-Fi 掃描 DJB 暢日卡 PLUS（9 天）' },
+      { id: 'c9', cat: '下週收尾＆上網', label: '領出 Richart 日圓現鈔＋確認 OTS 刷卡額度' },
+      { id: 'c10', cat: '證件＆離線存檔', label: '隨身袋收齊 5 本護照、夫妻駕照正本＋紙本日文譯本原件', doneNote: '先前已核對' },
+      { id: 'c11', cat: '證件＆離線存檔', label: '手機離線存好「機密錦囊 PDF」、臺產保單 PDF、華航機票與 minpakuIN QR' },
+      { id: 'c13', cat: '證件＆離線存檔', label: '離線存好開南公寓 Tebra connect 使用指南 PDF 與帳密（12/31 12:00 後登入測試）', doneNote: '12/24 已收信' },
+      { id: 'c15', cat: '下週收尾＆上網', label: '12/30 後再確認年末公告：JEF 昇龍店、名護鳳梨園、PANCHORI-NA、乃賀美生吐司' },
+      { id: 'c16', cat: '下週收尾＆上網', label: '12/30 後確認 ENEOS 豐崎店 1/4 與 MaxValu 牧志店 12/31 營業公告' },
+      { id: 'c17', cat: '下週收尾＆上網', label: '滑 IG 確認：豬肉蛋飯糰北谷店（12/31）、Kiseki 浦添本店（1/2）、okzm.jp（1/3 新春活動）' }
+    ];
+
+    // ------------------------------------------------------------------
+    // 7. Live Weather Engine (Open-Meteo 5-Zone Hourly + Compact 3-Line UI)
+    // ------------------------------------------------------------------
+    const WEATHER_ZONES = {
+      kouri:  { label: '古宇利', lat: 26.7010, lon: 128.0200, tenkiJa: '今帰仁村' },
+      motobu: { label: '本部',   lat: 26.6943, lon: 127.8780, tenkiJa: '本部町' },
+      onna:   { label: '恩納',   lat: 26.5049, lon: 127.8501, tenkiJa: '恩納村' },
+      chatan: { label: '北谷',   lat: 26.3149, lon: 127.7558, tenkiJa: '北谷町' },
+      naha:   { label: '那霸',   lat: 26.2124, lon: 127.6809, tenkiJa: '那覇市' }
+    };
+    const WEATHER_ZONE_KEYS = Object.keys(WEATHER_ZONES);
+    const WEATHER_CACHE_KEY = 'mj_okinawa_live_weather_v4';
+
+    function makeEmptyWeatherCache() {
+      const current = {};
+      const daily = {};
+      WEATHER_ZONE_KEYS.forEach(k => { current[k] = null; daily[k] = {}; });
+      return { updatedAt: null, current, daily };
+    }
+
+    let liveWeatherCache = makeEmptyWeatherCache();
+    let weatherLoading = false;
+
+    function getJapanTodayKey() {
+      try {
+        const parts = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'Asia/Tokyo',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit'
+        }).formatToParts(new Date());
+        const y = (parts.find(p => p.type === 'year') || {}).value;
+        const m = (parts.find(p => p.type === 'month') || {}).value;
+        const d = (parts.find(p => p.type === 'day') || {}).value;
+        if (y && m && d) return `${y}-${m}-${d}`;
+      } catch (err) {}
+      const jst = new Date(Date.now() + 9 * 3600 * 1000);
+      return `${jst.getUTCFullYear()}-${String(jst.getUTCMonth() + 1).padStart(2, '0')}-${String(jst.getUTCDate()).padStart(2, '0')}`;
+    }
+
+    function loadWeatherCache() {
+      try {
+        const raw = localStorage.getItem(WEATHER_CACHE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.daily && WEATHER_ZONE_KEYS.every(k => parsed.daily[k])) {
+            liveWeatherCache = parsed;
+          }
+        }
+      } catch (err) {}
+    }
+
+    function saveWeatherCache() {
+      try {
+        localStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify(liveWeatherCache));
+      } catch (err) {}
+    }
+
+    function wmoToInfo(code) {
+      const c = Number(code);
+      if (c === 0) return { icon: '☀️', label: '晴朗', cat: 'sun' };
+      if (c === 1) return { icon: '🌤️', label: '晴時多雲', cat: 'sun' };
+      if (c === 2) return { icon: '⛅', label: '多雲', cat: 'partly' };
+      if (c === 3) return { icon: '☁️', label: '陰天', cat: 'cloud' };
+      if (c === 45 || c === 48) return { icon: '🌫️', label: '有霧', cat: 'cloud' };
+      if (c >= 51 && c <= 57) return { icon: '🌦️', label: '毛毛雨', cat: 'drizzle' };
+      if ((c >= 61 && c <= 67) || (c >= 80 && c <= 82)) return { icon: '🌧️', label: '降雨', cat: 'rain' };
+      if ((c >= 71 && c <= 77) || c === 85 || c === 86) return { icon: '🌨️', label: '雨夾雪', cat: 'rain' };
+      if (c >= 95) return { icon: '⛈️', label: '雷雨', cat: 'rain' };
+      return { icon: '☁️', label: '多雲', cat: 'cloud' };
+    }
+
+    function summarizeSlot(hours) {
+      if (!hours || !hours.length) return null;
+      let tSum = 0, tCnt = 0;
+      let popMax = 0, precipSum = 0;
+      let thunderHit = false, rainHours = 0;
+      const catCount = { sun: 0, partly: 0, cloud: 0, drizzle: 0, rain: 0 };
+
+      hours.forEach(h => {
+        if (h.temp !== null && h.temp !== undefined && !Number.isNaN(h.temp)) {
+          tSum += h.temp; tCnt++;
+        }
+        if (h.pop !== null && h.pop !== undefined && !Number.isNaN(h.pop) && h.pop > popMax) popMax = h.pop;
+        if (h.precip !== null && h.precip !== undefined && !Number.isNaN(h.precip)) precipSum += h.precip;
+        const info = wmoToInfo((h.code !== null && h.code !== undefined) ? h.code : 2);
+        catCount[info.cat] = (catCount[info.cat] || 0) + 1;
+        if (Number(h.code) >= 95) thunderHit = true;
+        if (Number(h.code) >= 51 || (h.precip !== null && h.precip !== undefined && h.precip >= 0.5)) rainHours++;
+      });
+
+      const roundedPop = Math.round(popMax);
+      const roundedPrecip = Math.round(precipSum * 10) / 10;
+      const rAvg = tCnt ? Math.round(tSum / tCnt) : null;
+
+      let icon = '☁️', cat = 'cloud', label = '陰';
+      if (thunderHit && roundedPop >= 50) {
+        icon = '⛈️'; cat = 'rain'; label = '雷雨';
+      } else if (roundedPop >= 50 && (roundedPrecip >= 1.0 || rainHours >= 2)) {
+        icon = '🌧️'; cat = 'rain'; label = '雨';
+      } else if (roundedPop >= 50) {
+        icon = '🌦️'; cat = 'drizzle'; label = '短暫雨';
+      } else if (catCount.cloud >= Math.ceil(hours.length * 0.55)) {
+        icon = '☁️'; cat = 'cloud'; label = '陰';
+      } else if (catCount.sun >= Math.ceil(hours.length * 0.65)) {
+        icon = '☀️'; cat = 'sun'; label = '晴';
+      } else if (catCount.sun >= 2 && catCount.cloud <= 2) {
+        icon = '🌤️'; cat = 'sun'; label = '晴時多雲';
+      } else {
+        icon = '⛅'; cat = 'partly'; label = '多雲';
+      }
+
+      return {
+        icon, cat, label,
+        temp: rAvg !== null ? `${rAvg}°` : '—',
+        pop: roundedPop,
+        isRainy: roundedPop >= 50
+      };
+    }
+
+    function buildTransitionLabel(slots, fallbackInfo) {
+      if (!slots || slots.length < 3 || slots.some(s => !s)) {
+        return { icon: fallbackInfo.icon, label: fallbackInfo.label };
+      }
+      const norm = c => (c === 'rain' || c === 'drizzle') ? 'rain' : (c === 'sun' ? 'sun' : (c === 'partly' ? 'partly' : 'cloud'));
+      const word = { sun: '晴', partly: '多雲', cloud: '陰', rain: '雨' };
+      const iconMap = { sun: '☀️', partly: '⛅', cloud: '☁️', rain: '🌧️' };
+
+      const m = norm(slots[0].cat);
+      const a = norm(slots[1].cat);
+      const e = norm(slots[2].cat);
+      const arr = [m, a, e];
+      const rainCount = arr.filter(x => x === 'rain').length;
+
+      if (m === a && a === e) {
+        if (m === 'rain') return { icon: '🌧️', label: '全天有雨' };
+        if (m === 'sun') return { icon: '☀️', label: '晴朗' };
+        if (m === 'partly') return { icon: '⛅', label: '多雲' };
+        return { icon: '☁️', label: '陰天' };
+      }
+      if (rainCount > 0) {
+        const base = arr.find(x => x !== 'rain') || 'cloud';
+        if (m !== 'rain' && (a === 'rain' || e === 'rain') && e === 'rain') {
+          return { icon: '🌧️', label: `${word[base]}轉雨` };
+        }
+        if (m === 'rain' && e !== 'rain') {
+          return { icon: '🌦️', label: `雨轉${word[e]}` };
+        }
+        return { icon: rainCount >= 2 ? '🌧️' : '🌦️', label: `${word[base]}短暫雨` };
+      }
+      if (m === 'cloud' && e === 'sun') return { icon: '🌤️', label: '陰轉晴' };
+      if (m === 'sun' && e === 'cloud') return { icon: '⛅', label: '晴轉陰' };
+      if (m === 'cloud' && a === 'sun') return { icon: '⛅', label: '多雲時晴' };
+      if (m === 'sun' && (a === 'cloud' || a === 'partly' || e === 'partly')) return { icon: '🌤️', label: '晴時多雲' };
+      if (m === 'partly' && a === 'sun' && e === 'partly') return { icon: '🌤️', label: '晴時多雲' };
+      if (m === 'cloud' && e === 'partly') return { icon: '☁️', label: '陰轉多雲' };
+      if (m === 'cloud' && a === 'partly') return { icon: '☁️', label: '陰時多雲' };
+      if (m === 'partly' && e === 'sun') return { icon: '🌤️', label: '多雲轉晴' };
+      if (m === 'partly' && e === 'cloud') return { icon: '☁️', label: '多雲轉陰' };
+
+      return { icon: iconMap[a] || fallbackInfo.icon, label: `${word[m]}轉${word[e]}` };
+    }
+
+    function parseOpenMeteoResponse(data) {
+      const out = {};
+      if (!data || !data.daily || !Array.isArray(data.daily.time)) return out;
+      const d = data.daily;
+      const codes = d.weather_code || d.weathercode || [];
+      const gustArr = d.wind_gusts_10m_max || [];
+      const speedArr = d.wind_speed_10m_max || [];
+
+      const hourlyByDate = {};
+      if (data.hourly && Array.isArray(data.hourly.time)) {
+        const h = data.hourly;
+        const hCodes = h.weather_code || h.weathercode || [];
+        for (let i = 0; i < h.time.length; i++) {
+          const ts = h.time[i];
+          if (!ts || ts.length < 13) continue;
+          const dateStr = ts.slice(0, 10);
+          const hour = parseInt(ts.slice(11, 13), 10);
+          if (!hourlyByDate[dateStr]) hourlyByDate[dateStr] = [];
+          hourlyByDate[dateStr].push({
+            hour,
+            temp: h.temperature_2m ? h.temperature_2m[i] : null,
+            code: (hCodes[i] !== undefined && hCodes[i] !== null) ? hCodes[i] : 2,
+            pop: h.precipitation_probability ? h.precipitation_probability[i] : null,
+            precip: h.precipitation ? h.precipitation[i] : 0
+          });
+        }
+      }
+
+      for (let i = 0; i < d.time.length; i++) {
+        const dateStr = d.time[i];
+        const fallbackInfo = wmoToInfo((codes[i] !== undefined && codes[i] !== null) ? codes[i] : 2);
+        const tMin = d.temperature_2m_min && d.temperature_2m_min[i] !== null && d.temperature_2m_min[i] !== undefined ? Math.round(d.temperature_2m_min[i]) : null;
+        const tMax = d.temperature_2m_max && d.temperature_2m_max[i] !== null && d.temperature_2m_max[i] !== undefined ? Math.round(d.temperature_2m_max[i]) : null;
+        const popDaily = d.precipitation_probability_max && d.precipitation_probability_max[i] !== null && d.precipitation_probability_max[i] !== undefined ? Math.round(d.precipitation_probability_max[i]) : null;
+        const rawGust = (gustArr[i] !== undefined && gustArr[i] !== null) ? gustArr[i] : speedArr[i];
+        const maxGust = (rawGust !== undefined && rawGust !== null) ? Math.round(rawGust) : null;
+
+        const dayHours = hourlyByDate[dateStr] || [];
+        const morning = summarizeSlot(dayHours.filter(x => x.hour >= 6 && x.hour < 12));
+        const afternoon = summarizeSlot(dayHours.filter(x => x.hour >= 12 && x.hour < 18));
+        const evening = summarizeSlot(dayHours.filter(x => x.hour >= 18 && x.hour <= 23));
+        const slots = (morning && afternoon && evening)
+          ? [
+              { shortTitle: '早', ...morning },
+              { shortTitle: '午', ...afternoon },
+              { shortTitle: '晚', ...evening }
+            ]
+          : null;
+
+        const dayPopMax = slots ? Math.max(morning.pop, afternoon.pop, evening.pop) : popDaily;
+        const transition = buildTransitionLabel(slots, fallbackInfo);
+
+        if (tMin !== null && tMax !== null) {
+          out[dateStr] = {
+            icon: transition.icon,
+            label: transition.label,
+            tempShort: `${tMin}°–${tMax}°`,
+            tMin, tMax,
+            rain: popDaily !== null ? `${popDaily}%` : '—',
+            rainNum: popDaily !== null ? popDaily : 0,
+            dayPopNum: dayPopMax !== null ? dayPopMax : 0,
+            maxGust,
+            slots
+          };
+        }
+      }
+      return out;
+    }
+
+    function parseOpenMeteoCurrent(data) {
+      if (!data || !data.current || data.current.temperature_2m === undefined) return null;
+      const rawCode = data.current.weather_code !== undefined ? data.current.weather_code : data.current.weathercode;
+      const code = (rawCode !== undefined && rawCode !== null) ? rawCode : 2;
+      const info = wmoToInfo(code);
+      const rounded = Math.round(data.current.temperature_2m);
+      return {
+        icon: info.icon,
+        tempShort: `${rounded}°`
+      };
+    }
+
+    function buildCompactWeatherTip(live) {
+      const parts = [];
+      if (live.tMax >= 23 && live.tMin >= 18) {
+        parts.push('偏暖好穿脫');
+      } else if (live.tMax >= 23 && live.tMin < 18) {
+        parts.push('溫差大洋蔥穿');
+      } else if (live.tMax <= 17) {
+        parts.push('偏冷防風外套');
+      } else if (live.tMin <= 13) {
+        parts.push('早晚冷備外套');
+      } else {
+        parts.push('微涼長袖輕外套');
+      }
+
+      if (live.dayPopNum >= 70) {
+        parts.push('備傘雨罩');
+      } else if (live.dayPopNum >= 50) {
+        parts.push('備摺疊傘');
+      } else if (live.rainNum >= 50 && live.dayPopNum < 40) {
+        parts.push('夜雨白天穩');
+      } else if (live.dayPopNum >= 35) {
+        parts.push('偶飄雨備傘');
+      } else {
+        parts.push('降雨率低');
+      }
+
+      if (live.maxGust !== null && live.maxGust >= 35) {
+        parts.push('強風');
+      }
+      return parts.join('・');
+    }
+
+    async function fetchLiveWeather(manual = false) {
+      if (weatherLoading) return;
+      weatherLoading = true;
+      renderActiveDay();
+
+      const base = 'https://api.open-meteo.com/v1/forecast'
+        + '?current=temperature_2m,weather_code'
+        + '&hourly=temperature_2m,weather_code,precipitation_probability,precipitation'
+        + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_gusts_10m_max,wind_speed_10m_max'
+        + '&timezone=Asia%2FTokyo&forecast_days=16';
+      try {
+        const entries = Object.entries(WEATHER_ZONES);
+        const responses = await Promise.all(
+          entries.map(([, z]) => fetch(`${base}&latitude=${z.lat}&longitude=${z.lon}`, { cache: 'no-store' }))
+        );
+        if (responses.some(r => !r.ok)) throw new Error('Weather fetch failed');
+        const payloads = await Promise.all(responses.map(r => r.json()));
+
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        const nextCurrent = {};
+        const nextDaily = {};
+        entries.forEach(([key], idx) => {
+          nextCurrent[key] = parseOpenMeteoCurrent(payloads[idx]);
+          nextDaily[key] = parseOpenMeteoResponse(payloads[idx]);
+        });
+        liveWeatherCache = {
+          updatedAt: `${hh}:${mm}`,
+          current: nextCurrent,
+          daily: nextDaily
+        };
+        saveWeatherCache();
+        if (manual) showToast('已更新 5 區最新三段式預報！', '🌤️');
+      } catch (err) {
+        if (manual) {
+          showToast('無法連線更新，顯示快取或參考預報', '☁️');
+        }
+      } finally {
+        weatherLoading = false;
+        renderActiveDay();
+      }
+    }
+
+    function getDayWeather(d) {
+      const regionKey = WEATHER_ZONES[d.region] ? d.region : 'naha';
+      const bucket = liveWeatherCache.daily && liveWeatherCache.daily[regionKey];
+      const curr = liveWeatherCache.current && liveWeatherCache.current[regionKey];
+      const live = bucket && bucket[d.isoDate];
+      const rawUpdated = liveWeatherCache.updatedAt || '';
+      const updatedTime = rawUpdated.includes(' ') ? rawUpdated.split(' ').pop() : rawUpdated;
+      const isTodayJst = d.isoDate === getJapanTodayKey();
+
+      if (live) {
+        return {
+          isLive: true,
+          isTodayJst,
+          icon: live.icon,
+          label: live.label,
+          tempShort: live.tempShort,
+          rain: live.rain,
+          rainNum: live.rainNum,
+          dayPopNum: live.dayPopNum,
+          maxGust: live.maxGust,
+          slots: live.slots,
+          tip: buildCompactWeatherTip(live),
+          updatedTime,
+          current: isTodayJst ? curr : null
+        };
+      }
+      const fallbackTempShort = (d.weather.temp || '').replace(/C$/i, '');
+      return {
+        isLive: false,
+        isTodayJst,
+        icon: d.weather.icon,
+        label: d.weather.label || '多雲',
+        tempShort: fallbackTempShort,
+        rain: d.weather.rain,
+        rainNum: parseInt(d.weather.rain, 10) || 0,
+        dayPopNum: parseInt(d.weather.rain, 10) || 0,
+        maxGust: null,
+        slots: null,
+        tip: d.weather.tip || '依現場體感調整穿著',
+        updatedTime,
+        current: null
+      };
+    }
+
+    // ------------------------------------------------------------------
+    // 8. App State, Countdown & LocalStorage
+    // ------------------------------------------------------------------
+    let activeTab = 'daily';
+    let currentDayIndex = 0;
+    let activeJpCat = '全部';
+    let activeJpModalCard = null;
+    let checkState = {};
+    const CHECK_STORAGE_KEY = 'mj_okinawa_checklist_v2';
+
+    function loadCheckState() {
+      try {
+        const raw = localStorage.getItem(CHECK_STORAGE_KEY);
+        if (raw) checkState = JSON.parse(raw) || {};
+      } catch (err) {
+        checkState = {};
+      }
+    }
+
+    function saveCheckState() {
+      try {
+        localStorage.setItem(CHECK_STORAGE_KEY, JSON.stringify(checkState));
+      } catch (err) {}
+    }
+
+    function updateCountdownAndDefaultDay() {
+      const badge = document.getElementById('trip-countdown-badge');
+      const now = new Date();
+      const todayKey = getJapanTodayKey();
+      const matchIdx = DAYS.findIndex(d => d.isoDate === todayKey);
+
+      if (matchIdx !== -1) {
+        currentDayIndex = matchIdx;
+        if (badge) {
+          badge.textContent = `🌴 旅途 Day ${matchIdx + 1} 進行中`;
+          badge.classList.remove('hidden');
+        }
+        return;
+      }
+
+      const start = new Date('2026-12-27T00:00:00+08:00');
+      const diffDays = Math.ceil((start.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
+      if (badge) {
+        if (diffDays > 0) {
+          badge.textContent = `✈️ 倒數 ${diffDays} 天出發`;
+          badge.classList.remove('hidden');
+        } else {
+          badge.textContent = '🌺 沖繩美好回憶';
+          badge.classList.remove('hidden');
+        }
+      }
+    }
+
+    function showToast(text, icon = '🍃') {
+      const el = document.getElementById('toast');
+      const txt = document.getElementById('toast-text');
+      const ico = document.getElementById('toast-icon');
+      if (!el || !txt || !ico) return;
+      txt.textContent = text;
+      ico.textContent = icon;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2600);
+    }
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById(`panel-${tab}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-tab') === tab;
+        btn.classList.toggle('bg-forest-soft', isCurrent);
+        btn.classList.toggle('text-pine', isCurrent);
+        btn.classList.toggle('text-sepia-soft', !isCurrent);
+      });
+    }
+
+    // ------------------------------------------------------------------
+    // 9. Rendering Functions
+    // ------------------------------------------------------------------
+    function renderFamilyBadges() {
+      const wrap = document.getElementById('family-badges');
+      if (!wrap) return;
+      wrap.innerHTML = FAMILY_MEMBERS.map(m => `
+        <div class="inline-flex items-center gap-1.5 pl-1 pr-2.5 py-1 rounded-full border shadow-sm" style="background:${m.bg}; border-color:${m.border};">
+          ${m.svg}
+          <div class="text-left leading-tight">
+            <div class="text-xs font-black text-sepia">${escapeHtml(m.name)}</div>
+            <div class="text-[9.5px] font-semibold text-sepia-soft">${escapeHtml(m.role)}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderDayPills() {
+      const wrap = document.getElementById('day-pills');
+      if (!wrap) return;
+      wrap.innerHTML = DAYS.map((d, idx) => {
+        const active = idx === currentDayIndex;
+        return `
+          <button onclick="selectDay(${idx})" class="btn-storybook flex-shrink-0 px-3 py-2 rounded-xl border text-left transition-all ${
+            active
+              ? 'bg-forest text-paper-light border-pine shadow-stamp'
+              : 'bg-paper text-sepia border-sepia-line/30 hover:bg-paper-warm'
+          }">
+            <div class="text-[10px] font-bold opacity-85">Day ${d.day} · ${d.date}（${d.weekday}）</div>
+            <div class="text-xs font-black whitespace-nowrap">${escapeHtml(d.shortTitle)}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectDay(idx) {
+      currentDayIndex = Math.max(0, Math.min(DAYS.length - 1, idx));
+      renderDayPills();
+      renderActiveDay();
+    }
+
+    function changeDay(delta) {
+      selectDay(currentDayIndex + delta);
+      const pillWrap = document.getElementById('day-content');
+      if (pillWrap) pillWrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderLegConnector(leg) {
+      if (!leg || !leg.from || !leg.to) return '';
+      const url = buildPointToPointUrl(leg.from, leg.to, leg.mode || 'driving');
+      return `
+        <div class="flex items-center justify-center my-1.5">
+          <a href="${url}" target="_blank" rel="noopener noreferrer"
+             class="leg-connector inline-flex items-center gap-2 bg-paper-light hover:bg-sea-soft border border-dashed border-sea/45 rounded-full pl-1.5 pr-3 py-1 shadow-leg">
+            ${getLegIllustrationSvg(leg.type)}
+            <span class="text-[11px] font-bold text-sea flex items-center gap-1">
+              <span>${escapeHtml(leg.label)}</span>
+              <span class="text-[10px] opacity-80">↗</span>
+            </span>
+          </a>
+        </div>
+      `;
+    }
+
+    function renderActiveDay() {
+      const wrap = document.getElementById('day-content');
+      const prevBtn = document.getElementById('prev-day-btn');
+      const nextBtn = document.getElementById('next-day-btn');
+      if (!wrap) return;
+
+      const d = DAYS[currentDayIndex];
+      const fullRouteUrl = buildMapsRouteUrl(d.routeStops, 'driving');
+      const w = getDayWeather(d);
+
+      const itemsHtml = d.items.map(item => {
+        const legHtml = item.legBefore ? renderLegConnector(item.legBefore) : '';
+        const placeObj = item.noPlaceLink ? null : (item.place || (item.legBefore && item.legBefore.to) || null);
+        const iconInner = getStoryIcon(item.icon);
+        const iconNodeHtml = placeObj
+          ? `<a href="${buildPlaceUrl(placeObj.name, placeObj.id)}" target="_blank" rel="noopener noreferrer"
+                title="在 Google Maps 開啟「${escapeHtml(item.title)}」"
+                class="stamp-node btn-storybook w-9 h-9 rounded-full border border-sea/50 hover:border-sea hover:bg-sea-soft flex items-center justify-center flex-shrink-0 mt-0.5 shadow-sm relative">
+               ${iconInner}
+               <span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-sea text-paper-light rounded-full flex items-center justify-center text-[8px] font-black border border-paper-light">↗</span>
+             </a>`
+          : `<div class="stamp-node w-9 h-9 rounded-full border border-sepia/35 flex items-center justify-center flex-shrink-0 mt-0.5 shadow-sm">
+               ${iconInner}
+             </div>`;
+
+        const alarmHtml = item.alarm ? `
+          <div class="mt-2 bg-terracotta-soft border border-terracotta/40 rounded-xl px-3 py-2 text-[11.5px] font-bold text-terracotta flex items-start gap-1.5 shadow-sm">
+            <span class="flex-shrink-0">⏰</span>
+            <span>${escapeHtml(item.alarm)}</span>
+          </div>
+        ` : '';
+        const tagsHtml = item.tags ? `
+          <div class="flex flex-wrap gap-1 mt-1.5">
+            ${item.tags.map(t => `<span class="text-[10px] font-bold bg-paper-warm text-sepia-soft px-2 py-0.5 rounded-md border border-sepia-line/25">${escapeHtml(t)}</span>`).join('')}
+          </div>
+        ` : '';
+        const extraLinksHtml = item.extraLinks ? `
+          <div class="flex flex-wrap gap-1.5 mt-2">
+            ${item.extraLinks.map(l => `
+              <a href="${l.url}" target="_blank" rel="noopener noreferrer"
+                 class="btn-storybook inline-flex items-center gap-1 text-[11px] font-bold bg-sea-soft text-sea border border-sea/35 px-2.5 py-1 rounded-full">
+                <span>📍</span><span>${escapeHtml(l.label)}</span><span>↗</span>
+              </a>
+            `).join('')}
+          </div>
+        ` : '';
+
+        return `
+          ${legHtml}
+          <div class="sketch-subcard bg-paper-light/95 p-3.5 shadow-sm">
+            <div class="flex items-start gap-3">
+              ${iconNodeHtml}
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                  <span class="text-xs font-black text-terracotta tracking-wide">${escapeHtml(item.time)}</span>
+                  <h4 class="text-sm font-black text-sepia leading-snug">
+                    ${escapeHtml(item.title)}${item.jpText ? jp(item.jpText) : ''}
+                  </h4>
+                </div>
+                ${item.desc ? `<p class="text-xs text-sepia-soft mt-1 leading-relaxed">${escapeHtml(item.desc).replace(/\n/g, '<br/>')}</p>` : ''}
+                ${item.infoButtons ? `
+                  <div class="flex flex-wrap gap-1.5 mt-2">
+                    ${item.infoButtons.map(b => `
+                      <button type="button" onclick="openInfoModal('${escapeHtml(b.modalKey)}')"
+                        class="btn-storybook inline-flex items-center gap-1 text-[11px] font-bold bg-ochre-soft hover:bg-[#fae2a8] text-[#7A4B16] border border-ochre/55 px-2.5 py-1 rounded-full shadow-sm">
+                        <span>${b.icon}</span><span>${escapeHtml(b.label)}</span>
+                      </button>
+                    `).join('')}
+                  </div>
+                ` : ''}
+                ${tagsHtml}
+                ${extraLinksHtml}
+                ${alarmHtml}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const liveBadgeHtml = w.isLive
+        ? `<span class="inline-flex items-center gap-1 text-forest text-[10px] font-black flex-shrink-0" title="即時預報"><span class="inline-block w-2 h-2 rounded-full bg-forest"></span></span>`
+        : `<span class="inline-flex items-center bg-paper-warm text-sepia-soft text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-sepia-line/30 flex-shrink-0">參考</span>`;
+
+      const currentTempHtml = (w.isTodayJst && w.current)
+        ? `<span class="text-[10px] font-bold text-forest bg-paper-light/90 px-1.5 py-0.5 rounded-full border border-forest/25 flex-shrink-0 whitespace-nowrap">現在 ${escapeHtml(w.current.tempShort)}</span>`
+        : '';
+
+      const slotsHtml = (w.isLive && w.slots) ? `
+        <div class="grid grid-cols-3 gap-1.5">
+          ${w.slots.map(sl => `
+            <div class="rounded-lg px-1.5 py-1 text-center text-[10.5px] leading-tight border whitespace-nowrap ${sl.isRainy ? 'bg-terracotta-soft/75 border-terracotta/35' : 'bg-paper-light/85 border-sea/20'}">
+              <span class="font-bold text-sepia-soft">${escapeHtml(sl.shortTitle)}</span>
+              <span class="font-black text-sepia mx-0.5">${sl.icon}${escapeHtml(sl.temp)}</span>
+              <span class="font-bold ${sl.isRainy ? 'text-terracotta' : 'text-sea'}">${sl.isRainy ? '☔' : '💧'}${sl.pop}%</span>
+            </div>
+          `).join('')}
+        </div>
+      ` : `
+        <div class="flex items-center gap-1.5 text-[10.5px] font-bold text-sea bg-paper-light/70 border border-sea/20 rounded-lg px-2 py-1">
+          <span>${w.rainNum >= 50 ? '☔' : '💧'} 降雨 ${escapeHtml(w.rain)}</span>
+          <span class="text-sepia-soft font-semibold">· 連網看早/午/晚</span>
+        </div>
+      `;
+
+      const zoneMeta = WEATHER_ZONES[d.region] || WEATHER_ZONES.naha;
+      const tenkiCityJa = d.regionJa || zoneMeta.tenkiJa;
+      const tenkiHourlyUrl = 'https://www.google.com/search?q=' + encodeURIComponent(`tenki.jp ${tenkiCityJa} 1時間天気`);
+      const tenkiRadarUrl = 'https://www.google.com/search?q=' + encodeURIComponent('tenki.jp 雨雲レーダー 沖縄');
+
+      wrap.innerHTML = `
+        <div class="sketch-card p-4 sm:p-5 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 border-b border-dashed border-sepia-line/35 pb-3">
+            <div>
+              <div class="inline-flex items-center gap-1.5 text-[11px] font-black px-2.5 py-0.5 rounded-full text-paper-light mb-1" style="background:${d.themeColor};">
+                <span>Day ${d.day}</span><span>·</span><span>${d.date}（${d.weekday}）</span>
+              </div>
+              <h2 class="font-story text-lg sm:text-xl font-black text-sepia leading-snug">${escapeHtml(d.title)}</h2>
+              <p class="text-xs text-sepia-soft mt-0.5">${escapeHtml(d.subtitle)}</p>
+            </div>
+            <a href="${fullRouteUrl}" target="_blank" rel="noopener noreferrer"
+               class="btn-storybook self-start sm:self-center inline-flex items-center gap-1.5 bg-sea text-paper-light text-xs font-bold px-3.5 py-2.5 rounded-full shadow-sm whitespace-nowrap">
+              <span>🗺️</span><span>開啟 Day ${d.day} 完整路線</span><span>↗</span>
+            </a>
+          </div>
+
+
+          <div class="flex items-center gap-2 text-xs font-semibold text-forest bg-forest-soft/80 px-3 py-1.5 rounded-xl border border-forest/25">
+            <span>🏡</span><span>當晚住宿：${escapeHtml(d.stay)}</span>
+          </div>
+
+          <div class="bg-sea-soft/80 px-3 py-2 rounded-xl border border-sea/25 space-y-1.5">
+            <div class="flex items-center justify-between gap-1.5 text-xs font-semibold text-sea">
+              <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 min-w-0">
+                ${liveBadgeHtml}
+                <span>${w.icon} ${escapeHtml(d.regionLabel)} ${escapeHtml(w.label)} <strong class="text-sepia">${escapeHtml(w.tempShort)}</strong></span>
+                ${currentTempHtml}
+              </div>
+              <button type="button" onclick="fetchLiveWeather(true)" class="btn-storybook flex-shrink-0 inline-flex items-center gap-1 bg-paper-light hover:bg-paper text-sea border border-sea/35 text-[10px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap">
+                <span class="${weatherLoading ? 'spin-soft' : ''}">🔄</span>
+                <span>${weatherLoading ? '更新中' : (w.updatedTime ? escapeHtml(w.updatedTime) : '更新')}</span>
+              </button>
+            </div>
+            ${slotsHtml}
+            <div class="flex items-center justify-between gap-1.5 text-[10.5px]">
+              <span class="text-sepia-soft font-semibold truncate">${escapeHtml(w.tip)}</span>
+              <div class="flex items-center gap-1 flex-shrink-0">
+                <a href="${tenkiHourlyUrl}" target="_blank" rel="noopener noreferrer"
+                   class="btn-storybook inline-flex items-center gap-0.5 bg-paper-light hover:bg-paper text-sea border border-sea/35 text-[10px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap">
+                  <span>tenki</span><span>↗</span>
+                </a>
+                <a href="${tenkiRadarUrl}" target="_blank" rel="noopener noreferrer"
+                   class="btn-storybook inline-flex items-center gap-0.5 bg-paper-light hover:bg-paper text-forest border border-forest/35 text-[10px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap">
+                  <span>雷達</span><span>↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-1 pt-1">
+            ${itemsHtml}
+          </div>
+        </div>
+      `;
+
+      if (prevBtn) prevBtn.disabled = currentDayIndex === 0;
+      if (nextBtn) nextBtn.disabled = currentDayIndex === DAYS.length - 1;
+    }
+
+    function renderOverview() {
+      const wrap = document.getElementById('overview-container');
+      if (!wrap) return;
+      wrap.innerHTML = DAYS.map((d, idx) => {
+        const url = buildMapsRouteUrl(d.routeStops, 'driving');
+        const rows = d.items.map(it => `
+          <div class="flex items-baseline gap-2.5 py-1.5 border-b border-dashed border-sepia-line/20 last:border-b-0 text-xs">
+            <span class="font-black text-terracotta w-[82px] flex-shrink-0">${escapeHtml(it.time)}</span>
+            <span class="text-sepia font-semibold min-w-0 flex-1">
+              ${escapeHtml(it.title)}${it.jpText ? jp(it.jpText) : ''}
+              ${it.alarm ? `<span class="block text-[10.5px] font-bold text-terracotta mt-0.5">⏰ ${escapeHtml(it.alarm)}</span>` : ''}
+            </span>
+          </div>
+        `).join('');
+
+        return `
+          <div class="sketch-card p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2 flex-wrap border-b border-sepia-line/25 pb-2">
+              <button onclick="selectDay(${idx}); switchTab('daily'); scrollToTop();" class="text-left">
+                <div class="text-xs font-black text-forest">Day ${d.day}｜${d.date}（${d.weekday}）</div>
+                <div class="font-story text-base font-black text-sepia">${escapeHtml(d.title)}</div>
+              </button>
+              <a href="${url}" target="_blank" rel="noopener noreferrer"
+                 class="btn-storybook bg-sea-soft text-sea border border-sea/35 text-[11px] font-bold px-3 py-1.5 rounded-full whitespace-nowrap">
+                🗺️ 總路線 ↗
+              </a>
+            </div>
+            <div>${rows}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ------------------------------------------------------------------
+    // 10. Japanese Point-and-Speak Cards & Modal Logic
+    // ------------------------------------------------------------------
+    function selectJpCat(cat) {
+      activeJpCat = cat;
+      renderJpSection();
+    }
+
+    function renderJpSection() {
+      const pillsWrap = document.getElementById('jp-cat-pills');
+      const cardsWrap = document.getElementById('jp-cards-container');
+      if (!pillsWrap || !cardsWrap) return;
+
+      const cats = ['全部', ...Array.from(new Set(JP_CARDS.map(c => c.cat)))];
+      pillsWrap.innerHTML = cats.map(c => {
+        const isCurrent = c === activeJpCat;
+        return `
+          <button type="button" onclick="selectJpCat('${escapeHtml(c)}')"
+            class="btn-storybook flex-shrink-0 text-xs font-bold px-3 py-1.5 rounded-full border ${
+              isCurrent
+                ? 'bg-forest text-paper-light border-pine shadow-sm'
+                : 'bg-paper text-sepia border-sepia-line/30 hover:bg-paper-warm'
+            }">
+            ${escapeHtml(c)}
+          </button>
+        `;
+      }).join('');
+
+      const list = activeJpCat === '全部' ? JP_CARDS : JP_CARDS.filter(c => c.cat === activeJpCat);
+      cardsWrap.innerHTML = list.map(card => {
+        const globalIdx = JP_CARDS.indexOf(card);
+        return `
+          <button type="button" onclick="openJpModal(${globalIdx})"
+            class="btn-storybook sketch-card p-4 text-left space-y-2 hover:bg-paper-warm/50 flex flex-col justify-between">
+            <div class="space-y-1.5 w-full">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10.5px] font-bold bg-forest-soft text-forest px-2 py-0.5 rounded-full border border-forest/25">${escapeHtml(card.cat)}</span>
+                <span class="text-[10.5px] font-bold text-sea">點我放大 ↗</span>
+              </div>
+              <div class="text-sm font-black text-sepia">${escapeHtml(card.zh)}</div>
+              <div class="text-xs font-semibold text-forest bg-paper px-2.5 py-2 rounded-xl border border-dashed border-sepia-line/30 leading-relaxed">
+                ${escapeHtml(card.ja)}
+              </div>
+            </div>
+            ${card.note ? `<div class="text-[10.5px] font-semibold text-terracotta pt-0.5">💡 ${escapeHtml(card.note)}</div>` : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function openJpModal(index) {
+      const card = JP_CARDS[index];
+      const modal = document.getElementById('jp-modal');
+      if (!card || !modal) return;
+      activeJpModalCard = card;
+
+      document.getElementById('jp-modal-cat').textContent = card.cat;
+      document.getElementById('jp-modal-zh').textContent = card.zh;
+      document.getElementById('jp-modal-ja').textContent = card.ja;
+      document.getElementById('jp-modal-kana').textContent = card.kana || '';
+      const noteEl = document.getElementById('jp-modal-note');
+      if (card.note) {
+        noteEl.textContent = `💡 ${card.note}`;
+        noteEl.classList.remove('hidden');
+      } else {
+        noteEl.classList.add('hidden');
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeJpModal(event) {
+      if (event && event.target !== event.currentTarget) return;
+      const modal = document.getElementById('jp-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      if (window.speechSynthesis) {
+        try { window.speechSynthesis.cancel(); } catch (err) {}
+      }
+    }
+
+    function speakCurrentJpCard() {
+      if (!activeJpModalCard) return;
+      if (!('speechSynthesis' in window)) {
+        showToast('此瀏覽器不支援語音朗讀，請直接出示大字卡', '🗣️');
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(activeJpModalCard.ja);
+        utter.lang = 'ja-JP';
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        showToast('語音播放失敗，可直接出示大字卡給店員看', '🗣️');
+      }
+    }
+
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { closeJpModal(); closeInfoModal(); }
+    });
+
+    // ------------------------------------------------------------------
+    // 10b. Offline Practical Info & Diagram Modals
+    // ------------------------------------------------------------------
+    const INFO_MODALS = {
+      nahaAirport10A: {
+        badge: 'Day 1 · 離線動線圖',
+        title: '那霸機場 → 國內線 4 號出口 10A 站牌',
+        bodyHtml: `
+          <div class="bg-paper rounded-2xl border-2 border-dashed border-sea/40 p-3">
+            <svg viewBox="0 0 360 225" class="w-full h-auto block" role="img" aria-label="那霸機場國際線前往國內線4號出口10A接駁站牌相對動線圖">
+              <rect x="6" y="6" width="348" height="213" rx="14" fill="#FDF8EC" stroke="#8C6C52" stroke-width="1.2" stroke-dasharray="4 3"/>
+              <!-- Intl terminal -->
+              <rect x="20" y="24" width="110" height="66" rx="10" fill="#DFF1F5" stroke="#277494" stroke-width="2"/>
+              <text x="75" y="48" text-anchor="middle" font-size="11" font-weight="bold" fill="#1F5B75">國際線航廈 1F</text>
+              <text x="75" y="65" text-anchor="middle" font-size="9.5" fill="#3A271B">入境大廳 / 領行李</text>
+              <text x="75" y="80" text-anchor="middle" font-size="8.5" fill="#C0563B">★ 確認「上陸許可」章</text>
+
+              <!-- Walkway arrow -->
+              <path d="M132 57 L206 57" stroke="#4D6145" stroke-width="2.5" stroke-dasharray="5 3"/>
+              <polygon points="206,52 216,57 206,62" fill="#4D6145"/>
+              <text x="171" y="44" text-anchor="middle" font-size="8.8" font-weight="bold" fill="#2D3E2B">室內連通道</text>
+              <text x="171" y="72" text-anchor="middle" font-size="8.2" fill="#6E523D">步行約 3–5 分鐘</text>
+              <text x="171" y="84" text-anchor="middle" font-size="8" fill="#6E523D">跟「国内線 / Domestic」</text>
+
+              <!-- Domestic terminal -->
+              <rect x="218" y="24" width="122" height="66" rx="10" fill="#E7EDE0" stroke="#4D6145" stroke-width="2"/>
+              <text x="279" y="48" text-anchor="middle" font-size="11" font-weight="bold" fill="#2D3E2B">國內線航廈 1F</text>
+              <text x="279" y="65" text-anchor="middle" font-size="9.5" fill="#3A271B">抵達大廳靠外側門</text>
+              <text x="279" y="80" text-anchor="middle" font-size="9" font-weight="bold" fill="#C0563B">找「4番出口」出去</text>
+
+              <!-- Exit 4 -->
+              <path d="M279 90 L279 124" stroke="#C0563B" stroke-width="2.5"/>
+              <polygon points="274,122 279,132 284,122" fill="#C0563B"/>
+              <rect x="226" y="101" width="106" height="19" rx="9" fill="#FBE8E0" stroke="#C0563B" stroke-width="1.2"/>
+              <text x="279" y="114" text-anchor="middle" font-size="9" font-weight="bold" fill="#C0563B">4 號出口（4番）</text>
+
+              <!-- Road / zebra -->
+              <rect x="20" y="136" width="320" height="22" rx="4" fill="#ECE0C3"/>
+              <path d="M250 136 L308 136 L308 158 L250 158 Z" fill="#FDF8EC" opacity="0.65"/>
+              <line x1="256" y1="140" x2="302" y2="140" stroke="#8C6C52" stroke-width="2"/>
+              <line x1="256" y1="147" x2="302" y2="147" stroke="#8C6C52" stroke-width="2"/>
+              <line x1="256" y1="154" x2="302" y2="154" stroke="#8C6C52" stroke-width="2"/>
+              <text x="128" y="151" text-anchor="middle" font-size="8.8" fill="#6E523D">車道（過斑馬線至中央島）</text>
+
+              <!-- Bus Stop 10A -->
+              <rect x="172" y="164" width="168" height="44" rx="10" fill="#FDF0CF" stroke="#D18F3B" stroke-width="2.2"/>
+              <text x="256" y="182" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#7A4B16">🚌 10A 站牌</text>
+              <text x="256" y="198" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#3A271B">OTS 租車接駁集合點</text>
+
+              <text x="22" y="182" font-size="8.5" font-weight="bold" fill="#2D3E2B">小提醒：</text>
+              <text x="22" y="195" font-size="8.2" fill="#6E523D">• 此為相對動線示意圖</text>
+              <text x="22" y="207" font-size="8.2" fill="#6E523D">• 實際請以現場指標為準</text>
+            </svg>
+          </div>
+          <ul class="space-y-1.5 list-disc pl-4 text-sepia-soft">
+            <li>目標 <strong>18:55 前</strong> 到達國內線 1F「<strong>4 番出口</strong>」外側中央島 <strong>10A</strong>。</li>
+            <li>若推行李與推車建議先搭乘寬敞電梯或手扶梯，全程位於 1F 平面直通較省力。</li>
+            <li>OTS 接駁車通常停靠標有 <strong>OTS Rent-a-Car</strong> 字樣的巴士，上車前可確認預約單。</li>
+          </ul>
+        `,
+        footerLinks: [
+          { label: '連線開那霸機場地圖 ↗', url: buildPlaceUrl(P.airport.name, P.airport.id), style: 'bg-sea text-paper-light' }
+        ]
+      },
+      nahaWestParking: {
+        badge: 'Day 1 · 停車速查',
+        title: '那霸西旅店 周邊停車場提醒',
+        bodyHtml: `
+          <div class="bg-forest-soft/75 border border-forest/30 rounded-xl p-3 space-y-1">
+            <div class="font-black text-pine">🏨 飯店附設車位</div>
+            <p class="text-sepia-soft">採<strong>先到先得</strong>制（不可預約）；我們約 21:30 抵達若遇滿位，請直接改停周邊投幣停車場（コインパーキング）。</p>
+          </div>
+          <div class="bg-ochre-soft/80 border border-ochre/40 rounded-xl p-3 space-y-1.5">
+            <div class="font-black text-[#7A4B16]">🅿️ 日本投幣停車 3 檢查</div>
+            <ul class="list-disc pl-4 space-y-1 text-sepia-soft">
+              <li>看清楚看板 <strong>「最大料金 / 夜間最大」</strong> 與適用時段（確認有無跨日重算）。</li>
+              <li>避開標示 <strong>「軽」</strong> 的輕型車專用格，留意 8 人座車高與車寬。</li>
+              <li>準備 ¥1,000 紙鈔與硬幣（部分機器不收 ¥5,000／¥10,000 大鈔）。</li>
+            </ul>
+          </div>
+          <p class="text-[11px] text-sepia-soft">※ 個別停車場費率與空位會隨時變動，點下方按鈕直接看 Google Maps 即時位置與評價最準。</p>
+        `,
+        footerLinks: [
+          { label: '搜尋飯店周邊停車場 ↗', url: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('コインパーキング NAHA-WEST INN 那覇市西'), style: 'bg-sea text-paper-light' }
+        ]
+      },
+      churaumiShows: {
+        badge: 'Day 3 · 節目查詢',
+        title: '美麗海水族館 表演項目＆排程建議',
+        bodyHtml: `
+          <div class="bg-terracotta-soft/75 border border-terracotta/35 rounded-xl p-3 text-terracotta font-semibold">
+            ⚠️ 年末（2026/12/29）場次時刻易有特別調整，這裡不寫死分鐘數避免誤導；入園時請立刻拍下入口看板，或連線查當日官方時刻表！
+          </div>
+          <div class="space-y-2">
+            <div class="bg-paper rounded-xl border border-sepia-line/30 p-3">
+              <div class="font-black text-sea">🐬 沖繩美之海劇場（Okichan Theater 海豚秀）</div>
+              <p class="text-sepia-soft mt-0.5">戶外免另購票，建議提前 10–15 分鐘去搶遮蔽座位；海邊風大備外套。</p>
+            </div>
+            <div class="bg-paper rounded-xl border border-sepia-line/30 p-3">
+              <div class="font-black text-sea">🤿 潛水員秀（Diver Show）</div>
+              <p class="text-sepia-soft mt-0.5">與海豚劇場相鄰，有時會緊接在海豚秀前後安排。</p>
+            </div>
+            <div class="bg-paper rounded-xl border border-sepia-line/30 p-3">
+              <div class="font-black text-sea">🐋 黑潮之海 餵食解說（鯨鯊站立進食）</div>
+              <p class="text-sepia-soft mt-0.5">必看焦點！館內大水槽前人潮多，建議提前找視線好的位置（推車可停兩側緩衝處）。</p>
+            </div>
+            <div class="bg-paper rounded-xl border border-sepia-line/30 p-3">
+              <div class="font-black text-sea">🪸 珊瑚之海＆熱帶魚之海 餵食解說</div>
+              <p class="text-sepia-soft mt-0.5">視孩子體力彈性搭配，09:00–13:00（含午餐）通常都能挑到 2–3 場。</p>
+            </div>
+          </div>
+          <div class="text-[11px] text-sepia-soft font-semibold">
+            建議順玩順序：入園 → 黑潮之海／主館 → 抓準一場海豚秀 → 午餐 → 若想多看可順延至 13:30–14:00 離館。
+          </div>
+        `,
+        footerLinks: [
+          { label: '連線查當日節目時間 ↗', url: 'https://www.google.com/search?q=' + encodeURIComponent('沖縄美ら海水族館 プログラム 時間表'), style: 'bg-sea text-paper-light' },
+          { label: '水族館地圖 ↗', url: buildPlaceUrl(P.churaumi.name, P.churaumi.id), style: 'bg-paper-warm border border-sepia/30 text-sepia' }
+        ]
+      },
+      japanRefuel: {
+        badge: 'Day 9 · 離線教學',
+        title: '日本加油教學（自助 ＆ 人工）',
+        bodyHtml: `
+          <div class="bg-paper rounded-2xl border-2 border-dashed border-terracotta/40 p-3">
+            <svg viewBox="0 0 340 100" class="w-full h-auto block" role="img" aria-label="日本加油槍顏色分辨：紅色レギュラー一般汽油與綠色軽油柴油">
+              <rect x="8" y="8" width="154" height="84" rx="12" fill="#FBE8E0" stroke="#C0563B" stroke-width="2.2"/>
+              <text x="85" y="34" text-anchor="middle" font-size="14" font-weight="bold" fill="#C0563B">🔴 紅色：レギュラー</text>
+              <text x="85" y="54" text-anchor="middle" font-size="11" font-weight="bold" fill="#3A271B">一般無鉛汽油（Regular）</text>
+              <text x="85" y="72" text-anchor="middle" font-size="9.5" fill="#6E523D">多數租賃 8 人座皆加這款</text>
+              <text x="85" y="85" text-anchor="middle" font-size="8.5" fill="#C0563B">※ 請仍核對油箱蓋內貼紙</text>
+
+              <rect x="178" y="8" width="154" height="84" rx="12" fill="#E7EDE0" stroke="#4D6145" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <text x="255" y="34" text-anchor="middle" font-size="14" font-weight="bold" fill="#2D3E2B">🟢 綠色：軽油</text>
+              <text x="255" y="54" text-anchor="middle" font-size="11" font-weight="bold" fill="#3A271B">柴油（Diesel）</text>
+              <text x="255" y="72" text-anchor="middle" font-size="9.5" fill="#C0563B">⚠ 別加錯！加錯會損壞引擎</text>
+              <text x="255" y="85" text-anchor="middle" font-size="8.5" fill="#6E523D">（黃色通常是ハイオク 98）</text>
+            </svg>
+          </div>
+          <div class="bg-forest-soft/75 border border-forest/30 rounded-xl p-3 space-y-1.5">
+            <div class="font-black text-pine">⛽ 自助加油（セルフ）7 步驟</div>
+            <ol class="list-decimal pl-4 space-y-1 text-sepia-soft">
+              <li>停妥後<strong>熄火</strong>、拉開駕駛座旁油箱蓋開關（確認方向）。</li>
+              <li>螢幕選語言（多有中文）→ 選付款方式（現金或信用卡）。</li>
+              <li>油種選 <strong>レギュラー（紅）</strong> → 油量選 <strong>満タン（加滿）</strong>。</li>
+              <li>先碰機台旁<strong>去靜電貼片</strong>（静電気除去シート）再旋開油蓋。</li>
+              <li>拿起<strong>紅色油槍</strong>插到底扣住扳機，聽到「喀」跳停即停手（別硬塞）。</li>
+              <li>旋緊油箱蓋、關外蓋，將油槍放回原位。</li>
+              <li>務必領取<strong>收據（レシート／領収書）</strong>交給 OTS 檢查！（現金找零請留意旁邊精算機）。</li>
+            </ol>
+          </div>
+          <div class="bg-ochre-soft/80 border border-ochre/40 rounded-xl p-3 space-y-1.5">
+            <div class="font-black text-[#7A4B16]">🗣️ 若遇到人工加油站（フル）</div>
+            <p class="text-sepia-soft">直接出示日文大字卡：</p>
+            <div class="font-story font-black text-sm text-sepia bg-paper-light border border-dashed border-sepia-line/40 rounded-lg px-2.5 py-2">
+              レギュラー満タンでお願いします。レシート（領収書）をください。
+            </div>
+          </div>
+          <p class="text-[11px] text-sepia-soft">推薦站點：<strong>ENEOS加油站 豐崎店</strong>（離 DMM 僅 600 m、離 OTS 僅 67 m；平時 08:00–19:00，12/30 後確認 1/4 營業）。</p>
+        `,
+        footerLinks: [
+          { label: '開 ENEOS 豐崎店地圖 ↗', url: buildPlaceUrl(P.eneosToyosaki.name, P.eneosToyosaki.id), style: 'bg-sea text-paper-light' },
+          { label: '開日文加油大字卡', action: "closeInfoModal(); switchTab('jp'); openJpModal(5);", style: 'bg-forest text-paper-light' }
+        ]
+      }
+    };
+
+    function openInfoModal(key) {
+      const data = INFO_MODALS[key];
+      const modal = document.getElementById('info-modal');
+      if (!data || !modal) return;
+      document.getElementById('info-modal-badge').textContent = data.badge;
+      document.getElementById('info-modal-title').textContent = data.title;
+      document.getElementById('info-modal-body').innerHTML = data.bodyHtml;
+      const footer = document.getElementById('info-modal-footer');
+      if (footer) {
+        const linksHtml = (data.footerLinks || []).map(l => {
+          if (l.url) {
+            return `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="btn-storybook text-xs font-bold px-3.5 py-2 rounded-full ${l.style || 'bg-sea text-paper-light'}">${escapeHtml(l.label)}</a>`;
+          }
+          return `<button type="button" onclick="${l.action}" class="btn-storybook text-xs font-bold px-3.5 py-2 rounded-full ${l.style || 'bg-forest text-paper-light'}">${escapeHtml(l.label)}</button>`;
+        }).join('');
+        footer.innerHTML = linksHtml + `<button type="button" onclick="closeInfoModal()" class="btn-storybook bg-paper-warm border border-sepia-line/35 text-sepia text-xs font-bold px-4 py-2 rounded-full">關閉</button>`;
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeInfoModal(event) {
+      if (event && event.target !== event.currentTarget) return;
+      const modal = document.getElementById('info-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // 11. Notes, Emergency & Checklist Rendering
+    // ------------------------------------------------------------------
+    function renderNotesAndEmergency() {
+      const notesWrap = document.getElementById('notes-container');
+      const emergWrap = document.getElementById('emergency-container');
+      if (notesWrap) {
+        notesWrap.innerHTML = TRAVEL_NOTES.map(n => `
+          <div class="sketch-subcard p-3.5 ${n.color}">
+            <h4 class="font-story text-sm font-black text-sepia flex items-center gap-1.5">
+              <span>${n.icon}</span><span>${escapeHtml(n.title)}</span>
+            </h4>
+            <p class="text-xs text-sepia-soft mt-1 leading-relaxed">${escapeHtml(n.body)}</p>
+          </div>
+        `).join('');
+      }
+      if (emergWrap) {
+        emergWrap.innerHTML = EMERGENCY_CONTACTS.map(e => `
+          <div class="bg-paper-light sketch-subcard p-3 flex items-center justify-between gap-2 text-xs">
+            <div class="min-w-0">
+              <div class="font-black text-sepia">${escapeHtml(e.label)}</div>
+              <div class="text-[11px] text-sepia-soft mt-0.5">${escapeHtml(e.desc)}</div>
+            </div>
+            <a href="tel:${escapeHtml(e.num.replace(/[^0-9+]/g, ''))}" class="btn-storybook flex-shrink-0 bg-terracotta text-paper-light font-black px-3 py-1.5 rounded-full shadow-sm whitespace-nowrap">
+              ${escapeHtml(e.num)}
+            </a>
+          </div>
+        `).join('');
+      }
+    }
+
+    function toggleCheckItem(id) {
+      checkState[id] = !checkState[id];
+      saveCheckState();
+      renderChecklist();
+    }
+
+    function resetChecklist() {
+      checkState = {};
+      saveCheckState();
+      renderChecklist();
+      showToast('已清空打勾紀錄，可重新巡檢', '🔄');
+    }
+
+    function renderChecklist() {
+      const wrap = document.getElementById('checklist-container');
+      const txt = document.getElementById('checklist-progress-text');
+      const bar = document.getElementById('checklist-progress-bar');
+      if (!wrap) return;
+
+      const total = CHECKLIST_ITEMS.length;
+      const done = CHECKLIST_ITEMS.filter(i => checkState[i.id]).length;
+      if (txt) txt.textContent = `${done} / ${total}`;
+      if (bar) bar.style.width = `${total ? Math.round((done / total) * 100) : 0}%`;
+
+      const groups = {};
+      CHECKLIST_ITEMS.forEach(item => {
+        if (!groups[item.cat]) groups[item.cat] = [];
+        groups[item.cat].push(item);
+      });
+
+      wrap.innerHTML = Object.entries(groups).map(([cat, items]) => `
+        <div class="space-y-2">
+          <div class="text-xs font-black text-forest border-b border-dashed border-forest/30 pb-1">${escapeHtml(cat)}</div>
+          ${items.map(it => {
+            const checked = !!checkState[it.id];
+            return `
+              <label class="flex items-start gap-2.5 bg-paper-light sketch-subcard p-2.5 cursor-pointer select-none">
+                <input type="checkbox" class="story-check mt-0.5" ${checked ? 'checked' : ''} onchange="toggleCheckItem('${it.id}')" />
+                <div class="min-w-0 flex-1 text-xs">
+                  <span class="${checked ? 'line-through text-sepia-soft opacity-75' : 'text-sepia font-semibold'}">${escapeHtml(it.label)}</span>
+                  ${it.doneNote ? `<span class="ml-1.5 text-[10px] font-bold bg-forest-soft text-forest px-1.5 py-0.5 rounded">${escapeHtml(it.doneNote)}</span>` : ''}
+                </div>
+              </label>
+            `;
+          }).join('')}
+        </div>
+      `).join('');
+    }
+
+    // ------------------------------------------------------------------
+    // 12. Custom Family Cover Photo Storage (IndexedDB) + Cel-Shaded Canvas
+    // ------------------------------------------------------------------
+    const HERO_PHOTO_DB_NAME = 'mj_okinawa_cover_db';
+    const HERO_PHOTO_STORE = 'cover';
+    const HERO_PHOTO_KEY = 'family_hero';
+    const HERO_META_KEY = 'mj_okinawa_cover_meta_v1';
+
+    let hasCustomHeroPhoto = false;
+    let heroPhotoObjectUrl = null;
+    let heroPhotoMeta = { fit: 'natural', posY: 28 };
+
+    function loadHeroMeta() {
+      try {
+        const raw = localStorage.getItem(HERO_META_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            heroPhotoMeta.fit = parsed.fit === 'cover' ? 'cover' : 'natural';
+            heroPhotoMeta.posY = Math.max(0, Math.min(100, Number(parsed.posY) || 28));
+          }
+        }
+      } catch (err) {}
+    }
+
+    function saveHeroMeta() {
+      try {
+        localStorage.setItem(HERO_META_KEY, JSON.stringify(heroPhotoMeta));
+      } catch (err) {}
+    }
+
+    function openHeroDb() {
+      return new Promise((resolve, reject) => {
+        try {
+          if (!window.indexedDB) { reject(new Error('IndexedDB unavailable')); return; }
+          const req = window.indexedDB.open(HERO_PHOTO_DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(HERO_PHOTO_STORE)) {
+              db.createObjectStore(HERO_PHOTO_STORE);
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error || new Error('DB open failed'));
+        } catch (err) { reject(err); }
+      });
+    }
+
+    async function saveHeroBlobToDb(blob) {
+      const db = await openHeroDb();
+      return new Promise((resolve, reject) => {
+        try {
+          const tx = db.transaction(HERO_PHOTO_STORE, 'readwrite');
+          tx.objectStore(HERO_PHOTO_STORE).put(blob, HERO_PHOTO_KEY);
+          tx.oncomplete = () => { db.close(); resolve(); };
+          tx.onerror = () => { db.close(); reject(tx.error); };
+        } catch (err) { db.close(); reject(err); }
+      });
+    }
+
+    async function loadHeroBlobFromDb() {
+      const db = await openHeroDb();
+      return new Promise((resolve, reject) => {
+        try {
+          const tx = db.transaction(HERO_PHOTO_STORE, 'readonly');
+          const getReq = tx.objectStore(HERO_PHOTO_STORE).get(HERO_PHOTO_KEY);
+          getReq.onsuccess = () => { db.close(); resolve(getReq.result || null); };
+          getReq.onerror = () => { db.close(); reject(getReq.error); };
+        } catch (err) { db.close(); reject(err); }
+      });
+    }
+
+    async function deleteHeroBlobFromDb() {
+      const db = await openHeroDb();
+      return new Promise((resolve, reject) => {
+        try {
+          const tx = db.transaction(HERO_PHOTO_STORE, 'readwrite');
+          tx.objectStore(HERO_PHOTO_STORE).delete(HERO_PHOTO_KEY);
+          tx.oncomplete = () => { db.close(); resolve(); };
+          tx.onerror = () => { db.close(); reject(tx.error); };
+        } catch (err) { db.close(); reject(err); }
+      });
+    }
+
+    function downscaleImageFile(file) {
+      return new Promise(resolve => {
+        let tempUrl = null;
+        try {
+          tempUrl = URL.createObjectURL(file);
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const maxW = 1600;
+              const ratio = img.width > maxW ? (maxW / img.width) : 1;
+              const w = Math.max(1, Math.round(img.width * ratio));
+              const h = Math.max(1, Math.round(img.height * ratio));
+              const c = document.createElement('canvas');
+              c.width = w; c.height = h;
+              c.getContext('2d').drawImage(img, 0, 0, w, h);
+              if (c.toBlob) {
+                c.toBlob(blob => { URL.revokeObjectURL(tempUrl); resolve(blob || file); }, 'image/jpeg', 0.88);
+              } else { URL.revokeObjectURL(tempUrl); resolve(file); }
+            } catch (err) { URL.revokeObjectURL(tempUrl); resolve(file); }
+          };
+          img.onerror = () => { if (tempUrl) URL.revokeObjectURL(tempUrl); resolve(file); };
+          img.src = tempUrl;
+        } catch (err) { if (tempUrl) URL.revokeObjectURL(tempUrl); resolve(file); }
+      });
+    }
+
+    function updateHeroCoverUI() {
+      const wrap = document.getElementById('hero-cover-wrap');
+      const canvas = document.getElementById('ghibli-hero-canvas');
+      const img = document.getElementById('hero-custom-photo');
+      const stamp = document.getElementById('hero-okinawa-stamp');
+      const badge = document.getElementById('hero-caption-badge');
+      const btnText = document.getElementById('hero-upload-btn-text');
+      const controls = document.getElementById('hero-photo-controls');
+      const posWrap = document.getElementById('hero-pos-wrap');
+      const fitHint = document.getElementById('hero-fit-hint');
+      const fitBtn = document.getElementById('hero-fit-btn');
+      const slider = document.getElementById('hero-pos-slider');
+      if (!wrap || !canvas || !img) return;
+
+      if (hasCustomHeroPhoto) {
+        if (heroRafId) { cancelAnimationFrame(heroRafId); heroRafId = null; }
+        wrap.classList.add('has-custom-photo');
+        canvas.classList.add('hidden');
+        canvas.hidden = true;
+        canvas.style.setProperty('display', 'none', 'important');
+        img.classList.remove('hidden');
+        img.hidden = false;
+        img.style.setProperty('display', 'block', 'important');
+        if (stamp) stamp.classList.remove('hidden');
+        if (badge) badge.textContent = 'MJ Family · 2026';
+        if (btnText) btnText.textContent = '更換封面';
+        if (controls) controls.classList.remove('hidden');
+        if (slider) slider.value = String(heroPhotoMeta.posY);
+
+        if (heroPhotoMeta.fit === 'natural') {
+          wrap.classList.add('photo-natural');
+          img.className = 'w-full h-auto block select-none';
+          img.style.objectPosition = '50% 50%';
+          if (posWrap) posWrap.classList.add('hidden');
+          if (fitHint) fitHint.classList.remove('hidden');
+          if (fitBtn) fitBtn.textContent = '切換寬版';
+        } else {
+          wrap.classList.remove('photo-natural');
+          img.className = 'w-full h-full object-cover select-none';
+          img.style.objectPosition = `50% ${heroPhotoMeta.posY}%`;
+          if (posWrap) posWrap.classList.remove('hidden');
+          if (fitHint) fitHint.classList.add('hidden');
+          if (fitBtn) fitBtn.textContent = '完整比例';
+        }
+      } else {
+        wrap.classList.remove('has-custom-photo', 'photo-natural');
+        canvas.classList.remove('hidden');
+        canvas.hidden = false;
+        canvas.style.setProperty('display', 'block');
+        img.classList.add('hidden');
+        img.hidden = true;
+        img.style.setProperty('display', 'none', 'important');
+        if (stamp) stamp.classList.add('hidden');
+        if (badge) badge.textContent = 'Okinawa Winter Trip · 2026';
+        if (btnText) btnText.textContent = '更換封面';
+        if (controls) controls.classList.add('hidden');
+      }
+    }
+
+    function applyHeroPhotoBlob(blob) {
+      const img = document.getElementById('hero-custom-photo');
+      if (!img || !blob) return;
+      if (heroPhotoObjectUrl) { try { URL.revokeObjectURL(heroPhotoObjectUrl); } catch (err) {} }
+      heroPhotoObjectUrl = URL.createObjectURL(blob);
+      img.onerror = () => {
+        hasCustomHeroPhoto = false;
+        updateHeroCoverUI();
+        setTimeout(() => { try { initHeroCanvas(); } catch (e) {} }, 40);
+        showToast('照片讀取失敗，已切回沖繩風景封面', '⚠️');
+      };
+      img.src = heroPhotoObjectUrl;
+      hasCustomHeroPhoto = true;
+      updateHeroCoverUI();
+    }
+
+    async function loadSavedHeroPhoto() {
+      loadHeroMeta();
+      try {
+        const blob = await loadHeroBlobFromDb();
+        if (blob) { applyHeroPhotoBlob(blob); return true; }
+      } catch (err) {}
+      hasCustomHeroPhoto = false;
+      updateHeroCoverUI();
+      return false;
+    }
+
+    function triggerHeroPhotoPicker() {
+      const input = document.getElementById('hero-photo-input');
+      if (input) input.click();
+    }
+
+    async function handleHeroPhotoUpload(event) {
+      const input = event && event.target;
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      if (!file.type || !file.type.startsWith('image/')) {
+        showToast('請選擇圖片檔案（JPG / PNG / WebP）', '⚠️');
+        return;
+      }
+      try {
+        const optimizedBlob = await downscaleImageFile(file);
+        heroPhotoMeta.fit = 'natural';
+        saveHeroMeta();
+        applyHeroPhotoBlob(optimizedBlob);
+        try {
+          await saveHeroBlobToDb(optimizedBlob);
+          showToast('已換上你們五口的專屬封面並存於此裝置！', '🖼️');
+        } catch (dbErr) {
+          showToast('已套用封面（預覽關閉後需再重選）', '🖼️');
+        }
+      } catch (err) {
+        showToast('讀取照片時發生錯誤，請再試一次', '⚠️');
+      } finally {
+        if (input) input.value = '';
+      }
+    }
+
+    function updateHeroPhotoPosition(val) {
+      heroPhotoMeta.posY = Math.max(0, Math.min(100, Number(val) || 28));
+      saveHeroMeta();
+      const img = document.getElementById('hero-custom-photo');
+      if (img && heroPhotoMeta.fit === 'cover') {
+        img.style.objectPosition = `50% ${heroPhotoMeta.posY}%`;
+      }
+    }
+
+    function toggleHeroPhotoFit() {
+      heroPhotoMeta.fit = heroPhotoMeta.fit === 'natural' ? 'cover' : 'natural';
+      saveHeroMeta();
+      updateHeroCoverUI();
+      showToast(heroPhotoMeta.fit === 'natural' ? '已切至完整比例（五口不裁切）' : '已切至寬版封面（可拖曳上下位置）', '📐');
+    }
+
+    async function resetHeroPhoto() {
+      hasCustomHeroPhoto = false;
+      if (heroPhotoObjectUrl) {
+        try { URL.revokeObjectURL(heroPhotoObjectUrl); } catch (err) {}
+        heroPhotoObjectUrl = null;
+      }
+      const img = document.getElementById('hero-custom-photo');
+      if (img) img.removeAttribute('src');
+      try { await deleteHeroBlobFromDb(); } catch (err) {}
+      updateHeroCoverUI();
+      heroStaticBuffer = null;
+      setTimeout(() => { try { initHeroCanvas(); } catch (e) {} }, 40);
+      showToast('已復原為沖繩手繪海景封面', '🌊');
+    }
+
+    let heroStaticBuffer = null;
+    let heroRafId = null;
+    let heroLogicalW = 720;
+    let heroLogicalH = 387;
+    let heroMotes = [];
+    let heroResizeTimer = null;
+
+    function createRng(seed) {
+      let t = seed >>> 0;
+      return function () {
+        t += 0x6D2B79F5;
+        let r = Math.imul(t ^ (t >>> 15), 1 | t);
+        r ^= r + Math.imul(r ^ (r >>> 7), 61 | r);
+        return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function fillRoundedRectCompat(ctx, x, y, w, h, r) {
+      const rr = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rr, y);
+      ctx.lineTo(x + w - rr, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
+      ctx.lineTo(x + w, y + h - rr);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+      ctx.lineTo(x + rr, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
+      ctx.lineTo(x, y + rr);
+      ctx.quadraticCurveTo(x, y, x + rr, y);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function paintGhibliOkinawaScene(ctx, W, H) {
+      const rand = createRng(20261227);
+      const sx = x => (x / 720) * W;
+      const sy = y => (y / 387) * H;
+      const sc = v => (v / 720) * W;
+      const ink = '#3D2B1F';
+
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, sy(220));
+      skyGrad.addColorStop(0.0, '#2B7DC2');
+      skyGrad.addColorStop(0.45, '#5FB0E0');
+      skyGrad.addColorStop(0.84, '#BFE6F2');
+      skyGrad.addColorStop(1.0, '#FBF1D1');
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, W, sy(224));
+
+      const sunGlow = ctx.createRadialGradient(sx(565), sy(76), sc(10), sx(565), sy(76), sc(175));
+      sunGlow.addColorStop(0, 'rgba(255,250,224,0.9)');
+      sunGlow.addColorStop(0.35, 'rgba(255,234,174,0.34)');
+      sunGlow.addColorStop(1, 'rgba(255,234,174,0)');
+      ctx.fillStyle = sunGlow;
+      ctx.fillRect(0, 0, W, sy(224));
+
+      function drawCelCloud(puffs) {
+        ctx.fillStyle = '#B8CDE0';
+        puffs.forEach(([cx, cy, r]) => { ctx.beginPath(); ctx.arc(sx(cx), sy(cy + r * 0.16), sc(r), 0, Math.PI * 2); ctx.fill(); });
+        ctx.fillStyle = '#F3F0E4';
+        puffs.forEach(([cx, cy, r]) => { ctx.beginPath(); ctx.arc(sx(cx + r * 0.04), sy(cy - r * 0.05), sc(r * 0.94), 0, Math.PI * 2); ctx.fill(); });
+        ctx.fillStyle = '#FFFDF7';
+        puffs.forEach(([cx, cy, r]) => { ctx.beginPath(); ctx.arc(sx(cx + r * 0.14), sy(cy - r * 0.2), sc(r * 0.72), 0, Math.PI * 2); ctx.fill(); });
+      }
+      drawCelCloud([[265, 166, 28], [308, 148, 38], [358, 118, 48], [412, 108, 44], [456, 134, 38], [496, 158, 28], [338, 172, 30], [428, 166, 34]]);
+      drawCelCloud([[585, 166, 24], [620, 152, 32], [656, 168, 25]]);
+
+      ctx.fillStyle = '#7AAEB0';
+      ctx.beginPath();
+      ctx.moveTo(sx(240), sy(210));
+      ctx.quadraticCurveTo(sx(340), sy(168), sx(455), sy(182));
+      ctx.quadraticCurveTo(sx(530), sy(162), sx(615), sy(186));
+      ctx.lineTo(sx(725), sy(196)); ctx.lineTo(sx(725), sy(214)); ctx.lineTo(sx(240), sy(214));
+      ctx.closePath(); ctx.fill();
+
+      ctx.fillStyle = '#4C7A5C';
+      ctx.beginPath();
+      ctx.moveTo(sx(485), sy(208));
+      ctx.quadraticCurveTo(sx(568), sy(172), sx(655), sy(180));
+      ctx.quadraticCurveTo(sx(695), sy(176), sx(725), sy(188));
+      ctx.lineTo(sx(725), sy(214)); ctx.lineTo(sx(485), sy(214));
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = 'rgba(58,39,27,0.35)';
+      ctx.lineWidth = Math.max(0.8, sc(1.1));
+      ctx.stroke();
+
+      ctx.fillStyle = '#FFFBF0';
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = Math.max(0.8, sc(1.1));
+      ctx.beginPath();
+      ctx.moveTo(sx(613), sy(178)); ctx.lineTo(sx(615.5), sy(160));
+      ctx.lineTo(sx(619.5), sy(160)); ctx.lineTo(sx(622), sy(178));
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#C0563B';
+      ctx.fillRect(sx(614.6), sy(157.5), sc(5.8), sy(3.2));
+
+      const seaGrad = ctx.createLinearGradient(0, sy(204), 0, sy(270));
+      seaGrad.addColorStop(0.0, '#1D6B94');
+      seaGrad.addColorStop(0.32, '#2B93B0');
+      seaGrad.addColorStop(0.68, '#5EC2C4');
+      seaGrad.addColorStop(1.0, '#AEE6DA');
+      ctx.fillStyle = seaGrad;
+      ctx.fillRect(0, sy(204), W, sy(70));
+
+      ctx.strokeStyle = '#3A271B';
+      ctx.lineWidth = Math.max(2.6, sc(4.4));
+      ctx.beginPath(); ctx.moveTo(sx(274), sy(209)); ctx.quadraticCurveTo(sx(398), sy(182), sx(520), sy(209)); ctx.stroke();
+      ctx.strokeStyle = '#FFFBF2';
+      ctx.lineWidth = Math.max(1.8, sc(3.0));
+      ctx.beginPath(); ctx.moveTo(sx(274), sy(209)); ctx.quadraticCurveTo(sx(398), sy(182), sx(520), sy(209)); ctx.stroke();
+      ctx.strokeStyle = '#FFFBF2';
+      ctx.lineWidth = Math.max(0.8, sc(1.3));
+      for (let bx = 304; bx <= 490; bx += 36) {
+        const t = (bx - 274) / 246;
+        const by = (1 - t) * (1 - t) * 209 + 2 * (1 - t) * t * 182 + t * t * 209;
+        ctx.beginPath(); ctx.moveTo(sx(bx), sy(by + 1)); ctx.lineTo(sx(bx), sy(214)); ctx.stroke();
+      }
+
+      ctx.fillStyle = 'rgba(255,253,245,0.28)';
+      for (let i = 0; i < 42; i++) {
+        ctx.fillRect(sx(275 + rand() * 440), sy(212 + rand() * 48), sc(8 + rand() * 20), Math.max(1, sy(1.4)));
+      }
+      ctx.strokeStyle = '#FFFDF5';
+      ctx.lineWidth = Math.max(1.6, sc(2.6));
+      ctx.beginPath();
+      ctx.moveTo(sx(312), sy(256));
+      ctx.quadraticCurveTo(sx(435), sy(247), sx(565), sy(254));
+      ctx.quadraticCurveTo(sx(645), sy(258), sx(725), sy(246));
+      ctx.stroke();
+
+      ctx.fillStyle = '#56784B';
+      ctx.beginPath();
+      ctx.moveTo(0, sy(196));
+      ctx.quadraticCurveTo(sx(145), sy(168), sx(285), sy(204));
+      ctx.quadraticCurveTo(sx(375), sy(226), sx(445), sy(270));
+      ctx.lineTo(0, sy(305)); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#7E9E5E';
+      ctx.beginPath();
+      ctx.moveTo(0, sy(198));
+      ctx.quadraticCurveTo(sx(138), sy(172), sx(268), sy(204));
+      ctx.quadraticCurveTo(sx(165), sy(212), 0, sy(236));
+      ctx.closePath(); ctx.fill();
+
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = Math.max(1.0, sc(1.45));
+      ctx.fillStyle = '#DFD1B4';
+      ctx.fillRect(sx(156), sy(236), sc(142), sy(22));
+      ctx.strokeRect(sx(156), sy(236), sc(142), sy(22));
+      for (let st = 0; st < 20; st++) {
+        const rx = 160 + (st % 7) * 19 + (Math.floor(st / 7) % 2) * 7;
+        const ry = 239 + Math.floor(st / 7) * 6.5;
+        ctx.fillStyle = st % 2 === 0 ? '#EFE5CE' : '#C8B899';
+        fillRoundedRectCompat(ctx, sx(rx), sy(ry), sc(14), sy(4.8), 2);
+      }
+      ctx.fillStyle = '#E8CF9F';
+      ctx.fillRect(sx(176), sy(206), sc(102), sy(31));
+      ctx.strokeRect(sx(176), sy(206), sc(102), sy(31));
+      ctx.fillStyle = '#533A28';
+      ctx.fillRect(sx(186), sy(211), sc(82), sy(25));
+      ctx.fillStyle = '#FCE298';
+      ctx.fillRect(sx(196), sy(214), sc(30), sy(20));
+      ctx.fillRect(sx(235), sy(216), sc(24), sy(18));
+      ctx.strokeStyle = '#533A28';
+      ctx.lineWidth = Math.max(0.9, sc(1.2));
+      ctx.strokeRect(sx(196), sy(214), sc(30), sy(20));
+      ctx.beginPath(); ctx.moveTo(sx(211), sy(214)); ctx.lineTo(sx(211), sy(234)); ctx.stroke();
+
+      ctx.fillStyle = '#C95A3F';
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = Math.max(1.1, sc(1.6));
+      ctx.beginPath();
+      ctx.moveTo(sx(158), sy(210));
+      ctx.quadraticCurveTo(sx(227), sy(173), sx(296), sy(210));
+      ctx.lineTo(sx(291), sy(215));
+      ctx.quadraticCurveTo(sx(227), sy(195), sx(163), sy(215));
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = '#FFF5E0';
+      ctx.lineWidth = Math.max(1, sc(1.6));
+      ctx.setLineDash([sc(5), sc(4)]);
+      ctx.beginPath(); ctx.moveTo(sx(176), sy(204)); ctx.quadraticCurveTo(sx(227), sy(183), sx(278), sy(204)); ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#739557';
+      ctx.beginPath();
+      ctx.moveTo(0, sy(266));
+      ctx.quadraticCurveTo(sx(175), sy(248), sx(350), sy(272));
+      ctx.quadraticCurveTo(sx(520), sy(292), sx(725), sy(254));
+      ctx.lineTo(sx(725), sy(387)); ctx.lineTo(0, sy(387)); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#4B6E43';
+      ctx.beginPath();
+      ctx.moveTo(0, sy(318));
+      ctx.quadraticCurveTo(sx(240), sy(305), sx(480), sy(328));
+      ctx.quadraticCurveTo(sx(620), sy(335), sx(725), sy(305));
+      ctx.lineTo(sx(725), sy(387)); ctx.lineTo(0, sy(387)); ctx.closePath(); ctx.fill();
+
+      ctx.fillStyle = '#F2DCAB';
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = Math.max(0.9, sc(1.3));
+      ctx.beginPath();
+      ctx.moveTo(0, sy(296));
+      ctx.quadraticCurveTo(sx(200), sy(270), sx(395), sy(298));
+      ctx.quadraticCurveTo(sx(565), sy(322), sx(725), sy(280));
+      ctx.lineTo(sx(725), sy(314));
+      ctx.quadraticCurveTo(sx(565), sy(354), sx(395), sy(326));
+      ctx.quadraticCurveTo(sx(200), sy(298), 0, sy(326));
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+
+      const carX = sx(380), carY = sy(276);
+      ctx.fillStyle = 'rgba(42,32,22,0.28)';
+      ctx.beginPath(); ctx.ellipse(carX + sc(32), carY + sy(31), sc(31), sy(4), 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#FDF6E2';
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = Math.max(1.1, sc(1.6));
+      ctx.beginPath();
+      ctx.moveTo(carX + sc(3), carY + sy(16));
+      ctx.quadraticCurveTo(carX + sc(4), carY + sy(6), carX + sc(15), carY + sy(6));
+      ctx.lineTo(carX + sc(42), carY + sy(6));
+      ctx.quadraticCurveTo(carX + sc(50), carY + sy(6), carX + sc(54), carY + sy(16));
+      ctx.lineTo(carX + sc(60), carY + sy(18));
+      ctx.quadraticCurveTo(carX + sc(62), carY + sy(23), carX + sc(60), carY + sy(27));
+      ctx.lineTo(carX + sc(2), carY + sy(27));
+      ctx.quadraticCurveTo(carX + sc(1), carY + sy(21), carX + sc(3), carY + sy(16));
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#5F714C';
+      ctx.fillRect(carX + sc(2.2), carY + sy(19.5), sc(58.5), sy(7.2));
+      ctx.strokeRect(carX + sc(2.2), carY + sy(19.5), sc(58.5), sy(7.2));
+      ctx.fillStyle = '#C0E2EA';
+      [10, 26].forEach(wx => {
+        ctx.fillRect(carX + sc(wx), carY + sy(9.2), sc(13), sy(7.5));
+        ctx.strokeRect(carX + sc(wx), carY + sy(9.2), sc(13), sy(7.5));
+      });
+      ctx.fillRect(carX + sc(42), carY + sy(9.2), sc(9), sy(7.5));
+      ctx.strokeRect(carX + sc(42), carY + sy(9.2), sc(9), sy(7.5));
+      ctx.fillStyle = '#D99B45';
+      ctx.fillRect(carX + sc(18), carY + sy(2.2), sc(17), sy(3.6));
+      ctx.strokeRect(carX + sc(18), carY + sy(2.2), sc(17), sy(3.6));
+      [15, 48].forEach(wx => {
+        ctx.fillStyle = ink;
+        ctx.beginPath(); ctx.arc(carX + sc(wx), carY + sy(27.8), sc(5.1), 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#F5ECD2';
+        ctx.beginPath(); ctx.arc(carX + sc(wx), carY + sy(27.8), sc(2.2), 0, Math.PI * 2); ctx.fill();
+      });
+
+      ctx.fillStyle = '#5B3E2A';
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = Math.max(1.1, sc(1.7));
+      ctx.beginPath();
+      ctx.moveTo(sx(48), sy(285));
+      ctx.quadraticCurveTo(sx(56), sy(222), sx(46), sy(142));
+      ctx.lineTo(sx(78), sy(142));
+      ctx.quadraticCurveTo(sx(80), sy(220), sx(98), sy(288));
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+
+      function drawCelCanopy(centers, shadeCol, midCol, hiCol) {
+        ctx.fillStyle = shadeCol;
+        centers.forEach(([x, y, r]) => { ctx.beginPath(); ctx.arc(sx(x), sy(y + r * 0.12), sc(r), 0, Math.PI * 2); ctx.fill(); });
+        ctx.fillStyle = midCol;
+        centers.forEach(([x, y, r]) => { ctx.beginPath(); ctx.arc(sx(x + r * 0.08), sy(y - r * 0.05), sc(r * 0.88), 0, Math.PI * 2); ctx.fill(); });
+        ctx.fillStyle = hiCol;
+        centers.forEach(([x, y, r]) => { ctx.beginPath(); ctx.arc(sx(x + r * 0.2), sy(y - r * 0.2), sc(r * 0.56), 0, Math.PI * 2); ctx.fill(); });
+      }
+      drawCelCanopy([[25, 118, 56], [86, 82, 62], [148, 96, 48], [45, 42, 52], [116, 36, 46], [182, 64, 42], [-6, 80, 48]], '#264731', '#487043', '#96B562');
+      drawCelCanopy([[684, 248, 52], [722, 196, 54], [652, 294, 44], [712, 294, 48]], '#264731', '#487043', '#A1BA67');
+
+      [[644, 286], [668, 258], [692, 276], [282, 232]].forEach(([hx, hy]) => {
+        ctx.fillStyle = '#D95A4B';
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = Math.max(0.8, sc(1.1));
+        ctx.beginPath(); ctx.arc(sx(hx), sy(hy), sc(5.2), 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#FDE79E';
+        ctx.beginPath(); ctx.arc(sx(hx), sy(hy), sc(1.8), 0, Math.PI * 2); ctx.fill();
+      });
+
+      for (let fl = 0; fl < 26; fl++) {
+        const fx = sx(rand() * 700);
+        const fy = sy(326 + rand() * 48);
+        ctx.fillStyle = fl % 3 === 0 ? '#FFFDF2' : (fl % 3 === 1 ? '#F7D467' : '#E06E5B');
+        ctx.beginPath(); ctx.arc(fx, fy, sc(2 + rand() * 1.8), 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    function setupHeroBuffer() {
+      const canvas = document.getElementById('ghibli-hero-canvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      heroLogicalW = rect.width;
+      heroLogicalH = rect.height;
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+
+      heroStaticBuffer = document.createElement('canvas');
+      heroStaticBuffer.width = canvas.width;
+      heroStaticBuffer.height = canvas.height;
+      const bctx = heroStaticBuffer.getContext('2d');
+      bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      paintGhibliOkinawaScene(bctx, heroLogicalW, heroLogicalH);
+
+      const rand = createRng(9911);
+      heroMotes = Array.from({ length: 14 }, () => ({
+        x: rand() * heroLogicalW,
+        y: rand() * heroLogicalH * 0.85,
+        r: 0.9 + rand() * 1.8,
+        speedX: 0.08 + rand() * 0.14,
+        phase: rand() * Math.PI * 2
+      }));
+      renderHeroFrame(0);
+    }
+
+    function renderHeroFrame(timeMs) {
+      const canvas = document.getElementById('ghibli-hero-canvas');
+      if (!canvas || !heroStaticBuffer) return;
+      const ctx = canvas.getContext('2d');
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const W = heroLogicalW, H = heroLogicalH;
+
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.drawImage(heroStaticBuffer, 0, 0);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const t = timeMs * 0.0014;
+      for (let i = 0; i < 16; i++) {
+        const sparkX = ((505 + Math.sin(i * 2.1) * 80) / 720) * W;
+        const sparkY = ((216 + (i % 6) * 6.5) / 387) * H;
+        const alpha = 0.25 + 0.55 * Math.pow(Math.sin(t + i * 1.3), 2);
+        ctx.fillStyle = `rgba(255,248,220,${alpha.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.ellipse(sparkX, sparkY, (4 + (i % 4) * 3) * (W / 720), Math.max(0.8, 1.3 * (H / 387)), 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      heroMotes.forEach(m => {
+        const mx = (m.x + timeMs * 0.008 * m.speedX * 6) % (W + 16) - 8;
+        const my = m.y + Math.sin(t * 0.8 + m.phase) * 5;
+        ctx.fillStyle = 'rgba(255,253,240,0.68)';
+        ctx.beginPath();
+        ctx.arc(mx, my, m.r * (W / 720), 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    function startHeroLoop() {
+      if (heroRafId) cancelAnimationFrame(heroRafId);
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced) { renderHeroFrame(0); return; }
+      function tick(now) {
+        try {
+          if (activeTab === 'daily' && !hasCustomHeroPhoto) renderHeroFrame(now);
+        } catch (err) { return; }
+        heroRafId = requestAnimationFrame(tick);
+      }
+      heroRafId = requestAnimationFrame(tick);
+    }
+
+    function initHeroCanvas() {
+      try { setupHeroBuffer(); startHeroLoop(); } catch (err) {}
+    }
+
+    // ------------------------------------------------------------------
+    // 14. Offline Cache Engine (Service Worker + Network-First HTML + Cache-First Assets)
+    // ------------------------------------------------------------------
+    const SW_CACHE_VERSION = 'mj-okinawa-v4.3-20261226';
+    let swRegistration = null;
+    let swWaitingWorker = null;
+
+    function updateOfflineBanner() {
+      const banner = document.getElementById('offline-status-banner');
+      const textEl = document.getElementById('offline-status-text');
+      const badgeEl = document.getElementById('online-pill-badge');
+      const isOnline = navigator.onLine !== false;
+
+      if (badgeEl) {
+        if (isOnline) {
+          badgeEl.textContent = '🇯🇵 日本時間';
+          badgeEl.className = 'inline-flex items-center gap-1 bg-sea-soft text-sea text-[11px] font-semibold px-2.5 py-1 rounded-full border border-sea/25';
+        } else {
+          badgeEl.textContent = '📴 離線模式';
+          badgeEl.className = 'inline-flex items-center gap-1 bg-ochre-soft text-[#7A4B16] text-[11px] font-bold px-2.5 py-1 rounded-full border border-ochre/45';
+        }
+      }
+
+      if (!banner || !textEl) return;
+      if (!isOnline) {
+        banner.classList.remove('hidden');
+        banner.className = 'mb-3 sketch-subcard bg-ochre-soft border-ochre/50 px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs font-bold text-[#7A4B16]';
+        textEl.textContent = '📴 目前無網路：已切換為離線快取手札（行程、地圖連結與大字卡皆可查閱；即時天氣顯示上次快取或冬季參考值）。';
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function showUpdateToastIfReady() {
+      const updBar = document.getElementById('sw-update-bar');
+      if (updBar && swWaitingWorker) {
+        updBar.classList.remove('hidden');
+      }
+    }
+
+    function applySwUpdate() {
+      if (swWaitingWorker) {
+        swWaitingWorker.postMessage({ type: 'SKIP_WAITING' });
+      } else {
+        window.location.reload();
+      }
+    }
+
+    async function registerOfflineServiceWorker() {
+      updateOfflineBanner();
+      window.addEventListener('online', () => {
+        updateOfflineBanner();
+        showToast('已恢復連線，正在同步最新天氣...', '🌐');
+        fetchLiveWeather(false);
+      });
+      window.addEventListener('offline', () => {
+        updateOfflineBanner();
+        showToast('已切至離線模式，仍可查閱快取手札', '📴');
+      });
+
+      // Inject dynamic Web App Manifest for Android/PWA installability (safe on HTTP/HTTPS)
+      try {
+        if (window.location.protocol === 'https:' || window.location.protocol === 'http:') {
+          const manifestObj = {
+            name: 'MJ一家的第一沖｜沖繩水彩旅日記',
+            short_name: 'MJ一家第一沖',
+            start_url: './',
+            scope: './',
+            display: 'standalone',
+            background_color: '#F3EAD2',
+            theme_color: '#4D6145',
+            icons: [
+              { src: 'icon.jpg', sizes: '180x180', type: 'image/jpeg' }
+            ]
+          };
+          const mBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+          const mUrl = URL.createObjectURL(mBlob);
+          const link = document.createElement('link');
+          link.rel = 'manifest';
+          link.href = mUrl;
+          document.head.appendChild(link);
+        }
+      } catch (e) {}
+
+      if (!('serviceWorker' in navigator)) return;
+      if (window.location.protocol !== 'https:' && window.location.protocol !== 'http:') return;
+
+      const swCode = `
+const CACHE_NAME = '${SW_CACHE_VERSION}';
+const CORE_ASSETS = ['./', './index.html', './icon.jpg'];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => {
+      return Promise.allSettled(
+        CORE_ASSETS.map((url) => cache.add(new Request(url, { cache: 'reload' })))
+      );
+    }).then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    ).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
+});
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+
+  // Navigation / HTML: Network-first so updates on GitHub Pages arrive quickly, fallback to cache offline
+  if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {
+    event.respondWith(
+      fetch(req).then((res) => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(req, copy));
+        }
+        return res;
+      }).catch(async () => {
+        const cached = await caches.match(req);
+        if (cached) return cached;
+        return (await caches.match('./index.html')) || (await caches.match('./'));
+      })
+    );
+    return;
+  }
+
+  // Same-origin static assets (icon.jpg, etc.): Cache-first with background refresh
+  if (url.origin === self.location.origin) {
+    event.respondWith(
+      caches.match(req).then((cached) => {
+        const networkFetch = fetch(req).then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(req, copy));
+          }
+          return res;
+        }).catch(() => cached);
+        return cached || networkFetch;
+      })
+    );
+    return;
+  }
+
+  // Third-party CDN (Tailwind, Google Fonts): Stale-while-revalidate for offline styling/fonts
+  if (url.hostname.includes('cdn.tailwindcss.com') || url.hostname.includes('fonts.googleapis.com') || url.hostname.includes('fonts.gstatic.com')) {
+    event.respondWith(
+      caches.match(req).then((cached) => {
+        const networkFetch = fetch(req).then((res) => {
+          if (res && (res.ok || res.type === 'opaque')) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(req, copy));
+          }
+          return res;
+        }).catch(() => cached);
+        return cached || networkFetch;
+      })
+    );
+  }
+});
+`;
+
+      try {
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        const swUrl = URL.createObjectURL(swBlob);
+        const reg = await navigator.serviceWorker.register(swUrl, { scope: './' });
+        swRegistration = reg;
+
+        if (reg.waiting) {
+          swWaitingWorker = reg.waiting;
+          showUpdateToastIfReady();
+        }
+        reg.addEventListener('updatefound', () => {
+          const nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener('statechange', () => {
+            if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+              swWaitingWorker = nw;
+              showUpdateToastIfReady();
+            }
+          });
+        });
+
+        let refreshing = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (refreshing) return;
+          refreshing = true;
+          window.location.reload();
+        });
+      } catch (err) {
+        // Blob SW can be blocked by strict origin policies on some hosts; fallback handled by browser cache + localStorage
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // 13. Initialization
+    // ------------------------------------------------------------------
+    function initApp() {
+      try {
+        loadCheckState();
+        loadWeatherCache();
+        updateCountdownAndDefaultDay();
+        renderFamilyBadges();
+        renderDayPills();
+        renderActiveDay();
+        renderOverview();
+        renderJpSection();
+        renderNotesAndEmergency();
+        renderChecklist();
+        loadSavedHeroPhoto().then(hasPhoto => {
+          if (!hasPhoto) initHeroCanvas();
+        });
+        registerOfflineServiceWorker();
+        fetchLiveWeather(false);
+      } catch (err) {
+        console.error('Initialization error:', err);
+        showToast('手札載入發生小狀況，請重新整理', '⚠️');
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+    window.addEventListener('load', () => {
+      if (!hasCustomHeroPhoto && !heroStaticBuffer) initHeroCanvas();
+    });
+    window.addEventListener('resize', () => {
+      if (heroResizeTimer) clearTimeout(heroResizeTimer);
+      heroResizeTimer = setTimeout(() => {
+        try { setupHeroBuffer(); } catch (err) {}
+      }, 150);
+    });
+
+  </script>
+</body>
+</html>
